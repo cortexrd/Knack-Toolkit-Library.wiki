@@ -1,6 +1,6 @@
 Last updated: June 2, 2023
 
-# Advanced KTL Development Modes
+# Advanced Development Modes
 
 When using the KTL, there are three development modes of operation:
 
