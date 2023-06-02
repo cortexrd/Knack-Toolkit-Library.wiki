@@ -228,7 +228,7 @@ Provides view-related features.
 
 ### Adding keywords to a view’s title or description to trigger features
 
-You can add reserved keywords **at the end of your view’s title** **or description** to trigger special behavior. See [What are Keywords?](#what-are-keywords) For more details.
+You can add reserved keywords **at the end of your view’s title** **or description** to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
 Here is the list:
 
@@ -319,7 +319,7 @@ Provides scene-related features.
 
 ### Adding keywords to a rich text view to trigger features
 
-In the Builder, you can add a rich text view with these keywords to trigger special behavior. See [What are Keywords?](#what-are-keywords) For more details.
+In the Builder, you can add a rich text view with these keywords to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
 The page must have **only one view,** have the “Include this page in the Page Menu” flag active and be in the **top** **menu** (not in a sub-menu).
 
