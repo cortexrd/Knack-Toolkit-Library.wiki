@@ -22,7 +22,7 @@ The KTL is organized around these feature categories:
 
 # Features Details and Functions
 
-In this section, we will go through each feature category and see what they can do, with the list of all available functions to you as a developer, if ever you’re interested creating your own advanced features.
+In this section, we will go through the details of each feature categories. We will see what they can do, with the list of all available functions to you as a developer, if ever you’re interested in experimenting and developing your own advanced features.
 
 ## Loader
 
