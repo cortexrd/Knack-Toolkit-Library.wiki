@@ -2,6 +2,8 @@
 
 Here you will find all the detailed documentation about the KTL.
 
-Enjoy,Normand
+Enjoy,
+
+Normand
 
 Cortex R&D Inc.
