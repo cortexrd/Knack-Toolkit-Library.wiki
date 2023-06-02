@@ -28,7 +28,7 @@ In this section, we will go through the details of each feature categories. We w
 
 ### Usage
 
-This is where the KTL is initialized and where the [Dev or Prod](#switching-modes) mode is selected.
+This is where the KTL is initialized and where the [Dev or Prod](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Development-Modes) mode is selected.
 
 ### Functions
 
@@ -132,7 +132,7 @@ Provides field-related features like auto-select all text on focus, convert from
 
 ### Adding keywords to a field’s description to trigger features
 
-In the Builder, when you edit a field in the schema view, there’s a Description text box, where you can put your own notes, as a developer. Now, this can also be used by the KTL to trigger special behavior. See [What are Keywords?](#what-are-keywords) For more details.
+In the Builder, when you edit a field in the schema view, there’s a Description text box, where you can put your own notes, as a developer. Now, this can also be used by the KTL to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
 Here is the list:
 
