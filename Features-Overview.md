@@ -20,7 +20,7 @@ The KTL is organized around these feature categories:
 -   System Info
 -   System Colors
 
-# Features Details and Function
+# Features Details and Functions
 
 In this section, we will go through each feature category and see what they can do, with the list of all available functions to you as a developer, if ever you’re interested creating your own advanced features.
 
