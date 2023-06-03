@@ -1,4 +1,4 @@
-# KTL Features Overview
+# Features Overview
 
 The KTL is organized around these feature categories:
 
