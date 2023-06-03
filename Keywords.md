@@ -20,7 +20,7 @@ Auto Refresh view. The view will be refreshed periodically every “*n*” secon
 
 ## \_bcg=size
 
-Barcode Generator. Used in a Details view, on first field found. Will generate a QR Code with dimensions specified by the size parameter in pixels.  If omitted, 200 is used bu default.  Code will be placed above text.
+Barcode Generator. Used in a Details view, on first field found. Will generate a QR Code with dimensions specified by the size parameter in pixels.  If omitted, 200 is used by default.  Code will be placed above text.
 
 ## \_cfv=[params1], [params2]
 
