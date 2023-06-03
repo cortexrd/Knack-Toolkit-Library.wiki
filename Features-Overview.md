@@ -129,6 +129,7 @@ Provides field-related features like auto-select all text on focus, convert from
 -   **getFieldDescription**: Returns the description text from the field ID parameter.
 -   **getFieldIdFromLabel**: Returns the field ID with the specified view and label. The label is the one displayed, not the field's real name. Exact match as option.
 -   **getFieldKeywords**: Returns the keywords for the specified field ID.
+-   **processBarcode**: When a barcode has been used to scan a linear or QR code, this function will be called for the user to validate and process the string. Two parameters can be overridden: timeout and minimum length. Defaults are 20 milliseconds and 3 characters respectively.
 
 ### Adding keywords to a field’s description to trigger features
 
