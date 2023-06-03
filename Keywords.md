@@ -18,9 +18,9 @@ Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in 
 
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
-## \_bcg=width, height
+## \_bcg=size
 
-Barcode Generator. Used in a Details view, on first field found. Will generate a QR Code or dimensions specified by the two parameters. Code will be placed above text.
+Barcode Generator. Used in a Details view, on first field found. Will generate a QR Code with dimensions specified by the size parameter in pixels.  If omitted, 200 is used bu default.  Code will be placed above text.
 
 ## \_cfv=[params1], [params2]
 
