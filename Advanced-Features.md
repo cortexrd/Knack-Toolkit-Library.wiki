@@ -13,11 +13,11 @@ Namely:
 5.  Remote SW Updates (the page and view setup will come soon)
 6.  User and Public Filters automatic Upload and Download
 
-## Setup
+# Setup
 
 In this section, when you see a name for an object, a field or a view title, it must be written **exactly** as shown, case sensitive, spaces, everything. It is recommended to copy/paste to avoid any typos.
 
-### Invisible Menu
+## Invisible Menu
 
 This shall be your default place for any future utility hidden pages. For now, the iFrameWnd page will be its first resident.
 
@@ -25,13 +25,13 @@ This shall be your default place for any future utility hidden pages. For now, t
 2.  Do not any page yet, click Continue at bottom.
 3.  In settings, uncheck Include this page in the Page Menu.
 
-### iFrameWnd
+## iFrameWnd
 
 To use this feature, you must set the iFrameWnd flag to true in the ktl.core.setCfg function.
 
 Create a new Login Page and give permission to all users. Set Page Name to: **iFrameWnd**. Its URL should automatically be set to **iframewnd**. This page will be the placeholder for the next features. For now, leave it blank as we need to create a few objects first. Now, go back to the Invisible Menu and assign the iFrameWnd to it.
 
-#### User Preferences
+### User Preferences
 
 If you want to add User Preferences to your app, there are some already built-in, and you can also add your own. Follow this procedure:
 
@@ -49,7 +49,7 @@ If you want to add User Preferences to your app, there are some already built-in
 12. Check all 4, submit and view the result: view IDs will be shown in red next to each view, the iFrameWnd will appear at the bottom of the app, the DebugWnd will show up, and some new logs about WndMsg processing (REQ, ACK, etc.) will be shown in the console output.
 13. Uncheck all those you don’t want and submit. It is recommended to leave Show iFrameWnd on if you’re planning to set up the User Preferences that follow.
 
-#### Heartbeat Monitoring and SW Update
+### Heartbeat Monitoring
 
 If you want to add Heartbeat Monitoring to your app to assess an account's presence and generate alerts, or perform remote SW updates, follow this procedure:
 
@@ -71,10 +71,13 @@ If you want to add Heartbeat Monitoring to your app to assess an account's prese
 7.  Refresh the app and you should see in the iFrameWnd the heartbeat being submitted every minute and the Online being set to Yes.
 8.  **VIEWER**: To view the heartbeats, online status, latest activity, SW Version, etc., create a Sysop Dashboard page accessible to Developer role only, with a table view that shows the Accounts having an Active status. Title: **Account Status \_ar=60**. Fields: Name, Online, LOC HB, UTC HB, UTC Last Activity, SW Version and User Prefs. This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
 9.  **Note**: The Online status flag is set, but not reset automatically. You’ll need to create a daily task to reset it. We also have some existing code that does it with API calls and will add it to the KTL soon. We will also provide all code for Online updates, emails and audio alerts, custom status colorizing, etc.
-10. **For SW Updates**: In the Status Monitoring page, add a table view for App Settings object. Title: **SW Update**. Filter Source on Item contains APP_KTL_VERSIONS. Settings: no search, Inline Edit = On, 10 records, no filtering. Leave three fields: Item, Value and Date/Time.
-11. Add an action column: Header: Broadcast SW Update, Link Text: BROADCAST NOW. Action is Update this record, Item to a field value Item. Confirmation msg: SW Update in progress.... You can set the text style in bold red with the display rule: when Item is not blank.
 
-#### User Filters
+### SW Updates
+
+1.  Create a **Status Monitoring** page, where only the **Developer Role** can access, add a grid view for **App Settings** object. Title: **SW Update**. Filter Source on Item contains APP_KTL_VERSIONS. Settings: no search, Inline Edit = On, 10 records, no filtering. Leave three fields: Item, Value and Date/Time.
+2.  Add an **Action** column: Header: **Broadcast SW Update**, Link Text: **BROADCAST NOW**. Action is Update this record, Item to a field value Item. Confirmation msg: SW Update in progress.... You can set the text style in bold red with the display rule: when Item is not blank.
+
+### User Filters
 
 In addition to being able to create named buttons for the User Filters that are saved in localStorage, it is possible with a bit of setup to upload your settings to Knack and download them back wherever and whenever needed. This two-way process is automatically done in the background, and can be seen as a backup method, but also to migrate them to other devices (or browsers, see note below). Note that if you migrate filters from one app to another, typically a temporary development copy, some filters may not work due to the record IDs that have changed for connected fields. This is a normal behavior, and the only way to fix this is to redo their settings and save back to the same button name.
 
@@ -96,7 +99,7 @@ Open two different browsers (ex: Chrome and Edge) and log-in with your own accou
 
 \*Note about browsers: the localStorage is not shared across different browsers (and also within the same browser but in private/incognito mode). This is when the automatic Upload/Download feature then comes in handy, by allowing this transfer to occur in real-time, within about 30 seconds.
 
-#### Account Logging
+### Account Logging
 
 If you want to add Account Logging to your app, follow this procedure:
 
