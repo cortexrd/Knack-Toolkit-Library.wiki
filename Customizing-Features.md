@@ -76,7 +76,7 @@ All KTL **basic** features are **enabled by default**. So you must explicitly di
 
 For example, you don’t want to see the version info bar at top-right of the page, set this to false: **showAppInfo: false**
 
-**Note**: Some advanced features that require some additional configuration are enabled by default but won’t take effect until the setup is done.
+**Note**: Some advanced features that require some additional configuration are enabled by default but won’t take effect until the setup is completed.  Ex: Bulk Edit is enabled by default, but not useable until the User Role is created and assigned to an account, the grid has Inline Editing enabled and the keyword added to the view.
 
 ## Customizing a Feature
 
