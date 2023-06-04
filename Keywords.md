@@ -8,7 +8,7 @@ Last updated: June 2, 2023
 
 # Keywords List
 
-Note: for any keyword used in a field or view, **only one of each** can be used. If more then one are included, then the last one will have precedence.
+Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more then one are included, then the last one will have precedence.
 
 Here's the complete list of all keywords, in alphabetical order.
 
