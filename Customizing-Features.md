@@ -24,7 +24,7 @@ The callbacks play a major role, and can be seen as the “interface” that the
 
 Some callbacks will provide additional information called “parameters”.
 
-Those without parameters are simple event notifications, like idleWatchDogTimeout for example, that notify your app that no mouse of keyboard activity has occurred in the last hour. You can decide to force a logout typically, but only if the account Role does not include Developer.
+Those without parameters are simple event notifications, like idleWatchDogTimeout for example.  A typical use case would be that the idleWatchDogTimeout event would notify your app that no mouse of keyboard activity has occurred in the last hour. Then, you could decide to force a logout, or a logout but only if the account Role does not include Developer. In short, the applicable logic is all yours at that point.
 
 To use callbacks, you must add each one you need manually in your app’s code, as explained below.
 
@@ -32,7 +32,9 @@ To use callbacks, you must add each one you need manually in your app’s code, 
 
 To customize the KTL, it is strongly recommended that you create a file named **MyApp.js** in which your own code will reside. Of course, the name is yours to decide, but throughout this document, we will refer to this name as a reference.
 
-The reasons are that the file is easier to edit using your favorite editor and allows a **revision control tool** to keep track of what has changed over time. **GitHub** is a great tool and a reference in that field.
+There are two main advantages of keeping your code in a separate file instead of editing directly in the Builder:
+1. working with your favorite fancy editor is so much better
+2. it allows using a **revision control tool** to keep track of what has changed over time. **GitHub** is a great tool and pretty much a de-facto reference in that field.
 
 ## The MyApp.js file will typically contain:
 
