@@ -91,7 +91,13 @@ Ex: Bulk Edit is enabled by default, but not useable until the User Role is crea
 
 ### Callbacks
 
-You can customize any existing callback by copying the default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code. You must also add its reference in the matching setCfg function.
+You can customize each existing callback that you need in your app by **copying** its default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code. 
+
+**NOTE!!!** There is no need to copy all the file contents - but only those few functions that you need.
+
+To do so, locate the **//KTL callbacks to your App** section and go through each function, copying and adapting them to match your needs.
+
+Once completed, for each function copied, you must add its reference in the matching setCfg function.
 
 Ex: For **onSceneRender**, we need this line in **ktl.scenes.setCfg**.
 
@@ -101,7 +107,7 @@ Ex: For **onSceneRender**, we need this line in **ktl.scenes.setCfg**.
         })
 ```
 
-Locate the **//KTL callbacks to your App** section and go through each function, adapting them to match your needs.
+This creates the hook between the KTL and your app.
 
 ### Testing
 
