@@ -101,7 +101,7 @@ Ex: For **onSceneRender**, we need this line in **ktl.scenes.setCfg**.
         })
 ```
 
-1.  Locate the **//KTL callbacks to your App** section and go through each function, adapting them to match your needs.
+Locate the **//KTL callbacks to your App** section and go through each function, adapting them to match your needs.
 
 ### Testing
 
