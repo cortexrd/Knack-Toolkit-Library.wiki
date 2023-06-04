@@ -95,7 +95,7 @@ You can customize each existing callback that you need in your app by **copying*
 
 **NOTE!!!** There is no need to copy all the file contents - but only those few functions that you need.
 
-To do so, locate the **//KTL callbacks to your App** section and go through each function, copying and adapting them to match your needs.
+To do so, locate the **//KTL callbacks to your App** section and go through each function, copying and adapting them to match your needs.  All copying must be done inside the ktlReady function's brackets, between the **//KTL callbacks to your App** markers.
 
 Once completed, for each function copied, you must add its reference in the matching setCfg function.
 
