@@ -149,6 +149,10 @@ Notes:
 -   It is possible to allow inline editing for a specific field by adding an exclamation mark as the first character. Ex: **\_ni=!Phone Number, !Address** will disable inline editing for the whole grid, except for the columns with headers Phone Number and Address.
 -   About \_ni security: use this keyword with caution as it only disables the user interface. Someone with coding skills and bad intentions could still modify the data using commands in the console.
 
+## \_notes
+
+Allows entering development notes or instructions in a view's title or description.  Similar to the Description text box in a field.
+
 ## \_num
 
 Numeric characters only, including decimal dot. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
