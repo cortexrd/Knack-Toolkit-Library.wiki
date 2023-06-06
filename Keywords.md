@@ -22,7 +22,7 @@ Auto Refresh view. The view will be refreshed periodically every “*n*” secon
 
 ## \_bcg=size
 
-Barcode Generator. Used in a Details view, on first field found. Will generate a QR Code with dimensions specified by the size parameter in pixels.  If omitted, 200 is used by default.  Code will be placed above text.
+Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the first field found, having the dimensions specified by the size parameter in pixels. If omitted, 200 is used by default. Code will be placed above the text.
 
 ## \_cfv=[params1], [params2]
 
@@ -83,6 +83,10 @@ Displayed Records. Sets the initial number of rows in a table, allowing to go be
 ## \_dtp
 
 Add Date/Time Picker to a table. The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
+
+## \_ha
+
+Header Alignment. When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
 
 ## \_hc=colHeader1, colHeader2
 
@@ -151,7 +155,7 @@ Notes:
 
 ## \_notes
 
-Allows entering development notes or instructions in a view's title or description.  Similar to the Description text box in a field.
+Allows entering development notes or instructions in a view's title or description. Similar to the Description text box in a field.
 
 ## \_num
 
