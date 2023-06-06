@@ -78,7 +78,7 @@ Additional notes:
 
 ## \_dr=rowsNumber
 
-Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder. This is applied when the page is first opened.
+Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder.
 
 ## \_dtp
 
