@@ -30,7 +30,7 @@ Colorize Field by Value. Can be used with grids and lists. Used to change the co
 
 The parameters syntax is as follows:
 
-\_cfv= [operator, value, textColor, backgroundColor, fontWeight, options]
+\_cfv=[operator, value, textColor, backgroundColor, fontWeight, options]
 
 operator (required):
 
@@ -128,7 +128,7 @@ Triggers the Kiosk mode for that page. This only applies for any role other than
 
 Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
 
-## \_lf= vTitle1,vTitle2
+## \_lf=vTitle1,vTitle2
 
 Linked Filters. Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
@@ -271,11 +271,11 @@ Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used tog
 | \_rvs=vTitle1, vTitle2…                              | Refresh Views after Submit                            | ‘’                                                       | \_rvs=Monthly Sales, Clients                 |
 | \_rvr=vTitle1, vTitle2…                              | Refresh Views after Refresh                           | ‘’                                                       | \_rvr=Monthly Sales, Clients                 |
 | \_rvd=vConfTitle,vTitle1, vTitle2…                   | Refresh Views after calendar event Drag’n Drop        | ‘’                                                       | \_rvd=Confirmation, Monthly Sales, Clients   |
-| \_lf= vTitle1,vTitle2…                               | Linked Filters                                        | ‘’                                                       | \_lf=Monthly Sales, Clients                  |
+| \_lf=vTitle1,vTitle2…                               | Linked Filters                                        | ‘’                                                       | \_lf=Monthly Sales, Clients                  |
 | \_qt=colorTrue,colorFalse                            | Quick Toggle of Boolean fields                        | ‘’                                                       | \_qt=\#0F07,pink                             |
 | \_mc=colHeader                                       | Match Color for whole row to a given column           | ‘’                                                       | \_mc=Sales                                   |
-| \_hc= colHeader1, colHeader2…                        | Hide Columns, but keep in DOM                         | ‘’                                                       |                                              |
-| \_rc= colHeader1, colHeader2…                        | Removed Columns, including DOM                        | ‘’                                                       |                                              |
+| \_hc=colHeader1, colHeader2…                        | Hide Columns, but keep in DOM                         | ‘’                                                       |                                              |
+| \_rc=colHeader1, colHeader2…                        | Removed Columns, including DOM                        | ‘’                                                       |                                              |
 | \_nf=field_1,field_2…                                | No Filtering on specified fields                      | ‘’                                                       | \_nf=field_1,field_2                         |
 |                                                      |                                                       |                                                          |                                              |
 | \_al                                                 | Auto-Login                                            | View Title or Description of a login page                |                                              |
