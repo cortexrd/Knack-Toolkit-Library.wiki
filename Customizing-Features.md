@@ -12,7 +12,7 @@ The process is done using two mechanisms: **setups** and **callbacks**.
 
 A setup is done when your app sends the KTL a set of parameters to initialize itself differently than its defaults. It is usually done at startup, with hard coded or computed values.
 
-But a setup can also occur at any other time later (runtime), using values that are based on your app’s business logic, like the account roles, time of day, geographic location, etc.
+But a setup can also occur at any other time later (runtime), using values that are based on your app’s business logic, like the account roles, time of day, geographic location, etc., but also user interactions like preference changes.
 
 To use setups, you must add each one you need manually in your app’s code, as explained below.
 
