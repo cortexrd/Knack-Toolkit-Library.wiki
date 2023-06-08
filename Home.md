@@ -1,4 +1,4 @@
-# Welcome to the Knack-Toolkit-Library wiki!
+# Welcome to the "**Knack Toolkit Library**" (KTL) wiki!
 
 ### Here you will find all the detailed documentation about the KTL.
 
