@@ -215,9 +215,23 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 You can also add your own app-specific keywords and process them in the callback function processViewKeywords.
 
+## \_zoom=zoomValue, options
+
+Applies a zoom value in percentage to a specified element.
+
+The options are:
+
+-   **None** (leave empty): for the view where the keyword is placed
+-   **page**: to apply to whole page
+-   **sel,selectorString**: to apply to a specific valid CSS selector
+
+Ex: **\_zoom=120,sel,.myClass**
+
+Will zoom in at 120% all elements having the class myClass.
+
 ### Adding keywords to a rich text view to trigger features
 
-In the Builder, you can add a rich text view with these keywords to trigger special behavior. See [What are Keywords?](#what-are-keywords) For more details.
+In the Builder, you can add a rich text view with these keywords to trigger special behavior.
 
 The page must have **only one view,** have the “Include this page in the Page Menu” flag active and be in the **top** **menu** (not in a sub-menu).
 
@@ -279,6 +293,7 @@ Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used tog
 | \_hc=colHeader1, colHeader2…                         | Hide Columns, but keep in DOM                         | ‘’                                                       |                                              |
 | \_rc=colHeader1, colHeader2…                         | Removed Columns, including DOM                        | ‘’                                                       |                                              |
 | \_nf=field_1,field_2…                                | No Filtering on specified fields                      | ‘’                                                       | \_nf=field_1,field_2                         |
+| \_zoom=zoomValue, options                            | Zoom element to value                                 | “                                                        | Can be applied to a view, page or selector   |
 |                                                      |                                                       |                                                          |                                              |
 | \_al                                                 | Auto-Login                                            | View Title or Description of a login page                |                                              |
 |                                                      |                                                       | ‘’                                                       |                                              |
