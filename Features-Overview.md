@@ -49,7 +49,6 @@ This contains generic utility functions, used by most other features internally,
 -   **hideSelector**: To move away elements off the screen to hide them or save real-estate.
 -   **waitSelector**: When you need to wait until an element exists or is visible.
 -   **waitAndReload**: Waits for a specific delay, then reloads page.
--   **switchVersion**: To toggle between production and development versions.
 -   **enableDragElement**: Provides basic drag’n drop functionality to an element.
 -   **splitUrl**: Creates an array containing the path and parameters of the URL.
 -   **getMenuInfo**: Retrieves the top menu, menu, page and URL information.
