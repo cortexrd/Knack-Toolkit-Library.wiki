@@ -94,7 +94,7 @@ Hidden Columns. To hide a grid’s columns, based on the header’s exact text. 
 
 ## \_hf=fieldName1, fieldName2
 
-Hidden Fields. To hide fields in a view, based on their exact names. Typically used with utility fields that don’t need to be visible.
+Hidden Fields. To hide fields in a view, based on their exact names. Typically used with utility fields that never need to be visible.
 
 ## \_ht
 
