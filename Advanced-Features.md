@@ -90,7 +90,7 @@ When you have a new code release and you want all users to be updated synchronou
 
 This will update the App Settings' APP_KTL_VERSIONS record.  All users with opened browsers will have their iFrameWnd detect the version change and force a page reload to get the latest code.
 
-Those who are not online, will simply get the latest code when they open the app next time.
+Those who are not online, will simply get the latest code when they launch the app next time.
 
 ### User Filters
 
