@@ -75,7 +75,22 @@ If you want to add Heartbeat Monitoring to your app to assess an account's prese
 ### SW Updates
 
 1.  Create a **Status Monitoring** page, where only the **Developer Role** can access, add a grid view for **App Settings** object. Title: **SW Update**. Filter Source on Item contains APP_KTL_VERSIONS. Settings: no search, Inline Edit = On, 10 records, no filtering. Leave three fields: Item, Value and Date/Time.
-2.  Add an **Action** column: Header: **Broadcast SW Update**, Link Text: **BROADCAST NOW**. Action is Update this record, Item to a field value Item. Confirmation msg: SW Update in progress.... You can set the text style in bold red with the display rule: when Item is not blank.
+2.  Add an **Action** column: Header: **Broadcast SW Update**, Link Text: **BROADCAST NOW**. Action is Update this record, Item to a field value: Item. Confirmation msg: SW Update in progress.... You can set the text style in bold red with the display rule: when Item is not blank.
+
+#### Synchronous Update
+
+When you have a new code release and you want all users to be updated synchronously:
+1. Open the Status Monitoring page created above.
+2. Increment your App's version number in the global variable:  window.APP_VERSION = '1.0.0';
+3. Copy/paste your code in the Javascript pane - do not save yet!
+4. Update the KTL version in the Loader if needed.  Sometimes you intentionally hold back a KTL update until you have an App update, then do both at the same time.
+5. Save the Javascript code.
+6. Refresh your app to get the latest version.
+7. Click BROADCAST NOW action.
+
+This will update the App Settings' APP_KTL_VERSIONS record.  All users with opened browsers will have their iFrameWnd detect the version change and force a page reload to get the latest code.
+
+Those who are not online, will simply get the latest code when they open the app next time.
 
 ### User Filters
 
