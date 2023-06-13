@@ -215,7 +215,8 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a CSS selector.  Can be used with ktlSel. This will **merge** your new style to any existing style.
+To add a style to a view, page or a CSS selector.  This will **merge** your new style to any existing style.
+Can be used with the ktlSel option.
 
 ## \_yourOwnKeywords
 
