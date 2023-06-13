@@ -213,7 +213,7 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a CSS selector.  Can be used with ktlSel.
+To add a style to a view, page or a CSS selector.  Can be used with ktlSel. This will **merge** your new style to any existing style.
 
 ## \_yourOwnKeywords
 
@@ -275,46 +275,11 @@ The \_uvx feature can combine more than one field in the same Add form, as long 
 
 Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used together in the same Search view. In that case both the \_uvc and \_uvx keywords must be included in its title or description.
 
-# List of all Keywords
 
-| **Keyword**                                          | **Description**                                       | **Where to use it**                                      | **Example**                                  |
-|------------------------------------------------------|-------------------------------------------------------|----------------------------------------------------------|----------------------------------------------|
-| \_ar=n Default is 60 seconds if parameter is omitted | Auto-Refresh a view every *n* seconds                 | View Title or Description                                | \_ar=60                                      |
-| \_hv                                                 | Hidden View                                           | ‘’                                                       |                                              |
-| \_ht                                                 | Hidden Title                                          | ‘’                                                       |                                              |
-| \_hf=fld1, fld2…                                     | Hidden Fields                                         | “                                                        | \_hf=Work Shift                              |
-| \_ha                                                 | Header Alignment                                      | “                                                        |                                              |
-| \_bcg                                                | Barcode Generator                                     |                                                          |                                              |
-| \_ni=colHeader1, colHeader2…                         | No Inline editing                                     | ‘’                                                       | \_ni=Email,!Phone (excl mark allows editing) |
-| \_ts                                                 | Adds a Time Stamp to a view                           | ‘’                                                       |                                              |
-| \_dtp                                                | Adds Date/Time Pickers                                | ‘’                                                       |                                              |
-| \_rvs=vTitle1, vTitle2…                              | Refresh Views after Submit                            | ‘’                                                       | \_rvs=Monthly Sales, Clients                 |
-| \_rvr=vTitle1, vTitle2…                              | Refresh Views after Refresh                           | ‘’                                                       | \_rvr=Monthly Sales, Clients                 |
-| \_rvd=vConfTitle,vTitle1, vTitle2…                   | Refresh Views after calendar event Drag’n Drop        | ‘’                                                       | \_rvd=Confirmation, Monthly Sales, Clients   |
-| \_lf=vTitle1,vTitle2…                                | Linked Filters                                        | ‘’                                                       | \_lf=Monthly Sales, Clients                  |
-| \_qt=colorTrue,colorFalse                            | Quick Toggle of Boolean fields                        | ‘’                                                       | \_qt=\#0F07,pink                             |
-| \_mc=colHeader                                       | Match Color for whole row to a given column           | ‘’                                                       | \_mc=Sales                                   |
-| \_hc=colHeader1, colHeader2…                         | Hide Columns, but keep in DOM                         | ‘’                                                       |                                              |
-| \_rc=colHeader1, colHeader2…                         | Removed Columns, including DOM                        | ‘’                                                       |                                              |
-| \_nf=field_1,field_2…                                | No Filtering on specified fields                      | ‘’                                                       | \_nf=field_1,field_2                         |
-| \_zoom=zoomValue, options                            | Zoom element to value                                 | “                                                        | Can be applied to a view, page or selector   |
-|                                                      |                                                       |                                                          |                                              |
-| \_al                                                 | Auto-Login                                            | View Title or Description of a login page                |                                              |
-|                                                      |                                                       | ‘’                                                       |                                              |
-| \_oln=url                                            | Open Link in a New page (tab)                         | Rich Text view with link                                 | Support \_oln=https://ctrnd.com              |
-| \_ols=url                                            | Open Link in Same page                                | Rich Text view with link                                 | Support \_ols=https://ctrnd.com              |
-|                                                      |                                                       | ‘’                                                       |                                              |
-| \_uc                                                 | Convert to Uppercase                                  | Field Description                                        |                                              |
-| \_num                                                | Numeric                                               | ‘’                                                       |                                              |
-| \_int                                                | Integer                                               | ‘’                                                       |                                              |
-| \_ip                                                 | Validate IP format (to do)                            | ‘’                                                       |                                              |
-| \_lud                                                | Last Updated Date. For Inline edits, used with \_lub. | ‘’                                                       |                                              |
-| \_lub                                                | Last Updated By. For Inline edits, used with \_lud.   | ‘’                                                       |                                              |
-| \_uvc                                                | Unique Value Check                                    | See Advanced Keywords Setup                              |                                              |
-| \_uvx                                                | Unique Values Exceptions                              | ‘’                                                       |                                              |
-| \_cfv=[grp1],[grp2]…                                 | Colorize Field by Value                               | Field description or View Title or Description.          | \_cfv=[lte,5,red,\#ff08,bold,iu]             |
-| \_km                                                 | Kiosk Mode                                            | View Title or Description. Effective in Kiosk mode only. |                                              |
-| \_kr                                                 | Kiosk add Refresh button                              | ‘’                                                       |                                              |
-| \_kb                                                 | Kiosk add Back button                                 | ‘’                                                       |                                              |
-| \_kd                                                 | Kiosk add Done button                                 | ‘’                                                       |                                              |
-|                                                      |                                                       |                                                          |                                              |
+# Need more keywords?
+
+If you would like to propose new keywords, please use the Issues page here:
+
+<https://github.com/cortexrd/Knack-Toolkit-Library/issues>
+
+Explain how you’d see the ideal implementation and tell us a bit about your use cases.
