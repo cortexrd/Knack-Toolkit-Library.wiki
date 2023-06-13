@@ -211,6 +211,10 @@ When clicked on the Support top menu, a new tab will be opened to the Cortex R&D
 
 Open Link in Same page. To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
+## \_style
+
+To add a style to a view, page or a CSS selector.  Can be used with ktlSel.
+
 ## \_yourOwnKeywords
 
 You can also add your own app-specific keywords and process them in the callback function processViewKeywords.
