@@ -6,6 +6,8 @@ Last updated: June 5, 2023
 
 [Advanced Keywords Setup](#advanced-keywords-setup)
 
+[Need more keywords?](#need-more-keywords)
+
 # Keywords List
 
 Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more then one are included, then the last one will have precedence.
@@ -282,4 +284,4 @@ If you would like to propose new keywords, please use the Issues page here:
 
 <https://github.com/cortexrd/Knack-Toolkit-Library/issues>
 
-Explain how you’d see the ideal implementation and tell us a bit about your use cases.
+Explain how you would see the ideal implementation and tell us a bit about your use cases.
