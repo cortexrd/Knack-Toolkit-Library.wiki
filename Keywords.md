@@ -215,8 +215,10 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a CSS selector.  This will **merge** your new style to any existing style.
-Can be used with the ktlSel option.
+To add a style to a view, page or a CSS selector.  This will **merge** your new style to any existing style.  Can be used with the ktlSel option.
+
+Ex: _style=[min-width:250px],[ktlSel,.kn-button]
+Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
 ## \_yourOwnKeywords
 
