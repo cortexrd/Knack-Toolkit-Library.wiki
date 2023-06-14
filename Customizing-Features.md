@@ -1,5 +1,3 @@
-Last updated: June 2, 2023
-
 # Customizing Features
 
 It is possible to control the KTL’s behavior to match your needs. For example, you may want to disable a feature, modify the default colors, or respond to an event that the KTL has generated for your app.
