@@ -1,5 +1,3 @@
-Last updated: June 5, 2023
-
 # Contents
 
 [Keywords List](#keywords-list)
