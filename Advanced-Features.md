@@ -1,5 +1,3 @@
-Last updated: June 2, 2023
-
 # Advanced Features
 
 These features are considered "advanced" in the sense that they require additional setup. Some of them provide communication methods between various parts of your app, thus leveraging quite powerful administration features.
