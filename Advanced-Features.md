@@ -17,13 +17,19 @@ In this section, when you see a name for an object, a field or a view title, it 
 
 ## Invisible Menu
 
-This shall be your default place for any future utility hidden pages. For now, the iFrameWnd page will be its first resident.
+Having an invisible menu is very useful.  It allows hosting any utility pages that the user don't need to see, but still accessible by you via its direct URL, and of course by the KTL as we'll see shortly.
+
+We will now create a hidden menu that will be your default place for any future utility hidden pages. 
 
 1.  Add a new **Dropdown Menu** named **Invisible Menu**.
 2.  Do not any page yet, click Continue at bottom.
 3.  In settings, uncheck Include this page in the Page Menu.
 
+The **iFrameWnd** will be its first resident.
+
 ## iFrameWnd
+
+For a description of what is the iFrameWnd, see this page:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#iframe-window
 
 To use this feature, you must set the iFrameWnd flag to true in the ktl.core.setCfg function.
 
