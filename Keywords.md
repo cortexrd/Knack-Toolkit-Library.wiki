@@ -20,9 +20,23 @@ Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in 
 
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
-## \_bcg=size
+## \_bcg=size, fieldIndex, h
 
-Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the first field found, having the dimensions specified by the size parameter in pixels. If omitted, 200 is used by default. Code will be placed above the text.
+Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the specified field.
+
+* The size parameter defines the dimension in pixels. If omitted, 200 is used by default.
+* The fieldIndex parameter is a number that defines which field to use.  It is **zero-based**, which means that the first field is zero, the second one is 1, etc.  If omitted, the first one is used.
+* adding the "h" parameter will remove the text
+* if the text is present, the code will be placed above it
+
+Examples:
+_bcg=75, 3, h
+Will create a QR code of 75x75 pixels for the 4th field, and no text below it.
+
+_bcg=,,h
+Will create a QR code of 200x200 pixels for the first field, without the text.
+
+
 
 ## \_cfv=[params1], [params2]
 
