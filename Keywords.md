@@ -210,11 +210,11 @@ To convert text to uppercase in real-time
 
 ## \_uvc=fldName1, fldName2
 
-Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](#_Unique_Value_Check).
+Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
 
 ## \_uvx=str1, str2
 
-Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](#_Unique_Values_Exceptions).
+Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
 
 ## \_oln=url
 
