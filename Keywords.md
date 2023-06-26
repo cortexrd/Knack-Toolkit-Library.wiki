@@ -1,14 +1,41 @@
 # Contents
 
-[Keywords List](#keywords-list)
+[Keywords List](#about-keywords)
 
 [Advanced Keywords Setup](#advanced-keywords-setup)
 
 [Need more keywords?](#need-more-keywords)
 
+# About Keywords
+
+For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
+
+# Keyword Options
+
+Some keywords can also be used with **options** that will affect their behavior. When used, the parameters and the options MUST be enclosed in square brackets, due to multiple parameter groups.
+
+Here are the available options:
+
+-   **ktlRoles**: Allows defining to which roles the keyword will be applied, or not applied.
+-   **ktlSel**: Allows defining a “qualified CSS selector” to which the keyword will be applied.
+
+Examples:
+
+**\_ni= [Amount, Phone], [ktlRoles, !Developer]**
+
+Will disable Inline Editing of two columns of a grid having headers Amount and Phone, for all roles except Developer.
+
+**\_hc= [Address, Name], [ktlRoles, Sales, Supervisor]**
+
+Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
+
+**\_zoom=[120], [ktlSel, \#view_123 .kn-table], [ktlRoles, Visually Impaired]**
+
+Will zoom view_123’s table by 20% for users with low vision.
+
 # Keywords List
 
-Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more then one are included, then the last one will have precedence.
+Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more then one are included, only the last one will take effect.
 
 Here's the complete list of all keywords, in alphabetical order.
 
@@ -24,10 +51,10 @@ Auto Refresh view. The view will be refreshed periodically every “*n*” secon
 
 Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the specified field.
 
-* The size parameter defines the dimension in pixels. If omitted, 200 is used by default.
-* The fieldId parameter defines which field to use, by its ID.  If omitted, the first one is used.
-* adding the "h" parameter will remove the text
-* if the text is present, the code will be placed above it
+-   The size parameter defines the dimension in pixels. If omitted, 200 is used by default.
+-   The fieldId parameter defines which field to use, by its ID. If omitted, the first one is used.
+-   adding the "h" parameter will remove the text
+-   if the text is present, the code will be placed above it
 
 Examples:
 
@@ -38,8 +65,6 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 `_bcg=,,h`
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
-
-
 
 ## \_cfv=[params1], [params2]
 
@@ -230,9 +255,9 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a CSS selector.  This will **merge** your new style to any existing style.  Can be used with the ktlSel option.
+To add a style to a view, page or a CSS selector. This will **merge** your new style to any existing style. Can be used with the ktlSel option.
 
-Ex:  `_style=[min-width:250px],[ktlSel,.kn-button]`
+Ex: `_style=[min-width:250px],[ktlSel,.kn-button]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
@@ -295,7 +320,6 @@ In this example, there will be two expressions that will be accepted as duplicat
 The \_uvx feature can combine more than one field in the same Add form, as long as all fields are also included in the Search view.
 
 Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used together in the same Search view. In that case both the \_uvc and \_uvx keywords must be included in its title or description.
-
 
 # Need more keywords?
 
