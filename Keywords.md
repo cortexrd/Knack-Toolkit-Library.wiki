@@ -29,9 +29,9 @@ Will disable Inline Editing of two columns of a grid having headers Amount and P
 
 Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
 
-**\_zoom=[120], [ktlSel, \#view_123 .kn-table], [ktlRoles, Visually Impaired]**
+**\_zoom=[120], [ktlSel, \#view_123 .kn-table], [ktlRoles, Senior, Visually Impaired]**
 
-Will zoom view_123’s table by 20% for users with low vision.
+Will zoom view_123’s table by 20% for seniors and users with low vision.
 
 # Keywords List
 
