@@ -30,10 +30,13 @@ Barcode Generator. When used in a Details view, will generate a QR Code containi
 * if the text is present, the code will be placed above it
 
 Examples:
-_bcg=75, field_123, h
+
+`_bcg=75, field_123, h`
+
 Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
-_bcg=,,h
+`_bcg=,,h`
+
 Will create a QR code of 200x200 pixels for the first field found, without the text.
 
 
