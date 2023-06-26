@@ -16,7 +16,7 @@ Some keywords can also be used with **options** that will affect their behavior.
 
 Here are the available options:
 
--   **ktlRoles**: Allows defining to which roles the keyword will be applied, or not applied.
+-   **ktlRoles**: Allows defining to which roles the keyword will be applied.  If you wish to **exclude** a role, add an exclamation mark before.
 -   **ktlSel**: Allows defining a “qualified CSS selector” to which the keyword will be applied.
 
 Examples:
