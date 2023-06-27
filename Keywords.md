@@ -75,13 +75,11 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
 
-## \_cfv=[params1], [params2]
+## \_cfv=colHeader, operator, value, textColor, backgroundColor, fontWeight, options
 
 Colorize Field by Value. Can be used with grids and lists. Used to change the color of the text and background of a cell, based on its value. It is also possible to set the following styles: font weight (bold, extrabold , 700), underline and italic. It is also possible to set the style to propagate across the whole row. The colors support named values (ex: red, purple) or hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow).
 
-The parameters syntax is as follows:
-
-\_cfv=[colHeader, operator, value, textColor, backgroundColor, fontWeight, options]
+The parameters are as follows:
 
 **colHeader** (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.
 
