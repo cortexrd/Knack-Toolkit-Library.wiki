@@ -83,9 +83,9 @@ The parameters syntax is as follows:
 
 \_cfv=[colHeader, operator, value, textColor, backgroundColor, fontWeight, options]
 
-**colHeader **(optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.
+**colHeader** (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.
 
-**operator **(required):
+**operator** (required):
 
 -   eq (equals)
 -   neq (not equals)
@@ -97,15 +97,15 @@ The parameters syntax is as follows:
 -   lt (less than)
 -   lte (less than or equal to)
 
-**value **(required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special token can be used instead: ktlRefVal. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by the selector.
+**value** (required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special token can be used instead: ktlRefVal. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by the selector.
 
-**textColor **(required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
+**textColor** (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
-**backgroundColor **(optional): Same as above. Will colorize the cell or only the text if the “t” option is included.
+**backgroundColor** (optional): Same as above. Will colorize the cell or only the text if the “t” option is included.
 
-**fontWeight **(optional): Any named value like “bold”, or “lighter”, or a numeric values like 700. Omit or leave empty for default.
+**fontWeight** (optional): Any named value like “bold”, or “lighter”, or a numeric values like 700. Omit or leave empty for default.
 
-**options **(optional): Possible values are
+**options** (optional): Possible values are
 
 u - underline
 
