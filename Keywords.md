@@ -1,5 +1,9 @@
 # Contents
 
+[About Keywords](#about-keywords)
+
+[Keyword Options](#keyword-options)
+
 [Keywords List](#about-keywords)
 
 [Advanced Keywords Setup](#advanced-keywords-setup)
@@ -16,8 +20,9 @@ Some keywords can also be used with **options** that will affect their behavior.
 
 Here are the available options:
 
--   **ktlRoles**: Allows defining to which roles the keyword will be applied.  If you wish to **exclude** a role, add an exclamation mark before.
+-   **ktlRoles**: Allows defining to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
 -   **ktlSel**: Allows defining a “qualified CSS selector” to which the keyword will be applied.
+-   **ktlRefVal**: A CSS selector from which the text will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if numeric value is higher than reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a numeric value, a calculated summary like Avg, Max or Min, or a text value.
 
 Examples:
 
@@ -33,9 +38,13 @@ Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
 
 Will zoom view_123’s table by 20% for seniors and users with low vision.
 
+**\_cfv=[Sales, gt,ktlRefVal,yellow,darkgreen], [ktlRefVal,\#view_219 .kn-table-totals:last-of-type td:nth-child(2)]**
+
+Will colorize the column having the title “Sales” with yellow text on dark green background, if the value of the cells are greater than the last summary found in the grid in view_219.
+
 # Keywords List
 
-Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more then one are included, only the last one will take effect.
+Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more than one are included, only the last one will take effect.
 
 Here's the complete list of all keywords, in alphabetical order.
 
@@ -72,7 +81,9 @@ Colorize Field by Value. Can be used with grids and lists. Used to change the co
 
 The parameters syntax is as follows:
 
-\_cfv=[operator, value, textColor, backgroundColor, fontWeight, options]
+\_cfv=[colHeader, operator, value, textColor, backgroundColor, fontWeight, options]
+
+colHeader (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.
 
 operator (required):
 
@@ -86,7 +97,7 @@ operator (required):
 -   lt (less than)
 -   lte (less than or equal to)
 
-value (required): Any textual or numeric value. For “empty” string, leave two consecutive commas.
+value (required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special token can be used instead: ktlRefVal. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by the selector.
 
 textColor (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
@@ -111,12 +122,12 @@ The first group between square brackets will set the background in red when the 
 Additional notes:
 
 -   The square brackets are optional if you have only one group of parameters
--   Be careful to avoid conflicting conditions since they will give unpredictable results.
+-   Be careful to avoid conflicting conditions since they will yield unpredictable results.
 -   The group of parameters are applied from left to right, so that if you have overlapping conditions, the last one will have precedence.
 -   Transparency is useful to combine the visual effects of various colors
--   This keyword must be used in the field’s description. It will take effect in all grids and lists where used.
--   This keyword can also be used in the view title or description.
--   Using both in the view and in the field is supported but need extra care to avoid conflicting conditions. When using both, the field keyword has precedence over the view’s.
+-   This keyword can be used in a view’s title or description.
+-   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
+-   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion.
 
 ## \_dr=rowsNumber
 
