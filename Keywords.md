@@ -4,7 +4,7 @@
 
 [Keyword Options](#keyword-options)
 
-[Keywords List](#about-keywords)
+[Keywords List](#keywords-list)
 
 [Advanced Keywords Setup](#advanced-keywords-setup)
 
