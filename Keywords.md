@@ -97,7 +97,10 @@ Colorize Field by Value. Can be used with grids and lists. Used to compare the c
 * Flash the cell with On/Off or Fade In/Out modes, and an adjustable rate
 * Hide or remove the cell's text
 
-The colors formats support are named values (ex: red, purple) and hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow).
+The color formats supported are:
+
+* named values (ex: red, purple)
+* hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow)
 
 The parameters are as follows:
 
