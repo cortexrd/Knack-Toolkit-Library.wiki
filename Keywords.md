@@ -145,9 +145,9 @@ f - flash with On/Off mode
 ff - flash with fade In/Out mode
 
 
-Example: \_cfv=[neq,,,red,,iu], [gte,100, yellow,\#00F9]
+Example: \_cfv=[Discount,neq,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
-The first group between square brackets will set the background in red when the value is not blank and set the text style to default weight, italics and underlined. The second one will set the text color to yellow and the background in blue at 56.3 % transparency, when the value is greater than or equal to 100.
+The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to default weight, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
 
 **Additional notes:**
 
@@ -157,7 +157,7 @@ The first group between square brackets will set the background in red when the 
 -   Transparency is useful to combine the visual effects of various colors
 -   This keyword can be used in a view’s title or description.
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
--   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion.
+-   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion.  Using transparency helps combining colors while maintaining the desired visual cue.
 
 ## \_dr=rowsNumber
 
