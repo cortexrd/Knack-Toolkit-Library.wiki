@@ -30,9 +30,9 @@ The Universal Selectors provide a simplified and flexible method of specifying e
 
 The syntax can be one of the following:
 
--   **view_id, field_id**: Order is not important.
--   **field_id**: View ID is assumed to be the same as the keyword’s container.
--   **field label, view title**: The order is important, field must be followed by view.
+-   **view_id, field_id**: When providing both, in the ID form, the order is not important.
+-   **field_id**: When providing only the field ID, then the view ID defaults to the same as this keyword’s container.
+-   **field label, view title**: When providing both but using their textual format, then the order is important. The field must be first, followed by the view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
 ## Examples
