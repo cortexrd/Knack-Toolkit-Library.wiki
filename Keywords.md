@@ -21,8 +21,8 @@ Some keywords can also be used with **options** that will affect their behavior.
 Here are the available options:
 
 -   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
--   **ktlTarget** (formerly ktlSel): A Universal Selector that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
--   **ktlRefVal**: A Universal Selector from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal* Selectors below for accepted values.
+-   **ktlTarget** (formerly ktlSel): A _Universal Selector_ that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+-   **ktlRefVal**: A _Universal Selector_ from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal Selectors* below for accepted values.
 
 ## Universal Selectors
 
