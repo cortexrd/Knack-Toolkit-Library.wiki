@@ -118,7 +118,7 @@ The parameters are as follows:
 -   lt (less than)
 -   lte (less than or equal to)
 
-**referenceValue** (required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special keyword can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by a _Universal Selector_.
+**referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically. When used, this option must also be placed in a an additional group, followed by a _Universal Selector_ that fetches the value in real-time.
 
 **textColor** (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
