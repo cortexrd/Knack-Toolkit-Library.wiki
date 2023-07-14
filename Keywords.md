@@ -140,9 +140,9 @@ r - remove text
 
 h - hide text
 
-f - Flash with Fade On/Off
+f - flash with On/Off mode
 
-ff - Flash with Fade In/Out
+ff - flash with fade In/Out mode
 
 
 Example: \_cfv=[neq,,,red,,iu], [gte,100, yellow,\#00F9]
