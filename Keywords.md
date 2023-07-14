@@ -86,9 +86,18 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
 
-## \_cfv=colHeader, operator, value, textColor, backgroundColor, fontWeight, options
+## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
-Colorize Field by Value. Can be used with grids and lists. Used to change the color of the text and background of a cell, based on its value. It is also possible to set the following styles: font weight (bold, extrabold , 700), underline and italic. It is also possible to set the style to propagate across the whole row. The colors support named values (ex: red, purple) or hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow).
+Colorize Field by Value. Can be used with grids and lists. Used to compare the content of a cell to a reference value, and apply the following:
+
+* Change the text and background colors
+* Set the following styles: font weight (bold, extrabold , 700), underline and italic
+* Affect the whole cell or only the text within
+* Propagate the style across the whole row
+* Flash the cell with On/Off or Fade In/Out modes, and an adjustable rate
+* Hide or remove the cell's text
+
+The colors formats support are named values (ex: red, purple) and hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow).
 
 The parameters are as follows:
 
@@ -106,7 +115,7 @@ The parameters are as follows:
 -   lt (less than)
 -   lte (less than or equal to)
 
-**value** (required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special token can be used instead: ktlRefVal. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by the selector.
+**referenceValue** (required): Any text or numeric value. For “empty” string, leave two consecutive commas. A special keyword can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically, instead of a fixed value. When used, an additional group must be added to provide the element selector where the text resides. This group will start with the token ktlRefVal, followed by a _Universal Selector_.
 
 **textColor** (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
@@ -123,6 +132,15 @@ i - italic
 t - text only
 
 p - propagate style to whole row
+
+r - remove text
+
+h - hide text
+
+f - Flash with Fade On/Off
+
+ff - Flash with Fade In/Out
+
 
 Example: \_cfv=[neq,,,red,,iu], [gte,100, yellow,\#00F9]
 
