@@ -20,9 +20,20 @@ Some keywords can also be used with **options** that will affect their behavior.
 
 Here are the available options:
 
--   **ktlRoles**: Allows defining to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
--   **ktlSel**: Allows defining a “qualified CSS selector” to which the keyword will be applied.
--   **ktlRefVal**: A CSS selector from which the text will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if numeric value is higher than reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a numeric value, a calculated summary like Avg, Max or Min, or a text value.
+-   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
+-   **ktlTarget** (formerly ktlSel): A Universal Selector that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+-   **ktlRefVal**: A Universal Selector from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal* Selectors below for accepted values.
+
+Universal Selectors
+
+The Universal Selectors provide a simplified and flexible method of specifying elements for processing. If the user prefers using the **field_id** and **view_id** syntax, it will work. Using the **View Title** and **Field Label** will also work, as well as a mixed combination.
+
+The syntax can be one of the following:
+
+-   **view_id, field_id**: Order is not important.
+    -   **field_id**: View ID is assumed to be the same as the keyword’s container.
+    -   **field label, view title**: The order is important, field must be followed by view.
+    -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
 Examples:
 
@@ -264,7 +275,7 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a CSS selector. This will **merge** your new style to any existing style. Can be used with the ktlSel option.
+To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlSel option.
 
 Ex: `_style=[min-width:250px],[ktlSel,.kn-button]`
 
@@ -282,7 +293,7 @@ The options are:
 
 -   **None** (leave empty): for the view where the keyword is placed
 -   **page**: to apply to whole page
--   **sel,selectorString**: to apply to a specific valid CSS selector
+-   **sel,selectorString**: to apply to a specific valid jQuery selector
 
 Ex: **\_zoom=120,sel,.myClass**
 
