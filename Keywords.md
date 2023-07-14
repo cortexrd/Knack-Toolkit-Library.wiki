@@ -24,7 +24,7 @@ Here are the available options:
 -   **ktlTarget** (formerly ktlSel): A Universal Selector that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
 -   **ktlRefVal**: A Universal Selector from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal* Selectors below for accepted values.
 
-Universal Selectors
+## Universal Selectors
 
 The Universal Selectors provide a simplified and flexible method of specifying elements for processing. If the user prefers using the **field_id** and **view_id** syntax, it will work. Using the **View Title** and **Field Label** will also work, as well as a mixed combination.
 
@@ -35,7 +35,7 @@ The syntax can be one of the following:
 -   **field label, view title**: The order is important, field must be followed by view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
-Examples:
+## Examples
 
 **\_ni= [Amount, Phone], [ktlRoles, !Developer]**
 
