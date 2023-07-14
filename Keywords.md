@@ -104,7 +104,7 @@ The color formats supported are:
 
 The parameters are as follows:
 
-**colHeader** (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.
+**colHeader** (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.  Note: if used in a field, the colHeader must be provided and must match the field name.
 
 **operator** (required):
 
