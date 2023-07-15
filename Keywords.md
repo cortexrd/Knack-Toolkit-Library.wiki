@@ -21,7 +21,8 @@ Some keywords can also be used with **options** that will affect their behavior.
 Here are the available options:
 
 -   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
--   **ktlTarget** (formerly ktlSel): A _Universal Selector_ that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+-   **ktlSel**: A deprecated selector that has been replaced by ktlTarget below.
+-   **ktlTarget**: A _Universal Selector_ that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
 -   **ktlRefVal**: A _Universal Selector_ from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal Selectors* below for accepted values.
 
 ## Universal Selectors
@@ -31,11 +32,17 @@ The Universal Selectors provide a simplified and flexible method of specifying e
 The syntax can be one of the following:
 
 -   **view_id, field_id**: When providing both, in the ID form, the order is not important.
--   **field_id**: When providing only the field ID, then the view ID defaults to the same as this keyword’s container.
+-   **field_id or field label**: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. In this case, the value to be compared will be this field'd, for each record of a grid or list view.
 -   **field label, view title**: When providing both but using their textual format, then the order is important. The field must be first, followed by the view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
-## Examples
+### Universal Selectors examples
+
+**_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal,Average Sales, Store Details], [ktlTarget,Item Desc], [ktlRoles,Visitor]**
+
+This keyword command is added to the description of a grid view.  It will compare each row's Price field against a reference value found in the field Average Sales of a details view entitled Store Details.  If the value is greater than or equal, then the text of the Item Desc field of this grid's row view will be colorized blue and the cell will have a pale green background.  But this will only take effect if the logged-in account has the Visitor role.
+
+## Keyword examples
 
 **\_ni= [Amount, Phone], [ktlRoles, !Developer]**
 
