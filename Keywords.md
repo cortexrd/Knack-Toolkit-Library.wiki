@@ -36,11 +36,11 @@ The syntax can be one of the following:
 -   **field label, view title**: When providing both but using their textual format, then the order is important. The field must be first, followed by the view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
-### Universal Selectors examples
+#### Universal Selectors examples
 
-**_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal,Average Sales, Store Details], [ktlTarget,Item Desc], [ktlRoles,Visitor]**
+**_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]**
 
-This keyword command is added to the description of a grid view.  It will compare each row's Price field against a reference value found in the field Average Sales of a details view entitled Store Details.  If the value is greater than or equal, then the text of the Item Desc field of this grid's row view will be colorized blue and the cell will have a pale green background.  But this will only take effect if the logged-in account has the Visitor role.
+This keyword command is added to the description of a grid view.  It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales.  If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue and the cell will have a pale green background.  But this will only take effect if the logged-in account has the Manager role.
 
 ## Keyword examples
 
