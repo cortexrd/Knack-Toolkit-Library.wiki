@@ -132,16 +132,16 @@ Then any additional libraries that you’re using:
 
 .code\\Lib\\SomeOtherCoolLib\\CoolLibCode.js
 
-To sum up as a nice directory tree, you will have something like this :
-
-<Your root>
-├── KnackApps
-│   ├── YourApp1
+To sum up, as a nice directory tree, you will have something like this :
+```
+<Your root>  
+├── KnackApps  
+│   ├── YourApp1  
 │   │   └── YourApp1.js
-│   └── YourApp2
+│   └── YourApp2  
 │       └── YourApp2.js
-└── Lib
-    ├── KTL
+└── Lib  
+    ├── KTL  
     │   ├── KTL.js
     │   ├── KTL.css
     │   ├── KTL_Defaults.js
@@ -149,8 +149,9 @@ To sum up as a nice directory tree, you will have something like this :
     │   ├── KTL_Start.js
     │   ├── Docs
     │   ├── NodeJS
-    │   └── NodeJS
+    │   └── NodeJS  
     │       ├── NodeJS_MergeFiles.js
     │       └── NodeJS_FileServer.js
-    └── SomeOtherCoolLib
+    └── SomeOtherCoolLib  
         └── CoolLibCode.js
+```
