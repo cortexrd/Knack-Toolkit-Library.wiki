@@ -134,66 +134,7 @@ Provides field-related features like auto-select all text on focus, convert from
 
 In the Builder, when you edit a field in the schema view, there’s a Description text box, where you can put your own notes, as a developer. Now, this can also be used by the KTL to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
-Here is the list:
-
-**\_uc**: to convert text to uppercase in real-time
-
-**\_num**: Numeric characters only, including decimal dot. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
-
-**\_int**: Integer characters only (0-9). This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
-
-**\_ip**: enforce IP format, with automatic colons and hex char real-time validation (not yet implemented).
-
-**\_lud and \_lub**: Last Updated Date and Last Updated By. Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
-
-**\_cfv=[params1], [params2]**: Colorize Field by Value. Can be used with grids and lists. Used to change the color of the text and background of a cell, based on its value. It is also possible to set the following styles: font weight (bold, extrabold , 700), underline and italic. It is also possible to set the style to propagate across the whole row. The colors support named values (ex: red, purple) or hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow).
-
-The parameters syntax is as follows:
-
-**\_cfv= [operator, value, textColor, backgroundColor, fontWeight, options]**
-
-operator (required):
-
--   eq (equals)
--   neq (not equals)
--   gt (greater than)
--   gte (greater than or equal to)
--   lt (less than)
--   lte (less than or equal to)
--   sw (starts with)
--   ew (ends with)
-
-value (required): Any textual or numeric value. For “empty” string, leave two consecutive commas.
-
-textColor (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
-
-backgroundColor (optional): Same as above. Will colorize the cell or only the text if the “t” option is included.
-
-fontWeight (optional): Any named value like “bold”, or “lighter”, or a numeric values like 700. Omit or leave empty for default.
-
-options (optional): Possible values are
-
-u - underline
-
-i - italic
-
-t - text only
-
-p - propagate style to whole row
-
-Example: \_cfv=[ne,,,red,,iu], [gte,100, yellow,\#00F9]
-
-The first group between square brackets will set the background in red when the value is not blank and set the text style to default weight, italics and underlined. The second one will set the text color to yellow and the background in blue at 56.3 % transparency, when the value is greater than or equal to 100.
-
-Additional notes:
-
--   The square brackets are optional if you have only one group of parameters
--   Be careful to avoid conflicting conditions, since they will give unpredictable results.
--   The group of parameters are applied from left to right, so that if you have overlapping conditions, the last one will have precedence.
--   Transparency is useful to combine the visual effects of various colors
--   This keyword must be used in the field’s description. It will take effect in all grids and lists where used.
--   This keyword can also be used in the view title or description.
--   Using both in the view and in the field is supported but need extra care to avoid conflicting conditions. When using both, the field keyword has precedence over the view’s.
+The complete keyword list can be found here:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
 
 ## Views
 
@@ -230,68 +171,7 @@ Provides view-related features.
 
 You can add reserved keywords **at the end of your view’s title** **or description** to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
-Here is the list:
-
-**\_ar=n**: Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If no or invalid parameter is given, the default is 60 seconds. It is possible to manually start/stop the process using the autoRefresh function.
-
-**\_hv**: Hidden View. Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
-
-**\_ht**: Hidden view Title. Used to save real-estate while keeping the title in the Builder.
-
-**\_hc=colHeader1, colHeader2**: Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
-
-**\_hf=fieldName1, fieldName2**: Hidden Fields. To hide fields in a view, based on their exact names. Typically used with utility fields that don’t need to be visible.
-
-**\_rc=colHeader1, colHeader2**: Removed Columns. To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
-
-This option is “somewhat” a bit more secure than \_hc since it’s not as easy to peek at data from the browser’s console. Though someone could intercept the data *before* it’s been removed, i.e. while it’s being sent by the server, so keep this in mind.
-
-**\_nf=field_x, field_y, field_z**: No Filtering. Will prevent filtering on these fields, even if they are visible in the table.
-
-**\_ni=colHeader1, colHeader2**: No Inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing is required for API calls in tables, but not always desirable at the user interface. This provides a solution.
-
-Notes:
-
--   It is possible to allow inline editing for a specific field by adding an exclamation mark as the first character. Ex: **\_ni=!Phone Number, !Address** will disable inline editing for the whole grid, except for the columns with headers Phone Number and Address.
--   About \_ni security: use this keyword with caution as it only disables the user interface. Someone with coding skills and bad intentions could still modify the data using commands in the console.
-
-**\_dr=rowsNumber**: Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder. This is applied when the page is first opened.
-
-**\_lf= vTitle1,vTitle2**: Linked Filters. Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
-
-**\_dtp**: Add Date/Time Picker to a table. The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
-
-**\_rvs=vTitle1,vTitle2**: Refresh Views after a Submit. Add this to a form’s title and when it is submitted successfully, will refresh any other views specified. Use the exact full title text, separated by commas, spaces are allowed.
-
-Ex: **Customer Sale \_rvs=Client Sales, Store Sales**
-
-Here, the form’s visible title will be “Customer Sales”, and when submitted successfully, the two views with the title “Client Sales” and “Store Sales” will be refreshed.
-
-**\_rvr=vTitle1,vTitle2**: Refresh Views after a Refresh. Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
-
-**\_rvd=vConfTitle,vTitle1,vTitle2**: Refresh Views after a Drop. Used to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized in a Calendar view. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
-
-**\_qt=bgColorTrue,bgColorFalse**: Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop. Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors can be app-wide or on a per-view basis, as desired. See quickToggleParams for details in the KTL_KnackApp.js file.
-
-**\_mc=colHeader**: Match Color of the whole row to the cell at a specific column in a table. Can be used in conjunction with the \_qt feature to use its colors.
-
-**\_uvc=fldName1, fldName2**: Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This features requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the [Advanced Keywords Setup](#advanced-keywords-setup).
-
-**\_uvx=str1, str2**: Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the [Advanced Keywords Setup](#advanced-keywords-setup).
-
-**\_cfv=[params1], [params2]**: Colorize Field by Value. See \_cfv in fields description for all details.
-
-**\_km:** Triggers the Kiosk mode for that page. This only applies for any role other than Developer. For the accounts having the Developer role, it is possible to switch back and forth between the Normal and Kiosk modes by clicking on the version info bar, provided that it is accessible.
-
-**\_kr**: Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
-
-**\_kb**: Kiosk add Back button.
-
-**\_kd**: Kiosk add Done button.
-
-**\_al**: Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
-
-**\_yourOwnKeywords**: You can also add your own app-specific keywords and process them in the callback function processViewKeywords.
+The complete keyword list can be found here:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
 
 ## Scenes
 
