@@ -131,3 +131,26 @@ And still under the .**code** folder, this is where you add your own app files. 
 Then any additional libraries that you’re using:
 
 .code\\Lib\\SomeOtherCoolLib\\CoolLibCode.js
+
+To sum up as a nice directory tree, you will have something like this :
+
+<Your root>
+├── KnackApps
+│   ├── YourApp1
+│   │   └── YourApp1.js
+│   └── YourApp2
+│       └── YourApp2.js
+└── Lib
+    ├── KTL
+    │   ├── KTL.js
+    │   ├── KTL.css
+    │   ├── KTL_Defaults.js
+    │   ├── KTL_Loader.js
+    │   ├── KTL_Start.js
+    │   ├── Docs
+    │   ├── NodeJS
+    │   └── NodeJS
+    │       ├── NodeJS_MergeFiles.js
+    │       └── NodeJS_FileServer.js
+    └── SomeOtherCoolLib
+        └── CoolLibCode.js
