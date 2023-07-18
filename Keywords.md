@@ -111,7 +111,7 @@ The color formats supported are:
 
 The parameters are as follows:
 
-**colHeader** (optional): If provided, the colorization will be applied to the cells of the column having this header. If omitted, colorization will apply to all grid cells.  Note: if used in a field, the colHeader must be provided and must match the field name.
+**colHeader** (required): The colorization will be applied to the cells of the column having this header. The field ID can also be used instead of the header text.  Note: if used in a field, the colHeader must match the field name.
 
 **operator** (required):
 
@@ -154,7 +154,7 @@ ff - flash with fade In/Out mode
 
 Example: \_cfv=[Discount,neq,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
-The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to default weight, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
+The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to bold, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
 
 **Additional notes:**
 
