@@ -32,7 +32,7 @@ The Universal Selectors provide a simplified and flexible method of specifying e
 The syntax can be one of the following:
 
 -   **view_id, field_id**: When providing both, in the ID form, the order is not important.
--   **field_id or field label**: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. In this case, the value to be compared will be this field'd, for each record of a grid or list view.
+-   **field_id or field label**: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. In this case, the value to be compared will be this field's, for each record of a grid, list or details view.
 -   **field label, view title**: When providing both but using their textual format, then the order is important. The field must be first, followed by the view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
 
@@ -95,7 +95,7 @@ Will create a QR code of 200x200 pixels for the first field found, without the t
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
-Colorize Field by Value. Can be used with grids and lists. Used to compare the content of a cell to a reference value, and apply the following:
+Colorize Field by Value. Can be used with grids, lists and details views. Used to compare the content of a cell to a reference value, and apply the following:
 
 * Change the text and background colors
 * Set the following styles: font weight (bold, extrabold , 700), underline and italic
