@@ -153,7 +153,7 @@ f - flash with On/Off mode
 ff - flash with fade In/Out mode
 
 
-Example: \_cfv=[Discount,neq,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
+Example: \_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
 The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to bold, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
 
