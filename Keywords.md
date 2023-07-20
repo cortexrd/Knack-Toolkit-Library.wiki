@@ -21,7 +21,6 @@ Some keywords can also be used with **options** that will affect their behavior.
 Here are the available options:
 
 -   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
--   **ktlSel**: A deprecated selector that has been replaced by ktlTarget below.
 -   **ktlTarget**: A _Universal Selector_ that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
 -   **ktlRefVal**: A _Universal Selector_ from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal Selectors* below for accepted values.
 
@@ -52,7 +51,7 @@ Will disable Inline Editing of two columns of a grid having headers Amount and P
 
 Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
 
-**\_zoom=[120], [ktlSel, \#view_123 .kn-table], [ktlRoles, Senior, Visually Impaired]**
+**\_zoom=[120], [ktlTarget, \#view_123 .kn-table], [ktlRoles, Senior, Visually Impaired]**
 
 Will zoom view_123’s table by 20% for seniors and users with low vision.
 
@@ -304,9 +303,9 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 ## \_style
 
-To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlSel option.
+To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
 
-Ex: `_style=[min-width:250px],[ktlSel,.kn-button]`
+Ex: `_style=[min-width:250px],[ktlTarget,.kn-button]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
