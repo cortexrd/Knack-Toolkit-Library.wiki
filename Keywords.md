@@ -115,11 +115,12 @@ The parameters are as follows:
 
 **operator** (required):
 
--   eq (equals)
--   neq (not equals)
+-   is (equals - textual)
+-   not (not equals)
 -   has (contains text)
 -   sw (starts with)
 -   ew (ends with)
+-   equ (equals - numeric)
 -   gt (greater than)
 -   gte (greater than or equal to)
 -   lt (less than)
