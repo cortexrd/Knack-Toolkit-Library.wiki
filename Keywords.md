@@ -14,6 +14,8 @@
 
 For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
 
+Some keywords support multiple instances of that same keyword in a given view or field.
+
 # Keyword Parameters
 
 Some keywords require one or more parameters, and some may be optional. When using parameters, the equal sign “=”operator is added after the keyword, followed by the parameter(s). If multiple parameters are used, the comma is the separator and spaces are allowed.
@@ -24,7 +26,7 @@ The keywords are not case-sensitive, but the parameters are and must always be a
 
 # Parameter Groups
 
-Some keywords can accept many **groups** of parameters in a chain. In those cases, the groups are enclosed in **square brackets**. All groups must be separated by a comma.
+Some keywords can accept many groups of parameters in a chain. In those cases, the groups are enclosed in square brackets. All groups must be separated by a comma.
 
 Example of a keywords using two groups:
 
@@ -81,9 +83,9 @@ Will colorize the column having the title “Sales” with yellow text on dark g
 
 # Keywords List
 
-Note: for any keyword used in a field or view, **only one instance of each kind** can be used. If more than one are included, only the last one will take effect.
-
 Here's the complete list of all keywords, in alphabetical order.
+
+You will see what is specific to each such as where to use them (ex: view, field), what are the supported options and if possible to use multiple instances.
 
 ## \_al
 
