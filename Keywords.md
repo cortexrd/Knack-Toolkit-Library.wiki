@@ -2,7 +2,7 @@
 
 [About Keywords](#about-keywords)
 
-[Keyword Options](#keyword-options)
+[Keyword Options](#keyword-parameters)
 
 [Keywords List](#keywords-list)
 
@@ -14,32 +14,52 @@
 
 For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
 
+# Keyword Parameters
+
+Some keywords require one or more parameters, and some may be optional. When using parameters, the equal sign “=”operator is added after the keyword, followed by the parameter(s). If multiple parameters are used, the comma is the separator and spaces are allowed.
+
+Ex: \_rvs=vTitle1, vTitle2
+
+The keywords are not case-sensitive, but the parameters are and must always be an **exact match** to take effect. There are a few exceptions, and they will be clearly documented.
+
+# Parameter Groups
+
+Some keywords can accept many **groups** of parameters in a chain. In those cases, the groups are enclosed in **square brackets**. All groups must be separated by a comma.
+
+Example of a keywords using two groups:
+
+\_cfv=**[**Column1,neq,,,red,,iu**]**, **[**Column2,gte,100, yellow,\#00F9**]**
+
 # Keyword Options
 
-Some keywords can also be used with **options** that will affect their behavior. When used, the parameters and the options MUST be enclosed in square brackets, due to multiple parameter groups.
+Some keywords can also be used with **options** that will affect their behavior. The options are always used in a separate group. This means that when used, the keyword parameters and the options must both be enclosed in square brackets, due to multiple parameter groups. The placement of the option group is not important. Only one instance of a given option kind is allowed per keyword. But there may be several different option kinds used in combination, each in their respective group.
 
 Here are the available options:
 
--   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before.
--   **ktlTarget**: A _Universal Selector_ that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
--   **ktlRefVal**: A _Universal Selector_ from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal Selectors* below for accepted values.
+-   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before. This option has the highest precedence. It is being evaluated before anything else, and if this condition is not satisfied, the keyword will not be executed. It is possible to add several roles, separated by a comma. The roles are compared from left to right against the roles of the logged-in account. As soon as a false condition is met, the keyword execution is aborted.
+-   **ktlTarget**: A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+-   **ktlRefVal**: A *Universal Selector* (see below) from which the text or numeric value will be extracted and used in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Avg, Max or Min. See *Universal Selectors* below for accepted values.
 
 ## Universal Selectors
 
-The Universal Selectors provide a simplified and flexible method of specifying elements for processing. If the user prefers using the **field_id** and **view_id** syntax, it will work. Using the **View Title** and **Field Label** will also work, as well as a mixed combination.
+The Universal Selectors is a concept that provides a simplified and flexible method of specifying elements for processing. If the user prefers using the **field_id** and **view_id** syntax, it will work. Using the **View Title** and **Field Label** will also work, as well as a mixed combination.
 
 The syntax can be one of the following:
 
 -   **view_id, field_id**: When providing both, in the ID form, the order is not important.
--   **field_id or field label**: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. In this case, the value to be compared will be this field's, for each record of a grid, list or details view.
+-   **field_id** or **field label** only: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container.
 -   **field label, view title**: When providing both but using their textual format, then the order is important. The field must be first, followed by the view.
--   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements.
+-   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements.
 
 #### Universal Selectors examples
 
-**_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]**
+**\_cfv=[Price, lt, ktlRefVal, red, yellow, ,i], [ktlRefVal, Reg Price], [ktlTarget, Price, Item Desc], [ktlRoles, !Manager, !Supervisor]**
 
-This keyword command is added to the description of a grid view.  It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales.  If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue and the cell will have a pale green background.  But this will only take effect if the logged-in account has the Manager role.
+This keyword command is added to the description of a list view. It will compare each record’s Price field against a reference value: the field named Reg Price of the same view, same record. If Price is less than Reg Price, the Price and Item Desc fields will be colorized with red italics text on a yellow background. But this will not take effect if the logged-in account has either the role Manager or Supervisor.
+
+**\_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]**
+
+This keyword command is added to the description of a grid view. It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales. If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue and the cell will have a pale green background. But this will only take effect if the logged-in account has the Manager role.
 
 ## Keyword examples
 
@@ -96,21 +116,21 @@ Will create a QR code of 200x200 pixels for the first field found, without the t
 
 Colorize Field by Value. Can be used with grids, lists and details views. Used to compare the content of a cell to a reference value, and apply the following:
 
-* Change the text and background colors
-* Set the following styles: font weight (bold, extrabold , 700), underline and italic
-* Affect the whole cell or only the text within
-* Propagate the style across the whole row
-* Flash the cell with On/Off or Fade In/Out modes, and an adjustable rate
-* Hide or remove the cell's text
+-   Change the text and background colors
+-   Set the following styles: font weight (bold, extrabold , 700), underline and italic
+-   Affect the whole cell or only the text within
+-   Propagate the style across the whole row
+-   Flash the cell with On/Off or Fade In/Out modes, and an adjustable rate
+-   Hide or remove the cell's text
 
 The color formats supported are:
 
-* named values (ex: red, purple)
-* hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow)
+-   named values (ex: red, purple)
+-   hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow)
 
 The parameters are as follows:
 
-**colHeader** (required): The colorization will be applied to the cells of the column having this header. The field ID can also be used instead of the header text.  Note: if used in a field, the colHeader must match the field name.
+**colHeader** (required): The colorization will be applied to the cells of the column having this header. The field ID can also be used instead of the header text. Note: if used in a field, the colHeader must match the field name.
 
 **operator** (required):
 
@@ -125,7 +145,7 @@ The parameters are as follows:
 -   lt (less than)
 -   lte (less than or equal to)
 
-**referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically. When used, this option must be added as the first token of an additional group, followed by a comma and an _Universal Selector_ that fetches the reference value in real-time.
+**referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically. When used, this option must be added as the first token of an additional group, followed by a comma and an *Universal Selector* that fetches the reference value in real-time.
 
 **textColor** (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
@@ -151,7 +171,6 @@ f - flash with On/Off mode
 
 ff - flash with fade In/Out mode
 
-
 Example: \_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
 The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to bold, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
@@ -164,7 +183,7 @@ The first group between square brackets will set the background in red and text 
 -   Transparency is useful to combine the visual effects of various colors
 -   This keyword can be used in a view’s title or description.
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
--   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion.  Using transparency helps combining colors while maintaining the desired visual cue.
+-   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
 
 ## \_dr=rowsNumber
 
