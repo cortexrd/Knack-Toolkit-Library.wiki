@@ -93,6 +93,13 @@ You will see what is specific to each such as where to use them (ex: view, field
 
 Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
 
+Supported:
+
+-   Multiple Instances: no
+-   ktlRoles: no
+-   ktlTarget: no
+-   ktlRefVal: no
+
 ## \_ar=n
 
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
