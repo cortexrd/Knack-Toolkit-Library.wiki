@@ -40,7 +40,8 @@ Here are the available options:
 
 -   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before. This option has the highest precedence. It is being evaluated before anything else, and if this condition is not satisfied, the keyword will not be executed. It is possible to add several roles, separated by a comma. The roles are compared from left to right against the roles of the logged-in account. As soon as a false condition is met, the keyword execution is aborted.
 -   **ktlTarget**: A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
--   **ktlRefVal**: A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. See *Universal Selectors* below for accepted values.
+-   **ktlRefVal**: A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. If the ktlRefVal contains only a field without a view, then the keyword’s view is used, and this field’s value becomes the reference in the comparison process for each record. See *Universal Selectors* below for accepted values.
+-   **ktlSummary**: This is actually a “sub-option” of the ktlRefVal option. It is used to specify that the reference value shall be taken from a summary section, at the intersection of a row and column, using their label. If a view is specified, it must be the last parameter. If omitted, the current view is assumed by default.
 
 For some examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
 
@@ -93,13 +94,6 @@ You will see what is specific to each such as where to use them (ex: view, field
 
 Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
 
-Supported:
-
--   Multiple Instances: no
--   ktlRoles: no
--   ktlTarget: no
--   ktlRefVal: no
-
 ## \_ar=n
 
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
@@ -122,6 +116,8 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 `_bcg=,,h`
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
+
+Supported options: ktlRoles
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
@@ -195,6 +191,8 @@ The first group between square brackets will set the background in red and text 
 -   This keyword can be used in a view’s title or description.
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
 -   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
+
+Supported options: ktlRoles, Multiple Instances, ktlTarget, ktlRefVal, ktlSummary
 
 ## \_dr=rowsNumber
 
