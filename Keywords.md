@@ -30,7 +30,7 @@ Some keywords can accept many groups of parameters in a chain. In those cases, t
 
 Example of a keywords using two groups:
 
-\_cfv=**[**Column1,neq,,,red,,iu**]**, **[**Column2,gte,100, yellow,\#00F9**]**
+\_cfv=[Column1,neq,,,red,,iu], [Column2,gte,100, yellow,\#00F9]
 
 # Keyword Options
 
