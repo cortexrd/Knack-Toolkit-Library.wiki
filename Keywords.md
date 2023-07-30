@@ -92,13 +92,25 @@ You will see what is specific to each such as where to use them (ex: view, field
 
 ## \_al
 
+**Used in**: Fields
+
+**Supported options**: None
+
 Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
 
 ## \_ar=n
 
+**Used in**: Views
+
+**Supported options**: None
+
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
 ## \_bcg=size, fieldId, h
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the specified field.
 
@@ -198,33 +210,65 @@ The first group between square brackets will set the background in red and text 
 
 ## \_dr=rowsNumber
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder.
 
 ## \_dtp
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 Add Date/Time Picker to a table. The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
 
 ## \_ha
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Header Alignment. When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
 
 ## \_hc=colHeader1, colHeader2
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
 ## \_hf=fieldName1, fieldName2
 
+**Used in**: Views
+
+**Supported options**: ktlRoles, Multiple Instances
+
 Hidden Fields. To hide fields in a form or details view, based on their exact names. Typically used with utility fields that don't need to be visible.
 
 ## \_ht
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 Hidden view Title. Used to save real-estate while keeping the title in the Builder.
 
 ## \_hv
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Hidden View. Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
 
 ## \_int
+
+**Used in**: Fields
+
+**Supported options**: None
 
 Integer characters only (0-9). This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
 
@@ -234,25 +278,49 @@ Enforce IP format, with automatic colons and hex char real-time validation (not 
 
 ## \_kb
 
+**Used in**: Views
+
+**Supported options**: None
+
 Kiosk add Back button.
 
 ## \_kd
+
+**Used in**: Views
+
+**Supported options**: None
 
 Kiosk add Done button.
 
 ## \_km
 
+**Used in**: Views
+
+**Supported options**: None
+
 Triggers the Kiosk mode for that page. This only applies for any role other than Developer. For the accounts having the Developer role, it is possible to switch back and forth between the Normal and Kiosk modes by clicking on the version info bar, provided that it is accessible.
 
 ## \_kr
+
+**Used in**: Views
+
+**Supported options**: None
 
 Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
 
 ## \_lf=vTitle1,vTitle2
 
+**Used in**: Views
+
+**Supported options**: None
+
 Linked Filters. Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
 ## \_lub and \_lud
+
+**Used in**: Fields
+
+**Supported options**: None
 
 Last Updated By and Last Updated Date. Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
 
