@@ -236,7 +236,7 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, Multiple instances
 
 Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
@@ -326,13 +326,25 @@ Last Updated By and Last Updated Date. Both must be used together. \_lud is a da
 
 ## \_mc=colHeader
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Match Color of the whole row to the cell at a specific column in a table. Can be used in conjunction with the \_qt feature to use its colors.
 
 ## \_nf=field_x, field_y, field_z
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 No Filtering. Will prevent filtering on these fields, even if they are visible in the table.
 
 ## \_ni=colHeader1, colHeader2
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 No Inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing is required for API calls in tables, but not always desirable at the user interface. This provides a solution.
 
@@ -343,17 +355,33 @@ Notes:
 
 ## \_notes
 
+**Used in**: Views
+
+**Supported options**: None
+
 Allows entering development notes or instructions in a view's title or description. Similar to the Description text box in a field.
 
 ## \_num
+
+**Used in**: Fields
+
+**Supported options**: None
 
 Numeric characters only, including decimal dot. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
 
 ## \_qt=bgColorTrue,bgColorFalse
 
+**Used in**: Views and Fields
+
+**Supported options**: ktlRoles
+
 Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop. Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired. To override the app-wide default colors, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
 
 ## \_rc=colHeader1, colHeader2
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, Multiple Instances
 
 Removed Columns. To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
 
@@ -361,13 +389,25 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 ## \_rvd=vConfTitle,vTitle1,vTitle2
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Refresh Views after a Drag’n Drop. Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
 
 ## \_rvr=vTitle1,vTitle2
 
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
 Refresh Views after a Refresh. Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
 
 ## \_rvs=vTitle1,vTitle2
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
 
 Refresh Views after a Submit. Add this to a form’s title and when it is submitted successfully, will refresh any other views specified. Use the exact full title text, separated by commas, spaces are allowed.
 
@@ -377,17 +417,33 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 
 ## \_uc
 
+**Used in**: Fields
+
+**Supported options**: None
+
 To convert text to uppercase in real-time
 
 ## \_uvc=fldName1, fldName2
+
+**Used in**: Views and Fields (in tandem)
+
+**Supported options**: None
 
 Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
 
 ## \_uvx=str1, str2
 
+**Used in**: Views and Fields (in tandem)
+
+**Supported options**: None
+
 Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
 
 ## \_oln=url
+
+**Used in**: Views (Rich Text only)
+
+**Supported options**: None
 
 Open Link in New page. To redirect your browser to another URL, in a new tab. In the rich text, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
@@ -397,9 +453,17 @@ When clicked on the Support top menu, a new tab will be opened to the Cortex R&D
 
 ## \_ols=url
 
+**Used in**: Views (Rich Text only)
+
+**Supported options**: None
+
 Open Link in Same page. To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
 ## \_style
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, Multiple Instances, ktlTarget
 
 To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
 
@@ -409,9 +473,17 @@ Will set all Knack buttons in the page (those having class kn-button) to have a 
 
 ## \_yourOwnKeywords
 
+**Used in**: Your implementation
+
+**Supported options**: Your implementation
+
 You can also add your own app-specific keywords and process them in the callback function processViewKeywords.
 
 ## \_zoom=zoomValue, options
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, ktlTarget
 
 Applies a zoom value in percentage to a specified element.
 
