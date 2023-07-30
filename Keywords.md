@@ -184,6 +184,8 @@ i - italic
 
 t - text only
 
+b - ignore blank cells
+
 p - propagate style to whole row
 
 r - remove text
