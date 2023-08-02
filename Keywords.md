@@ -129,13 +129,11 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
 
-Supported options: ktlRoles
-
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
 **Used in**: Views and Fields
 
-**Supported options**: ktlRoles, Multiple Instances, ktlTarget, ktlRefVal, ktlSummary
+**Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget, ktlRefVal, ktlSummary
 
 Colorize Field by Value. Can be used with grids, lists and details views. Used to compare the content of a cell to a reference value, and apply the following:
 
@@ -210,6 +208,24 @@ The first group between square brackets will set the background in red and text 
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
 -   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
 
+## \_cls=class1, class2
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget
+
+Add/Remove Classes. To remove a class, add an exclamation mark in front of it.
+
+Example:
+
+## \_cls=[ktlFlashingOnOff], [ktlTarget, .kn-view thead]
+
+Will flash the headers of all tables on the page.
+
+**\_cls=[!is-small], [ktlTarget, \#view_206 th .is-small], [ktlRoles, Sales]**
+
+Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
+
 ## \_dr=rowsNumber
 
 **Used in**: Views
@@ -238,7 +254,7 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, Multiple instances
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
 Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
@@ -246,7 +262,7 @@ Hidden Columns. To hide a grid’s columns, based on the header’s exact text. 
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, Multiple Instances
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
 Hidden Fields. To hide fields in a form or details view, based on their exact names. Typically used with utility fields that don't need to be visible.
 
@@ -383,7 +399,7 @@ Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks 
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, Multiple Instances
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
 Removed Columns. To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
 
@@ -465,7 +481,7 @@ Open Link in Same page. To redirect your browser to another URL, on the same pag
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, Multiple Instances, ktlTarget
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget
 
 To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
 
