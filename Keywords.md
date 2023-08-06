@@ -208,6 +208,8 @@ The first group between square brackets will set the background in red and text 
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
 -   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
 
+[Video demo](https://www.youtube.com/watch?v=OoYoPEMKF-c)
+
 ## \_cls=class1, class2
 
 **Used in**: Views
