@@ -98,6 +98,8 @@ You will see what is specific to each such as where to use them (ex: view, field
 
 Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
 
+[Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=152s)
+
 ## \_ar=n
 
 **Used in**: Views
@@ -130,6 +132,8 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 \_bcg=,,h
 
 Will create a QR code of 200x200 pixels for the first field found, without the text.
+
+Video tutorial: none
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
@@ -230,6 +234,8 @@ Will flash the headers of all tables on the page.
 
 Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
 
+Video tutorial: none
+
 ## \_dr=rowsNumber
 
 **Used in**: Views
@@ -258,6 +264,8 @@ Add Date/Time Picker to a table. The table **must have a Date/Time field**, and 
 
 Header Alignment. When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
 
+[Video tutorial](https://youtu.be/OoYoPEMKF-c?t=924)
+
 ## \_hc=colHeader1, colHeader2
 
 **Used in**: Views
@@ -275,6 +283,8 @@ Hidden Columns. To hide a grid’s columns, based on the header’s exact text. 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
 Hidden Fields. To hide fields in a form or details view, based on their exact names. Typically used with utility fields that don't need to be visible.
+
+Video tutorial: none
 
 ## \_ht
 
@@ -310,6 +320,8 @@ Integer characters only (0-9). This will prevent entering any other characters e
 
 Enforce IP format, with automatic colons and hex char real-time validation (not yet implemented).
 
+Video tutorial: none
+
 ## \_kb
 
 **Used in**: Views
@@ -317,6 +329,8 @@ Enforce IP format, with automatic colons and hex char real-time validation (not 
 **Supported options**: None
 
 Kiosk add Back button.
+
+[Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
 ## \_kd
 
@@ -326,6 +340,8 @@ Kiosk add Back button.
 
 Kiosk add Done button.
 
+Video tutorial: none
+
 ## \_km
 
 **Used in**: Views
@@ -334,6 +350,8 @@ Kiosk add Done button.
 
 Triggers the Kiosk mode for that page. This only applies for any role other than Developer. For the accounts having the Developer role, it is possible to switch back and forth between the Normal and Kiosk modes by clicking on the version info bar, provided that it is accessible.
 
+Video tutorial: none
+
 ## \_kr
 
 **Used in**: Views
@@ -341,6 +359,8 @@ Triggers the Kiosk mode for that page. This only applies for any role other than
 **Supported options**: None
 
 Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
+
+[Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
 ## \_lf=vTitle1,vTitle2
 
@@ -359,6 +379,8 @@ Linked Filters. Add this to the main “controlling” view, and all other views
 **Supported options**: None
 
 Last Updated By and Last Updated Date. Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
+
+[Video tutorial](https://www.youtube.com/watch?v=sLsXNszD15M)
 
 ## \_mc=colHeader
 
@@ -410,6 +432,8 @@ Allows entering development notes or instructions in a view's title or descripti
 **Supported options**: None
 
 Numeric characters only, including decimal dot. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
+
+Video tutorial: same as \_int
 
 ## \_qt=bgColorTrue,bgColorFalse
 
@@ -495,6 +519,8 @@ To convert text to uppercase in real-time
 
 Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
 
+[Video tutorial](https://www.youtube.com/watch?v=vmiN8aM-bOY)
+
 ## \_uvx=str1, str2
 
 **Used in**: Views and Fields (in tandem)
@@ -517,6 +543,8 @@ Ex: \_oln=[Support](https://ctrnd.com)
 
 When clicked on the Support top menu, a new tab will be opened to the Cortex R&D Inc. website.
 
+Video tutorial: none
+
 ## \_ols=url
 
 **Used in**: Views (Rich Text only)
@@ -524,6 +552,8 @@ When clicked on the Support top menu, a new tab will be opened to the Cortex R&D
 **Supported options**: None
 
 Open Link in Same page. To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+
+Video tutorial: none
 
 ## \_style
 
@@ -537,6 +567,8 @@ Ex: `_style=[min-width:250px],[ktlTarget,.kn-button]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
+Video tutorial: none
+
 ## \_yourOwnKeywords
 
 **Used in**: Your implementation
@@ -544,6 +576,8 @@ Will set all Knack buttons in the page (those having class kn-button) to have a 
 **Supported options**: Your implementation
 
 You can also add your own app-specific keywords and process them in the callback function processViewKeywords.
+
+Video tutorial: none
 
 ## \_zoom=zoomValue, options
 
@@ -563,11 +597,15 @@ Ex: **\_zoom=120,sel,.myClass**
 
 Will zoom in at 120% all elements having the class myClass.
 
+Video tutorial: none
+
 ### Adding keywords to a rich text view to trigger features
 
 In the Builder, you can add a rich text view with these keywords to trigger special behavior.
 
 The page must have **only one view,** have the “Include this page in the Page Menu” flag active and be in the **top** **menu** (not in a sub-menu).
+
+Supported keywords: \_oln and \_ols.
 
 # Advanced Keywords Setup
 
