@@ -266,7 +266,7 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
-Video tutorial
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
 
 ## \_hf=fieldName1, fieldName2
 
@@ -419,7 +419,7 @@ Numeric characters only, including decimal dot. This will prevent entering any o
 
 Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop. Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired. To override the app-wide default colors, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
 
-Video tutorial
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1247s)
 
 ## \_rc=colHeader1, colHeader2
 
@@ -441,7 +441,7 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 Refresh Views after a Drag’n Drop. Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
 
-Video tutorial
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=377s)
 
 ## \_rvr=vTitle1,vTitle2
 
@@ -451,7 +451,7 @@ Video tutorial
 
 Refresh Views after a Refresh. Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
 
-Video tutorial
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=12s)
 
 ## \_rvs=vTitle1,vTitle2
 
