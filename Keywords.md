@@ -106,6 +106,8 @@ Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in 
 
 Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
+
 ## \_bcg=size, fieldId, h
 
 **Used in**: Views
@@ -208,7 +210,7 @@ The first group between square brackets will set the background in red and text 
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
 -   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
 
-[Video demo](https://www.youtube.com/watch?v=OoYoPEMKF-c)
+[Video tutorial](https://www.youtube.com/watch?v=OoYoPEMKF-c)
 
 ## \_cls=class1, class2
 
@@ -236,6 +238,8 @@ Will remove the *.is-small* class in view_206, if logged-in user has the Sales r
 
 Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder.
 
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1327s)
+
 ## \_dtp
 
 **Used in**: Views
@@ -243,6 +247,8 @@ Displayed Records. Sets the initial number of rows in a table, allowing to go be
 **Supported options**: ktlRoles
 
 Add Date/Time Picker to a table. The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
+
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
 ## \_ha
 
@@ -260,6 +266,8 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
+Video tutorial
+
 ## \_hf=fieldName1, fieldName2
 
 **Used in**: Views
@@ -276,6 +284,8 @@ Hidden Fields. To hide fields in a form or details view, based on their exact na
 
 Hidden view Title. Used to save real-estate while keeping the title in the Builder.
 
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=381s)
+
 ## \_hv
 
 **Used in**: Views
@@ -284,6 +294,8 @@ Hidden view Title. Used to save real-estate while keeping the title in the Build
 
 Hidden View. Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
 
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=255s)
+
 ## \_int
 
 **Used in**: Fields
@@ -291,6 +303,8 @@ Hidden View. Moves the view away from screen but kept in DOM. Used to save real-
 **Supported options**: None
 
 Integer characters only (0-9). This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
+
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=645s)
 
 ## \_ip
 
@@ -336,6 +350,8 @@ Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse.
 
 Linked Filters. Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
+
 ## \_lub and \_lud
 
 **Used in**: Fields
@@ -352,6 +368,8 @@ Last Updated By and Last Updated Date. Both must be used together. \_lud is a da
 
 Match Color of the whole row to the cell at a specific column in a table. Can be used in conjunction with the \_qt feature to use its colors.
 
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1353s)
+
 ## \_nf=field_x, field_y, field_z
 
 **Used in**: Views
@@ -359,6 +377,8 @@ Match Color of the whole row to the cell at a specific column in a table. Can be
 **Supported options**: ktlRoles
 
 No Filtering. Will prevent filtering on these fields, even if they are visible in the table.
+
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=585s)
 
 ## \_ni=colHeader1, colHeader2
 
@@ -372,6 +392,8 @@ Notes:
 
 -   It is possible to allow inline editing for a specific field by adding an exclamation mark as the first character. Ex: **\_ni=!Phone Number, !Address** will disable inline editing for the whole grid, except for the columns with headers Phone Number and Address.
 -   About \_ni security: use this keyword with caution as it only disables the user interface. Someone with coding skills and bad intentions could still modify the data using commands in the console.
+
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=311s)
 
 ## \_notes
 
@@ -397,6 +419,8 @@ Numeric characters only, including decimal dot. This will prevent entering any o
 
 Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop. Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired. To override the app-wide default colors, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
 
+Video tutorial
+
 ## \_rc=colHeader1, colHeader2
 
 **Used in**: Views
@@ -407,6 +431,8 @@ Removed Columns. To delete de columns based on the header’s exact text. This w
 
 This option is “somewhat” a bit more secure than \_hc since it’s not as easy to peek at data from the browser’s console. Though someone could intercept the data *before* it’s been removed, i.e. while it’s being sent by the server, so keep this in mind.
 
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
+
 ## \_rvd=vConfTitle,vTitle1,vTitle2
 
 **Used in**: Views
@@ -415,6 +441,8 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 Refresh Views after a Drag’n Drop. Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
 
+Video tutorial
+
 ## \_rvr=vTitle1,vTitle2
 
 **Used in**: Views
@@ -422,6 +450,8 @@ Refresh Views after a Drag’n Drop. Used in a Calendar view to confirm that a d
 **Supported options**: ktlRoles
 
 Refresh Views after a Refresh. Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
+
+Video tutorial
 
 ## \_rvs=vTitle1,vTitle2
 
@@ -435,6 +465,18 @@ Ex: **Customer Sale \_rvs=Client Sales, Store Sales**
 
 Here, the form’s visible title will be “Customer Sales”, and when submitted successfully, the two views with the title “Client Sales” and “Store Sales” will be refreshed.
 
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=74s)
+
+## \_ts
+
+Add Timestamp to view header.
+
+**Used in**: Views
+
+**Supported options**: none
+
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
+
 ## \_uc
 
 **Used in**: Fields
@@ -442,6 +484,8 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 **Supported options**: None
 
 To convert text to uppercase in real-time
+
+[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=617s)
 
 ## \_uvc=fldName1, fldName2
 
@@ -458,6 +502,8 @@ Unique Value Check. Used when it is not possible to use the Builder’s **Must b
 **Supported options**: None
 
 Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
+
+[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
 ## \_oln=url
 
