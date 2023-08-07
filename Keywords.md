@@ -276,13 +276,13 @@ Hidden Columns. To hide a grid’s columns, based on the header’s exact text. 
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
 
-## \_hf=fieldName1, fieldName2
+## \_hf=fieldLabel1, fieldLabel2
 
 **Used in**: Views
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-Hidden Fields. To hide fields in a form or details view, based on their exact names. Typically used with utility fields that don't need to be visible.
+Hidden Fields. To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported.  These are typically used as "utility" fields that are required but not needed to be visible.
 
 Video tutorial: none
 
