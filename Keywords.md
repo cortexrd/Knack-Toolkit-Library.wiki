@@ -92,7 +92,7 @@ You will see what is specific to each such as where to use them (ex: view, field
 
 ## \_al
 
-**Used in**: Fields
+**Used in**: Views
 
 **Supported options**: None
 
