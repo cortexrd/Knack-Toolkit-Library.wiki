@@ -79,7 +79,7 @@ Don’t forget top move your own code under the line:
 
 just before the last curly bracket.
 
-## Disabling a Feature
+## Disabling individual Features
 
 In MyApp.js, locate the **ktl.core.setCfg** function. This is where you will find the basic feature flags, under **enabled**.
 
