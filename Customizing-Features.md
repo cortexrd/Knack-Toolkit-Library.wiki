@@ -67,7 +67,7 @@ If you’re tired of this redundant routine, consider using the KTL’s **Dev mo
 
 Before you can disable of customize features, it is assumed that you have read and implemented the previous section: [Adding Setups and Callbacks](#_Adding_Setups_and).
 
-## Disabling all Features
+## Disabling All Features
 
 For those who prefer to have all KTL features disabled by default, and enable them one by one progressively as needed, there’s a template file that does that.
 
@@ -79,7 +79,7 @@ Don’t forget top move your own code under the line:
 
 just before the last curly bracket.
 
-## Disabling individual Features
+## Disabling Individual Features
 
 In MyApp.js, locate the **ktl.core.setCfg** function. This is where you will find the basic feature flags, under **enabled**.
 
