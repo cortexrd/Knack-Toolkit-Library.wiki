@@ -91,7 +91,7 @@ For example, you don’t want to see the version info bar at top-right of the pa
 
 Ex: Bulk Edit is enabled by default, but not useable until the User Role is created and assigned to an account, the grid has Inline Editing enabled and the keyword added to the view.
 
-## Customizing a Feature
+## Customizing Features
 
 1.  Open the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file in your favorite editor.
 
