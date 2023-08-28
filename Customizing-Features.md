@@ -22,7 +22,7 @@ The callbacks play a major role, and can be seen as the “interface” that the
 
 Some callbacks will provide additional information called “parameters”.
 
-Those without parameters are simple event notifications, like idleWatchDogTimeout for example.  A typical use case would be that the idleWatchDogTimeout event would notify your app that no mouse of keyboard activity has occurred in the last hour. Then, you could decide to force a logout, or a logout but only if the account Role does not include Developer. In short, the applicable logic is all yours at that point.
+Those without parameters are simple event notifications, like idleWatchDogTimeout for example. A typical use case would be that the idleWatchDogTimeout event would notify your app that no mouse of keyboard activity has occurred in the last hour. Then, you could decide to force a logout, or a logout but only if the account Role does not include Developer. In short, the applicable logic is all yours at that point.
 
 To use callbacks, you must add each one you need manually in your app’s code, as explained below.
 
@@ -31,8 +31,9 @@ To use callbacks, you must add each one you need manually in your app’s code, 
 To customize the KTL, it is strongly recommended that you create a file named **MyApp.js** in which your own code will reside. Of course, the name is yours to decide, but throughout this document, we will refer to this name as a reference.
 
 There are two main advantages of keeping your code in a separate file instead of editing directly in the Builder:
-1. working with your favorite fancy editor is so much better
-2. it allows using a **revision control tool** to keep track of what has changed over time. **GitHub** is a great tool and pretty much a de-facto reference in that field.
+
+1.  working with your favorite fancy editor is so much better
+2.  it allows using a **revision control tool** to keep track of what has changed over time. **GitHub** is a great tool and pretty much a de-facto reference in that field.
 
 ## The MyApp.js file will typically contain:
 
@@ -66,6 +67,18 @@ If you’re tired of this redundant routine, consider using the KTL’s **Dev mo
 
 Before you can disable of customize features, it is assumed that you have read and implemented the previous section: [Adding Setups and Callbacks](#_Adding_Setups_and).
 
+## Disabling all Features
+
+For those who prefer to have all KTL features disabled by default, and enable them one by one progressively as needed, there’s a template file that does that.
+
+Copy the content of the file [KTL_AllDisabled.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL_AllDisabled.js) under the loader section of your Javascript pane.
+
+Don’t forget top move your own code under the line:
+
+`//Your App-specific code goes here... `
+
+just before the last curly bracket.
+
 ## Disabling a Feature
 
 In MyApp.js, locate the **ktl.core.setCfg** function. This is where you will find the basic feature flags, under **enabled**.
@@ -89,11 +102,11 @@ Ex: Bulk Edit is enabled by default, but not useable until the User Role is crea
 
 ### Callbacks
 
-You can customize each existing callback that you need in your app by **copying** its default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code. 
+You can customize each existing callback that you need in your app by **copying** its default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code.
 
 **NOTE!!!** There is no need to copy all the file contents - but only those few functions that you need.
 
-To do so, locate the **//KTL callbacks to your App** section and go through each function, copying and adapting them to match your needs.  All copying must be done inside the ktlReady function's brackets, between the **//KTL callbacks to your App** markers.
+To do so, locate the **//KTL callbacks to your App** section and go through each function, copying and adapting them to match your needs. All copying must be done inside the ktlReady function's brackets, between the **//KTL callbacks to your App** markers.
 
 Once completed, for each function copied, you must add its reference in the matching setCfg function.
 
