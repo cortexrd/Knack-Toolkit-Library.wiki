@@ -282,7 +282,7 @@ Hidden Columns. To hide a grid’s columns, based on the header’s exact text. 
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-Hidden Fields. To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported.  These are typically used as "utility" fields that are required but not needed to be visible.
+Hidden Fields. To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 Video tutorial: none
 
@@ -566,6 +566,16 @@ To add a style to a view, page or a jQuery selector. This will **merge** your ne
 Ex: `_style=[min-width:250px],[ktlTarget,.kn-button]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
+
+Video tutorial: none
+
+## \_trk
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Truncate Cell Text. When used with a grid, any “long” cell text will be truncated and ended with an ellipse, to indicate more can be seen upon inline editing. The width of text will match that of the column’s custom settings in the Builder. The units must be in pixels, percentage is not supported.
 
 Video tutorial: none
 
