@@ -65,7 +65,7 @@ If you’re tired of this redundant routine, consider using the KTL’s **Dev mo
 
 # Disabling and Customizing Features
 
-Before you can disable or customize features, it is assumed that you have read and implemented the previous section: [Adding Setups and Callbacks](#_adding-setups-and-callbacks).
+Before you can disable or customize features, it is assumed that you have read and implemented the previous section: [Adding Setups and Callbacks](#adding-setups-and-callbacks).
 
 ## Disabling All Features
 
