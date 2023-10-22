@@ -51,19 +51,19 @@ Here are the available options:
         -   Field, view (by label/title or ID)
         -   jQuery selector
 
-            The supported Operators that are these:
+The supported Operators that are these:
 
--   is: exact match (text or numeric)
--   not: mismatch (text or numeric)
--   has: contains text
--   sw: starts with
--   ew: ends with
--   equ: equal (numeric only)
--   lt: less than
--   lte: less than or equal
--   gt: greater than
--   gte: greater than or equal
--   in: within the range of
+-   is (exact match - text or numeric)
+-   not (not equals - text or numeric)
+-   has (contains text)
+-   sw (starts with)
+-   ew (ends with)
+-   equ (equals - numeric only)
+-   lt (less than)
+-   lte (less than or equal)
+-   gt (greater than)
+-   gte (greater than or equal)
+-   in (within the range of)
 
 For some examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
 
