@@ -65,6 +65,8 @@ The supported Operators that are these:
 -   gte (greater than or equal)
 -   in (within the range of)
 
+### Keyword Options Examples
+
 For some examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
 
 ## Universal Selectors
@@ -78,7 +80,7 @@ The syntax can be one of the following:
 -   **Fields label, view title**: When providing both but using their textual format, then the order is important. The field(s) must be first, followed by the view. Multiple fields are supported, but only one view.
 -   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string.
 
-#### Universal Selectors examples
+### Universal Selectors examples
 
 **\_cfv=[Price, lt, ktlRefVal, red, yellow, ,i], [ktlRefVal, Reg Price], [ktlTarget, Price, Item Desc], [ktlRoles, !Manager, !Supervisor]**
 
