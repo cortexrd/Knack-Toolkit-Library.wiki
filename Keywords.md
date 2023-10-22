@@ -14,11 +14,13 @@
 
 For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
 
-Some keywords support multiple instances of that same keyword in a given view or field.
+# Multiple Instances
+
+Some keywords support multiple instances of that same keyword in a given view or field. Each keyword section will mention whether or not this is supported.
 
 # Keyword Parameters
 
-Some keywords require one or more parameters, and some may be optional. When using parameters, the equal sign “=”operator is added after the keyword, followed by the parameter(s). If multiple parameters are used, the comma is the separator and spaces are allowed.
+Some keywords require one or more parameters, and some are optional. When using parameters, the equal sign “=”operator is added after the keyword, followed by the parameter(s). If multiple parameters are used, the comma is the separator and spaces are allowed.
 
 Ex: \_rvs=vTitle1, vTitle2
 
@@ -42,6 +44,26 @@ Here are the available options:
 -   **ktlTarget**: A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
 -   **ktlRefVal**: A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. If the ktlRefVal contains only a field without a view, then the keyword’s view is used, and this field’s value becomes the reference in the comparison process for each record. See *Universal Selectors* below for accepted values.
 -   **ktlSummary**: This is actually a “sub-option” of the ktlRefVal option. It is used to specify that the reference value shall be taken from a summary section, at the intersection of a row and column, using their label. If a view is specified, it must be the last parameter. If omitted, the current view is assumed by default.
+-   **ktlCond**: Will trigger the keyword based on a condition. The following parameters must be supplied:
+    -   Operator: see the list below for all supported operators
+    -   Value: value to compare
+    -   Reference value (to be compared against). Can be…
+        -   Field, view (by label/title or ID)
+        -   jQuery selector
+
+            The supported Operators that are these:
+
+-   is: exact match (text or numeric)
+-   not: mismatch (text or numeric)
+-   has: contains text
+-   sw: starts with
+-   ew: ends with
+-   equ: equal (numeric only)
+-   lt: less than
+-   lte: less than or equal
+-   gt: greater than
+-   gte: greater than or equal
+-   in: within the range of
 
 For some examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
 
@@ -76,11 +98,11 @@ Will disable Inline Editing of two columns of a grid having headers Amount and P
 
 Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
 
-**\_zoom=[120], [ktlTarget, \#view_123 .kn-table], [ktlRoles, Senior, Visually Impaired]**
+**\_zoom=[120], [ktlTarget, \$('\#view_123 .kn-table')], [ktlRoles, Senior, Visually Impaired]**
 
 Will zoom view_123’s table by 20% for seniors and users with low vision.
 
-**\_cfv=[Sales, gt,ktlRefVal,yellow,darkgreen], [ktlRefVal,\#view_219 .kn-table-totals:last-of-type td:nth-child(2)]**
+**\_cfv=[Sales, gt,ktlRefVal,yellow,darkgreen], [ktlRefVal, \$('\#view_219 .kn-table-totals:last-of-type td:nth-child(2)')]**
 
 Will colorize the column having the title “Sales” with yellow text on dark green background, if the value of the cells are greater than the last summary found in the grid in view_219.
 
@@ -226,11 +248,11 @@ Add/Remove Classes. To remove a class, add an exclamation mark in front of it.
 
 Examples:
 
-\_cls=[ktlFlashingOnOff], [ktlTarget, .kn-view thead]
+\_cls=[ktlFlashingOnOff], [ktlTarget, \$('.kn-view thead')]
 
 Will flash the headers of all tables on the page.
 
-\_cls=[!is-small], [ktlTarget, \#view_206 th .is-small], [ktlRoles, Sales]
+\_cls=[!is-small], [ktlTarget, \$('\#view_206 th .is-small')], [ktlRoles, Sales]
 
 Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
 
@@ -563,7 +585,7 @@ Video tutorial: none
 
 To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
 
-Ex: `_style=[min-width:250px],[ktlTarget,.kn-button]`
+Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
