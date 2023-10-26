@@ -36,34 +36,49 @@ Example of a keywords using two groups:
 
 # Keyword Options
 
-Some keywords can also be used with **options** that will affect their behavior. The options are always used in a separate group. This means that when used, the keyword parameters and the options must both be enclosed in square brackets, due to multiple parameter groups. The placement of the option group is not important. Only one instance of a given option kind is allowed per keyword. But there may be several different option kinds used in combination, each in their respective group.
+Some keywords can also be used with **options** that will affect their behavior. The options can be used alone or combined with parameters. When used with parameters, the they must be enclosed in square brackets. The placement of the option group is not important. Each keyword can use many options, but only one of each kind.
 
 Here are the available options:
 
--   **ktlRoles**: Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before. This option has the highest precedence. It is being evaluated before anything else, and if this condition is not satisfied, the keyword will not be executed. It is possible to add several roles, separated by a comma. The roles are compared from left to right against the roles of the logged-in account. As soon as a false condition is met, the keyword execution is aborted.
--   **ktlTarget**: A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
--   **ktlRefVal**: A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. If the ktlRefVal contains only a field without a view, then the keyword’s view is used, and this field’s value becomes the reference in the comparison process for each record. See *Universal Selectors* below for accepted values.
--   **ktlSummary**: This is actually a “sub-option” of the ktlRefVal option. It is used to specify that the reference value shall be taken from a summary section, at the intersection of a row and column, using their label. If a view is specified, it must be the last parameter. If omitted, the current view is assumed by default.
--   **ktlCond**: Will trigger the keyword based on a condition. The following parameters must be supplied:
-    -   Operator: see the list below for all supported operators
+## ktlRoles
+
+Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before. This option has the highest precedence. It is being evaluated before anything else, and if this condition is not satisfied, the keyword will not be executed. It is possible to add several roles, separated by a comma. The roles are compared from left to right against the roles of the logged-in account. As soon as a false condition is met, the keyword execution is aborted.
+
+## ktlTarget
+
+A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+
+## ktlRefVal
+
+A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. If the ktlRefVal contains only a field without a view, then the keyword’s view is used, and this field’s value becomes the reference in the comparison process for each record. See *Universal Selectors* below for accepted values.
+
+### ktlSummary
+
+This is actually a “sub-option” of the ktlRefVal option. It is used to specify that the reference value shall be taken from a summary section, at the intersection of a row and column, using their label. If a view is specified, it must be the last parameter. If omitted, the current view is assumed by default.
+
+## ktlCond
+
+Will trigger the keyword based on a condition. The following parameters must be supplied:
+
+-   Operator: see the list below for all supported operators
     -   Value: value to compare
-    -   Reference value (to be compared against). Can be…
-        -   Field, view (by label/title or ID)
-        -   jQuery selector
+    -   Reference value (to be compared against): Can be…
+        -   Field, View (by label/title or ID)
+        -   jQuery selector (see Universal Selectors)
 
-The supported Operators that are these:
+### The supported Operators that are these:
 
--   is (exact match - text or numeric)
--   not (not equals - text or numeric)
--   has (contains text)
--   sw (starts with)
--   ew (ends with)
--   equ (equals - numeric only)
--   lt (less than)
--   lte (less than or equal)
--   gt (greater than)
--   gte (greater than or equal)
--   in (within the range of)
+-   **is** (exact match - text or numeric)
+-   **not** (not equals - text or numeric)
+-   **has** (contains text)
+-   **sw** (starts with)
+-   **ew** (ends with)
+-   **equ** (equals - numeric only)
+-   **lt** (less than)
+-   **lte** (less than or equal)
+-   **gt** (greater than)
+-   **gte** (greater than or equal)
+-   **in** (within range of time, ex: 17:00-08:00)
 
 ### Keyword Options Examples
 
@@ -78,7 +93,7 @@ The syntax can be one of the following:
 -   **view_id, field_ids**: When providing both, in the ID form, the order is not important. Multiple fields are supported, but only one view.
 -   **field_ids** or **fields label** only: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. Multiple fields are supported.
 -   **Fields label, view title**: When providing both but using their textual format, then the order is important. The field(s) must be first, followed by the view. Multiple fields are supported, but only one view.
--   any qualified **jQuery selector** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string.
+-   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`.
 
 ### Universal Selectors examples
 
@@ -112,35 +127,41 @@ Will colorize the column having the title “Sales” with yellow text on dark g
 
 Here's the complete list of all keywords, in alphabetical order.
 
-You will see what is specific to each such as where to use them (ex: view, field), what are the supported options and if possible to use multiple instances.
+You will see what is specific to each such as where to use them (ex: view, field), what are the supported options and if possible, to use multiple instances.
 
 ## \_al
+
+**Auto-Login**
 
 **Used in**: Views
 
 **Supported options**: None
 
-Auto-Login, with AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**. Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired.
+Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired. Uses AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**.
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=152s)
 
 ## \_ar=n
 
+**Auto Refresh view**
+
 **Used in**: Views
 
 **Supported options**: None
 
-Auto Refresh view. The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
+The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
 ## \_bcg=size, fieldId, h
 
+**Barcode Generator**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Barcode Generator. When used in a Details view, will generate a QR Code containing the text of the specified field.
+When used in a Details view, will generate a QR Code containing the text of the specified field.
 
 -   The size parameter defines the dimension in pixels. If omitted, 200 is used by default.
 -   The fieldId parameter defines which field to use, by its ID. If omitted, the first one is used.
@@ -161,11 +182,13 @@ Video tutorial: none
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
+**Colorize Field by Value**
+
 **Used in**: Views and Fields
 
 **Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget, ktlRefVal, ktlSummary
 
-Colorize Field by Value. Can be used with grids, lists and details views. Used to compare the content of a cell to a reference value, and apply the following:
+Can be used with grids, lists and details views. Used to compare the content of a cell to a reference value, and apply the following:
 
 -   Change the text and background colors
 -   Set the following styles: font weight (bold, extrabold , 700), underline and italic
@@ -185,16 +208,16 @@ The parameters are as follows:
 
 **operator** (required):
 
--   is (equals - textual)
--   not (not equals)
--   has (contains text)
--   sw (starts with)
--   ew (ends with)
--   equ (equals - numeric)
--   gt (greater than)
--   gte (greater than or equal to)
--   lt (less than)
--   lte (less than or equal to)
+-   **is** (exact match - text or numeric)
+-   **not** (not equals - text or numeric)
+-   **has** (contains text)
+-   **sw** (starts with)
+-   **ew** (ends with)
+-   **equ** (equals - numeric only)
+-   **lt** (less than)
+-   **lte** (less than or equal)
+-   **gt** (greater than)
+-   **gte** (greater than or equal)
 
 **referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically. When used, this option must be added as the first token of an additional group, followed by a comma and an *Universal Selector* that fetches the reference value in real-time.
 
@@ -242,11 +265,13 @@ The first group between square brackets will set the background in red and text 
 
 ## \_cls=class1, class2
 
+**Add/Remove Classes**
+
 **Used in**: Views
 
 **Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget
 
-Add/Remove Classes. To remove a class, add an exclamation mark in front of it.
+To remove a class, add an exclamation mark in front of it.
 
 Examples:
 
@@ -272,11 +297,13 @@ Displayed Records. Sets the initial number of rows in a table, allowing to go be
 
 ## \_dtp
 
+**Add Date/Time Picker to a table**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Add Date/Time Picker to a table. The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
+The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
@@ -292,81 +319,95 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 ## \_hc=colHeader1, colHeader2
 
+**Hide Columns**
+
 **Used in**: Views
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-Hidden Columns. To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
+To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
 
 ## \_hf=fieldLabel1, fieldLabel2
 
+**Hide Fields**
+
 **Used in**: Views
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-Hidden Fields. To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
+To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 Video tutorial: none
 
 ## \_ht
 
+**Hide view Title**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Hidden view Title. Used to save real-estate while keeping the title in the Builder.
+Used to save real-estate while keeping the title in the Builder and allow the functionalities of other dependent keywords.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=381s)
 
 ## \_hv
 
+**Hide Views**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Hidden View. Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
+Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=255s)
 
 ## \_int
 
+**Integer characters only**
+
 **Used in**: Fields
 
 **Supported options**: None
 
-Integer characters only (0-9). This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
+Will only allow entering numeric characters 0 to 9, even if the field type is short text. Validation is done in real time with enforceNumeric.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=645s)
 
 ## \_ip
 
-Enforce IP format, with automatic colons and hex char real-time validation (not yet implemented).
+**Enforce IP format**
+
+With automatic colons and hex char real-time validation (not yet implemented).
 
 Video tutorial: none
 
 ## \_kb
 
+**Kiosk add Back button**
+
 **Used in**: Views
 
 **Supported options**: None
-
-Kiosk add Back button.
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
 ## \_kd
 
+**Kiosk add Done button**
+
 **Used in**: Views
 
 **Supported options**: None
 
-Kiosk add Done button.
-
 Video tutorial: none
 
 ## \_km
+
+**Kiosk Mode**
 
 **Used in**: Views
 
@@ -378,35 +419,43 @@ Video tutorial: none
 
 ## \_kr
 
+**Kiosk add Refresh button**
+
 **Used in**: Views
 
 **Supported options**: None
 
-Kiosk add Refresh button. For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
+For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used, any menu on the page will be moved next to it to save space.
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
 ## \_lf=vTitle1,vTitle2
 
+**Linked Filters**
+
 **Used in**: Views
 
 **Supported options**: None
 
-Linked Filters. Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
+Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
 
 ## \_lub and \_lud
 
+**Last Updated By and Last Updated Date**
+
 **Used in**: Fields
 
 **Supported options**: None
 
-Last Updated By and Last Updated Date. Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
+Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
 
 [Video tutorial](https://www.youtube.com/watch?v=sLsXNszD15M)
 
 ## \_mc=colHeader
+
+**Match Color**
 
 **Used in**: Views
 
@@ -418,21 +467,25 @@ Match Color of the whole row to the cell at a specific column in a table. Can be
 
 ## \_nf=field_x, field_y, field_z
 
+**No Filtering**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-No Filtering. Will prevent filtering on these fields, even if they are visible in the table.
+Will prevent filtering on these fields, even if they are visible in the table.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=585s)
 
 ## \_ni=colHeader1, colHeader2
 
+**No Inline editing**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-No Inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing is required for API calls in tables, but not always desirable at the user interface. This provides a solution.
+Disables inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing is required for API calls in tables, but not always desirable at the user interface. This provides a solution.
 
 Notes:
 
@@ -443,6 +496,8 @@ Notes:
 
 ## \_notes
 
+**Invisible Development Notes**
+
 **Used in**: Views
 
 **Supported options**: None
@@ -451,15 +506,19 @@ Allows entering development notes or instructions in a view's title or descripti
 
 ## \_num
 
+**Numeric only**
+
 **Used in**: Fields
 
 **Supported options**: None
 
-Numeric characters only, including decimal dot. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
+Enforces numeric characters only, including dot and minus sign. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
 
 Video tutorial: same as \_int
 
 ## \_qt=bgColorTrue,bgColorFalse
+
+**Quick Toggle**
 
 **Used in**: Views and Fields
 
@@ -471,11 +530,13 @@ Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks 
 
 ## \_rc=colHeader1, colHeader2
 
+**Remove Columns**
+
 **Used in**: Views
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-Removed Columns. To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
+To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
 
 This option is “somewhat” a bit more secure than \_hc since it’s not as easy to peek at data from the browser’s console. Though someone could intercept the data *before* it’s been removed, i.e. while it’s being sent by the server, so keep this in mind.
 
@@ -483,31 +544,37 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 ## \_rvd=vConfTitle,vTitle1,vTitle2
 
+**Refresh Views after a calendar's event Drag’n Drop**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Refresh Views after a Drag’n Drop. Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
+Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=377s)
 
 ## \_rvr=vTitle1,vTitle2
 
+**Refresh Views after a Refresh**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Refresh Views after a Refresh. Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
+Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be taken to avoid infinite circular loops: A\>B\>C\>A\>B\>C…
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=12s)
 
 ## \_rvs=vTitle1,vTitle2
 
+**Refresh Views after a Submit**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Refresh Views after a Submit. Add this to a form’s title and when it is submitted successfully, will refresh any other views specified. Use the exact full title text, separated by commas, spaces are allowed.
+Add this to a form’s title and when it is submitted successfully, will refresh any other views specified. Use the exact full title text, separated by commas, spaces are allowed.
 
 Ex: **Customer Sale \_rvs=Client Sales, Store Sales**
 
@@ -516,6 +583,8 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=74s)
 
 ## \_ts
+
+**TimeStamp**
 
 Add Timestamp to view header.
 
@@ -527,6 +596,8 @@ Add Timestamp to view header.
 
 ## \_uc
 
+**UpperCase**
+
 **Used in**: Fields
 
 **Supported options**: None
@@ -537,31 +608,37 @@ To convert text to uppercase in real-time
 
 ## \_uvc=fldName1, fldName2
 
+**Unique Value Check**
+
 **Used in**: Views and Fields (in tandem)
 
 **Supported options**: None
 
-Unique Value Check. Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
+Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
 
 [Video tutorial](https://www.youtube.com/watch?v=vmiN8aM-bOY)
 
 ## \_uvx=str1, str2
 
+**Unique Values Exceptions**
+
 **Used in**: Views and Fields (in tandem)
 
 **Supported options**: None
 
-Unique Values Exceptions. Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
+Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
 ## \_oln=url
 
+**Open Link in New page**
+
 **Used in**: Views (Rich Text only)
 
 **Supported options**: None
 
-Open Link in New page. To redirect your browser to another URL, in a new tab. In the rich text, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+To redirect your browser to another URL, in a new tab. In the rich text, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
 Ex: \_oln=[Support](https://ctrnd.com)
 
@@ -571,15 +648,19 @@ Video tutorial: none
 
 ## \_ols=url
 
+**Open Link in Same page**
+
 **Used in**: Views (Rich Text only)
 
 **Supported options**: None
 
-Open Link in Same page. To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
 Video tutorial: none
 
 ## \_style
+
+**Apply Style to an element**
 
 **Used in**: Views
 
@@ -595,11 +676,13 @@ Video tutorial: none
 
 ## \_trk
 
+**Truncate Cell Text**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Truncate Cell Text. When used with a grid, any “long” cell text will be truncated and ended with an ellipse, to indicate more can be seen upon inline editing. The width of text will match that of the column’s custom settings in the Builder. The units must be in pixels, percentage is not supported.
+When used with a grid, any “long” cell text will be truncated and ended with an ellipse, to indicate more can be seen upon inline editing. The width of text will match that of the column’s custom settings in the Builder. The units must be in pixels, percentage is not supported.
 
 Video tutorial: none
 
@@ -614,6 +697,8 @@ You can also add your own app-specific keywords and process them in the callback
 Video tutorial: none
 
 ## \_zoom=zoomValue, options
+
+**Apply Zoom to an element**
 
 **Used in**: Views
 
