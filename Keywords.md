@@ -163,7 +163,7 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 When used in a Details view, will generate a QR Code containing the text of the specified field.
 
--   The size parameter defines the dimension in pixels. If omitted, 200 is used by default.
+-   The size parameter defines the dimension in pixels. If omitted, 200 is used by default. Minimum is 30 pixels.
 -   The fieldId parameter defines which field to use, by its ID. If omitted, the first one is used.
 -   adding the "h" parameter will remove the text
 -   if the text is present, the code will be placed above it
@@ -285,6 +285,16 @@ Will remove the *.is-small* class in view_206, if logged-in user has the Sales r
 
 Video tutorial: none
 
+## \_copy
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Adds a copy button to Grids and Details views. When clicked, will copy the HTML contents of the view to the clipboard, ready to be pasted in Excel, Word, or any other app.
+
+Video tutorial: none
+
 ## \_dr=rowsNumber
 
 **Used in**: Views
@@ -309,11 +319,13 @@ The table **must have a Date/Time field**, and the first one found from the left
 
 ## \_ha
 
+**Header Alignment**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Header Alignment. When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
+When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
 
 [Video tutorial](https://youtu.be/OoYoPEMKF-c?t=924)
 
@@ -323,7 +335,7 @@ Header Alignment. When used with a grid or a pivot table, the headers will match
 
 **Used in**: Views
 
-**Supported options**: Multiple instances, Parameter Groups, ktlRoles
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
 To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
@@ -335,7 +347,7 @@ To hide a grid’s columns, based on the header’s exact text. The columns are 
 
 **Used in**: Views
 
-**Supported options**: Multiple instances, Parameter Groups, ktlRoles
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
 To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
@@ -355,11 +367,11 @@ Used to save real-estate while keeping the title in the Builder and allow the fu
 
 ## \_hv
 
-**Hide Views**
+**Hide View**
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, ktlCond
 
 Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
 
@@ -542,6 +554,18 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
 
+## \_rv
+
+**Remove View**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, ktlCond
+
+Removes the view from the screen but also from the DOM. Used to save real-estate. Note that API calls and accessing this view's elements is not possible when using this keyword.
+
+Video tutorial: see \_hv
+
 ## \_rvd=vConfTitle,vTitle1,vTitle2
 
 **Refresh Views after a calendar's event Drag’n Drop**
@@ -629,6 +653,25 @@ Used when it is not possible to use the Builder’s **Must be unique** option du
 Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
+
+## \_obf=field1, field2
+
+**Obfuscate text**
+
+**Used in**: Views and Fields
+
+**Supported options**: Multiple Instances, ktlRoles
+
+Will turn any data in fields to asterisks '\*\*\*\*\*\*\*\*\*\*\*\*\*' to mask sensitive information. Useful when sharing screen captures. Also work with live sessions by hiding the real data until all is obfuscated.
+
+Parameters:
+
+-   When used in a view, if none is provided, will obfuscate all fields
+-   When used in a view, if some are provided, will obfuscate these specified fields
+-   When used in a field, all views with this field will see it obfuscated
+-   Parameters are not supported when used in a field
+
+Video tutorial: none
 
 ## \_oln=url
 
