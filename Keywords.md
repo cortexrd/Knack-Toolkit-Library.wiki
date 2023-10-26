@@ -662,6 +662,8 @@ Used when we need unique values, but with a few specific exceptions. See instruc
 
 **Supported options**: Multiple Instances, ktlRoles
 
+Supported by Grids and Details view types.
+
 Will turn any data in fields to asterisks '\*\*\*\*\*\*\*\*\*\*\*\*\*' to mask sensitive information. Useful when sharing screen captures. Also work with live sessions by hiding the real data until all is obfuscated.
 
 Parameters:
