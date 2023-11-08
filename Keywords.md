@@ -626,7 +626,7 @@ Add Timestamp to view header.
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-To add tooltips to any fields' labels in a Grid, Details, List, or Form.  It will add a question mark icon to the fields label and when the mouse moves over the icon a tooltip will appear. The _ttip keyword needs to be in the fields description. For example _ttip=[This will add a Details & Form Tooltip], [df].  Options available are:
+To add tooltips to any fields' label in a Grid, Details, List, or Form.  It will add a question mark icon to the fields label and when the mouse moves over the icon a tooltip will appear. The _ttip keyword needs to be in the field's description. For example, _ttip=[This will add a Details & Form Tooltip], [df].  Options available are:
 
 t = grid/table
 
@@ -639,6 +639,12 @@ l = list
 For the keyword to work the parameters must in groups of 2 an example of the keyword with multiple parameter groups would be:
 
 _ttip=[This is a form tooltip], [f], [this is a details and a grid tooltip], [dt]
+
+In this example:
+
+_ttip=[This tooltip will be added to all 4 views], [tdfl]
+
+The same tooltip will be added to Grids, Details, Forms, and List views
 
 The icon color and the tooltip background-color and color can be edited by adding the the **tooltipStyles** config from the defaults file into the core cfg area.
 
