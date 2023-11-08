@@ -287,21 +287,39 @@ Video tutorial: none
 
 ## \_copy
 
+**Copy to Clipboard**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Adds a copy button to Grids and Details views. When clicked, will copy the HTML contents of the view to the clipboard, ready to be pasted in Excel, Word, or any other app.
+Adds a copy button to Grids, Search and Details views. When clicked, will copy the HTML contents of the view to the clipboard, ready to be pasted in Excel, Word, or any other app.
+
+Video tutorial: none
+
+## \_dl
+
+**Disable Links**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When added to a Grid, Search or Details view, will disable clicking on any link.
+
+Note: Action link are still enabled.
 
 Video tutorial: none
 
 ## \_dr=rowsNumber
 
+**Displayed Records**
+
 **Used in**: Views
 
 **Supported options**: ktlRoles
 
-Displayed Records. Sets the initial number of rows in a table, allowing to go beyond the maximum value of 100 in the Builder.
+Sets the initial number of rows in a Grid or Search view, allowing to go beyond the maximum value of 100 in the Builder.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1327s)
 
@@ -341,15 +359,31 @@ To hide a grid’s columns, based on the header’s exact text. The columns are 
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
 
+## \_hsc
+
+**Hide/Show Columns**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When added to a Grid or Search view, it will add a small arrow to each column’s header. When clicked, it will compress the column to a narrow, hatched vertical zone to save space. Clicking anywhere in the that zone will expand the column back to its normal size.
+
+Note: currently, the compressed columns are not persistent. Any subsequent refresh of that view will restore all columns to their normal size.
+
+Video tutorial: none
+
 ## \_hf=fieldLabel1, fieldLabel2
 
 **Hide Fields**
 
-**Used in**: Views
+**Used in**: Views and Fields
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
 To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
+
+When used in a field, parameters are ignored.
 
 Video tutorial: none
 
@@ -406,6 +440,22 @@ Video tutorial: none
 **Supported options**: None
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
+
+## \_kbs=style
+
+**Kiosk Buttons Style**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Only effective in kiosk mode. Provides control over the default buttons style.
+
+The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
+
+Ex: `_kbs=height:50px;font-weight:700;min-width:150px;background-color:green!important;`
+
+Video tutorial: none
 
 ## \_kd
 
@@ -626,7 +676,7 @@ Add Timestamp to view header.
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-To add tooltips to any fields' label in a Grid, Details, List, or Form.  It will add a question mark icon to the fields label and when the mouse moves over the icon a tooltip will appear. The _ttip keyword needs to be in the field's description. For example, _ttip=[This will add a Details & Form Tooltip], [df].  Options available are:
+To add tooltips to any fields' label in a Grid, Details, List, or Form. It will add a question mark icon to the fields label and when the mouse moves over the icon a tooltip will appear. The \_ttip keyword needs to be in the field's description. For example, \_ttip=[This will add a Details & Form Tooltip], [df]. Options available are:
 
 t = grid/table
 
@@ -647,7 +697,6 @@ In this example:
 The same tooltip will be added to Grids, Details, Forms, and List views
 
 The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
-
 
 ## \_uc
 
@@ -710,11 +759,25 @@ Video tutorial: none
 
 **Open Link in New page**
 
-**Used in**: Views (Rich Text only)
+**Used in**: Views
 
-**Supported options**: None
+**Supported options**: ktlRoles, ktlTarget
 
-To redirect your browser to another URL, in a new tab. In the rich text, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+To redirect your browser to another URL, in a new tab.
+
+Can be used in a Grid, Search, Details and Rich Text views.
+
+### When used in a Grid, Search, Details
+
+The parameter is optional.
+
+If none are supplied, the keyword will be applied to the current view only.
+
+If using the **ktlTarget** option, then the only supported parameter is **page**, the keyword will be applied to all views. Ex: `_oln=ktlTarget, page`
+
+### When used in a Rich Text view
+
+After any text you intend to keep visible, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
 Ex: \_oln=[Support](https://ctrnd.com)
 
