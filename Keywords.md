@@ -813,6 +813,38 @@ Will set all Knack buttons in the page (those having class kn-button) to have a 
 
 Video tutorial: none
 
+## \_sth
+
+**Sticky Table Header**
+
+**Used in**: views
+
+**Supported Options**: None
+
+When used in a grid it will add a height to the grid and stick the header while the records scroll.  It can take up to 2 parameters `_sth=numOfRecords, viewHeight` or you can just add `_sth` and the default parameters of numOfRecords = 10 and viewHeight = 800px.  The number of records is the minimum number of records the table needs to have before the sticky header is applied.  This stops the rows stretching to fill the height of the view i.e. If the grid has nine records the header will not stick.
+
+Examples:
+
+`_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
+
+`_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
+
+## \_stc
+
+**Sticky Table Columns**
+
+**Used in**: views
+
+**Supported Options**: None
+
+When used in a grid it will stick the first n columns.  It can take up to 2 parameters `_stc=numOfColumns, background-color` or you can just add `_stc` and the default parameters of numOfColumns = 1 or 2 if bulk edit is applied and background-color = 'rgb(243 246 249)'.  The background-color is needed for grids as cells are transparent, it stops the text from showing under the stuck columns.
+
+Examples:
+
+`_stc=, aliceblue  // will stick the first column and apply the background color of aliceblue`
+
+`_stc=3, // will stick the first 3 columns and apply the default background-color`
+
 ## \_trk
 
 **Truncate Cell Text**
