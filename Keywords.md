@@ -10,7 +10,7 @@
 
 [Need more keywords?](#need-more-keywords)
 
-Built-in classes
+[Built-in classes](#ktl-built-in-classes)
 
 # About Keywords
 
