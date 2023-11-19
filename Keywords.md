@@ -10,7 +10,7 @@
 
 [Need more keywords?](#need-more-keywords)
 
-[Built-in classes](#ktl-built-in-classes)
+Built-in classes
 
 # About Keywords
 
@@ -60,12 +60,14 @@ This is actually a “sub-option” of the ktlRefVal option. It is used to speci
 
 ## ktlCond
 
-Will trigger the keyword based on a condition. The following parameters must be supplied:
+Will trigger the keyword based on a condition – the result of a comparison between two values.
 
--   Operator: see the list below for all supported operators
--   Value: value to compare
--   Reference value (to be compared against): Can be…
-    -   Field, View (by label/title or ID)
+The following parameters must be supplied:
+
+-   **Operator**: see the list below for all supported operators
+-   **Value to compare**, that is the “fixed reference”
+-   **Against value**, that is a “dynamic value” (to be compared against): Can be…
+    -   Field and View: both must be supplied. Can be by label/title or by ID
     -   jQuery selector (see Universal Selectors)
 
 ### The supported Operators that are these:
