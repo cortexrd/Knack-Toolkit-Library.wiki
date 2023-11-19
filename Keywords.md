@@ -10,6 +10,8 @@
 
 [Need more keywords?](#need-more-keywords)
 
+Built-in classes
+
 # About Keywords
 
 For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
@@ -61,10 +63,10 @@ This is actually a “sub-option” of the ktlRefVal option. It is used to speci
 Will trigger the keyword based on a condition. The following parameters must be supplied:
 
 -   Operator: see the list below for all supported operators
-    -   Value: value to compare
-    -   Reference value (to be compared against): Can be…
-        -   Field, View (by label/title or ID)
-        -   jQuery selector (see Universal Selectors)
+-   Value: value to compare
+-   Reference value (to be compared against): Can be…
+    -   Field, View (by label/title or ID)
+    -   jQuery selector (see Universal Selectors)
 
 ### The supported Operators that are these:
 
@@ -269,9 +271,11 @@ The first group between square brackets will set the background in red and text 
 
 **Used in**: Views
 
-**Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget
+**Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlTarget, ktlCond
 
 To remove a class, add an exclamation mark in front of it.
+
+The KTL has several built-in classes that you can use with this keyword and in your apps. See this section for a detailed list: KTL Built-in Classes
 
 Examples:
 
@@ -797,6 +801,64 @@ To redirect your browser to another URL, on the same page. In the rich text, add
 
 Video tutorial: none
 
+## \_recid=recIdFieldLabel
+
+**Auto-Populate Record IDs**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When used in a grid view, it will fetch each row’s record ID and use an API call to set its value in a background task. This is useful for external connectivity via WebHooks for example.
+
+Add a **Short Text** field to any table and label it **Record ID**. If you prefer another label, you can use the parameter to specify its value. The default label doesn’t require any parameter.
+
+As soon as an empty Record ID field is detected in the grid, it will be populated automatically.
+
+### Existing Records
+
+You can use this to “retro-populate” existing records in large numbers by creating a filter that only displays records having an empty Record ID field. Each time a grid is populated a refresh is invoked, triggering the next page. This will continue until all records are updated.
+
+### New Records
+
+For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, it’s record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
+
+Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility. The grid only needs to contain a single field: the Record ID field.
+
+Video tutorial: none
+
+## \_stc=numOfColumns, bgColor
+
+**Sticky Table Columns**
+
+**Used in**: Views
+
+**Supported Options**: None
+
+When used in a grid it will stick the first n columns. It can take up to 2 parameters `_stc=numOfColumns, background-color` or you can just add `_stc` and the default parameters of numOfColumns = 1 or 2 if bulk edit is applied and background-color = 'rgb(243 246 249)'. The background-color is needed for grids as cells are transparent, it stops the text from showing under the stuck columns.
+
+Examples:
+
+`_stc=, aliceblue  // will stick the first column and apply the background color of aliceblue`
+
+`_stc=3, // will stick the first 3 columns and apply the default background-color`
+
+## \_sth=numOfRecords, viewHeight
+
+**Sticky Table Header**
+
+**Used in**: Views
+
+**Supported Options**: None
+
+When used in a grid it will add a height to the grid and stick the header while the records scroll. It can take up to 2 parameters `_sth=numOfRecords, viewHeight` or you can just add `_sth` and the default parameters of numOfRecords = 10 and viewHeight = 800px. The number of records is the minimum number of records the table needs to have before the sticky header is applied. This stops the rows stretching to fill the height of the view i.e. If the grid has nine records the header will not stick.
+
+Examples:
+
+`_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
+
+`_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
+
 ## \_style
 
 **Apply Style to an element**
@@ -812,38 +874,6 @@ Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
 Video tutorial: none
-
-## \_sth
-
-**Sticky Table Header**
-
-**Used in**: views
-
-**Supported Options**: None
-
-When used in a grid it will add a height to the grid and stick the header while the records scroll.  It can take up to 2 parameters `_sth=numOfRecords, viewHeight` or you can just add `_sth` and the default parameters of numOfRecords = 10 and viewHeight = 800px.  The number of records is the minimum number of records the table needs to have before the sticky header is applied.  This stops the rows stretching to fill the height of the view i.e. If the grid has nine records the header will not stick.
-
-Examples:
-
-`_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
-
-`_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
-
-## \_stc
-
-**Sticky Table Columns**
-
-**Used in**: views
-
-**Supported Options**: None
-
-When used in a grid it will stick the first n columns.  It can take up to 2 parameters `_stc=numOfColumns, background-color` or you can just add `_stc` and the default parameters of numOfColumns = 1 or 2 if bulk edit is applied and background-color = 'rgb(243 246 249)'.  The background-color is needed for grids as cells are transparent, it stops the text from showing under the stuck columns.
-
-Examples:
-
-`_stc=, aliceblue  // will stick the first column and apply the background color of aliceblue`
-
-`_stc=3, // will stick the first 3 columns and apply the default background-color`
 
 ## \_trk
 
@@ -940,3 +970,93 @@ If you would like to propose new keywords, please use the Issues page here:
 <https://github.com/cortexrd/Knack-Toolkit-Library/issues>
 
 Explain how you would see the ideal implementation and tell us a bit about your use cases.
+
+# KTL Built-in Classes
+
+The KTL offers several classes that can be used both with the keywords and any way you like in your apps.
+
+Here’s the list:
+
+## ktlHidden
+
+Will move an element far away from the screen to hide it, by setting position:absolute and left:-9000px.
+
+This method physically moves the element far off-screen. It is still rendered by the browser, meaning it takes up space in the DOM and can be interacted with by screen readers or Javascript.
+
+This method is often used when you want the element to remain accessible to your code or to make API calls on a view, while being visually hidden.
+
+## ktlDisplayNone
+
+Will hide an element by setting its display property to none.
+
+This approach completely removes the element from the document flow. The element is not rendered at all, meaning it takes up no space, is not visible, and cannot be interacted with by Javascript (in terms of events). This is a common method for hiding elements that you might want to show later via Javascript.
+
+## ktlCollapse
+
+Will hide an element by setting its visibility property to collapse.
+
+The visibility: collapse property is specifically designed for table rows and columns. It hides the row or column, but unlike display: none, it preserves the space that the row or column would have taken up. If used on non-table elements, it behaves like visibility: hidden.
+
+## ktlVisibilityHidden
+
+Will hide an element by setting its visibility property to hidden.
+
+This method makes the element invisible, but unlike display: none, the element still occupies its space in the layout. The element is not visible, but it can still be interacted with by Javascript. This method is useful when you want to hide something visually but maintain its space in the layout.
+
+## ktlNoInlineEdit
+
+Disables inline editing in a grid, in terms of user interaction. The API calls remain functional.
+
+## ktlNotValid
+
+Sets the background color of the element to the typical Knack’s pink for error messages.
+
+## ktlBottomExtraSpaces
+
+Will a margin of 500px at the bottom of an element. Typically used to allow scrolling down further more on touch devices, while using a virtual keyboard that would otherwise block access to the fields of interest.
+
+## sortDisabled
+
+When used in grid views, will disable sorting when clicking on the headers.
+
+## ktlSingleLineTable
+
+Will force all text to be continuous, disabling wraparounds. Typically used in grid views to maximize vertical density.
+
+## ktlNarrowMarginsPage
+
+When applied to the **.kn-scene** class, will reduce page margins and padding to a minimum of 2px to maximize real-estate usage.
+
+## ktlDenseGrid
+
+When used in a grid view, will force text padding to 1px for top-bottom and 2px for left-right. Used when high-density grids are needed.
+
+## ktlFlashingOnOff
+
+Will cause an element to flash at a rate specified by value ktlFlashRate. Default rate is 1 second. The flash feature is designed to attract attention, while keeping the data visible at all time. This is done by alternating its opacity between 100% to 30%.
+
+## ktlFlashingFadeInOut
+
+Same as ktlFlashingOnOff above, but with a smooth transition between the two opacities for a softer, more subtle effect.
+
+## ktlBlurry
+
+Will create a simulated blurry effect, using a combination of transparency and shadow effects. Can be used to obliterate text.
+
+## ktlOutline
+
+Will create a surrounding box of 2px solid width border, having a color specified by ktlOutlineColor. Default color is green.
+
+## ktlOutlineDevPopup
+
+Same as ktlOutline box above, but having hard-coded blue, dashed lines.
+
+## ktlNoBgColor
+
+Forces the background color of the element to transparent.
+
+## Others
+
+There are several other undocumented classes that are mostly used internally by the KTL. But feel free to use them as desired for your app.
+
+The complete list can be found in this file: [KTL.css](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL.css)
