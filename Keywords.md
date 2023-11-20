@@ -67,7 +67,7 @@ The following parameters must be supplied:
 -   **Operator**: see the list below for all supported operators
 -   **Value to compare**, that is the “fixed reference”
 -   **Against value**, that is a “dynamic value” (to be compared against): Can be…
-    -   Field and View: both must be supplied. Can be by label/title or by ID
+    -   Field and View: both must be supplied. Can be by label/title or by ID. Supported in **Details** and **Form** views only.
     -   jQuery selector (see Universal Selectors)
 
 ### The supported Operators that are these:
