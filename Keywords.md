@@ -572,6 +572,8 @@ Notes:
 
 Allows entering development notes or instructions in a view's title or description. Similar to the Description text box in a field.
 
+Video tutorial: none
+
 ## \_num
 
 **Numeric only**
@@ -583,6 +585,24 @@ Allows entering development notes or instructions in a view's title or descripti
 Enforces numeric characters only, including dot and minus sign. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
 
 Video tutorial: same as \_int
+
+Video tutorial: none
+
+## \_parent=nLevelsUp
+
+**Go to nth Parent after submit**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Must be used in a form view. After a successful Submit, it will navigate up the current URL through parent pages. The number of levels is determined by the nLevelsUp parameter. Valid values are from 1 to 10.
+
+This is mostly for users who want to hide the crumb trails or want to save a few clicks to the users after a series of cascaded Add Record forms ending deep in child pages. This is also known as the “Wizard” style, asking simple questions in a sequence of minimalistic forms.
+
+In such cases, the existing Submit Rules do not allow jumping straight to the top ancestor page once in the last child page. The *Go to the parent page* option is limited to the immediate parent and *Redirect to an existing page* won't let you choose that upper *nth* parent because the Builder doesn’t know the record ID at build time.
+
+Video tutorial: none
 
 ## \_qt=bgColorTrue,bgColorFalse
 
