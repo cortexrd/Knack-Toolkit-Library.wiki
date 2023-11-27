@@ -588,7 +588,7 @@ Video tutorial: same as \_int
 
 Video tutorial: none
 
-## \_parent=nLevelsUp
+## \_parent=nLevelsUp, buttonLabel
 
 **Go to nth Parent after submit**
 
@@ -596,11 +596,19 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Must be used in a form view. After a successful Submit, it will navigate up the current URL through parent pages. The number of levels is determined by the nLevelsUp parameter. Valid values are from 1 to 10.
+Can be used in form and menu views. Provides a quick method of navigating up the ancestor pages. Note that this is not the same as going back in navigation history. The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
 
-This is mostly for users who want to hide the crumb trails or want to save a few clicks to the users after a series of cascaded Add Record forms ending deep in child pages. This is also known as the “Wizard” style, asking simple questions in a sequence of minimalistic forms.
+### Used in a Form
+
+Useful when a series of cascaded Add Record forms will bring the user deep into nested child pages. This is also known as the “Wizard” interface, asking simple questions in a sequence of minimalistic forms.
 
 In such cases, the existing Submit Rules do not allow jumping straight to the top ancestor page once in the last child page. The *Go to the parent page* option is limited to the immediate parent and *Redirect to an existing page* won't let you choose that upper *nth* parent because the Builder doesn’t know the record ID at build time.
+
+After a successful Submit, it will navigate up the current URL through parent pages. The number of levels is determined by the nLevelsUp parameter. Valid values are from 1 to 10. The buttonLabel parameter is not used in form views.
+
+### Used in a Menu
+
+In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel.
 
 Video tutorial: none
 
