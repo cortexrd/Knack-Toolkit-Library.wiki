@@ -723,7 +723,7 @@ You can use this to “retro-populate” existing records in large numbers by cr
 
 ### New Records
 
-For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, it’s record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
+For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, its record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
 
 Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility. The grid only needs to contain a single field: the Record ID field.
 
