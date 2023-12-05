@@ -277,7 +277,7 @@ The first group between square brackets will set the background in red and text 
 
 To remove a class, add an exclamation mark in front of it.
 
-The KTL has several built-in classes that you can use with this keyword and in your apps. See this section for a detailed list: KTL Built-in Classes
+The KTL has several built-in classes that you can use with this keyword and in your apps. See this section for a detailed list: [KTL Built-in Classes](#ktl-built-in-classes)
 
 Examples:
 
@@ -588,15 +588,68 @@ Video tutorial: same as \_int
 
 Video tutorial: none
 
-## \_parent=nLevelsUp, buttonLabel
+## \_obf=field1, field2
 
-**Go to nth Parent after submit**
+**Obfuscate text**
+
+**Used in**: Views and Fields
+
+**Supported options**: Multiple Instances, ktlRoles
+
+Supported by Grids and Details view types.
+
+Will turn any data in fields to asterisks '\*\*\*\*\*\*\*\*\*\*\*\*\*' to mask sensitive information. Useful when sharing screen captures. Also work with live sessions by hiding the real data until all is obfuscated.
+
+Parameters:
+
+-   When used in a view, if none is provided, will obfuscate all fields
+-   When used in a view, if some are provided, will obfuscate these specified fields
+-   When used in a field, all views with this field will see it obfuscated
+-   Parameters are not supported when used in a field
+
+Video tutorial: none
+
+## \_oln=url
+
+**Open Link in New page**
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, ktlTarget
 
-Can be used in form and menu views. Provides a quick method of navigating up the ancestor pages. Note that this is not the same as going back in navigation history. The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
+To redirect your browser to another URL, in a new tab.
+
+Can be used in a Grid, Search, Details and Rich Text views.
+
+### When used in a Grid, Search, Details
+
+The parameter is optional.
+
+If none are supplied, the keyword will be applied to the current view only.
+
+If using the **ktlTarget** option, then the only supported parameter is **page**, the keyword will be applied to all views. Ex: `_oln=ktlTarget, page`
+
+### When used in a Rich Text view
+
+After any text you intend to keep visible, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+
+Ex: \_oln=[Support](https://ctrnd.com)
+
+When clicked on the Support top menu, a new tab will be opened to the Cortex R&D Inc. website.
+
+Video tutorial: none
+
+## \_ols=url
+
+**Open Link in Same page**
+
+**Used in**: Views (Rich Text only)
+
+**Supported options**: None
+
+To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
+
+Video tutorial: none
 
 ### Used in a Form
 
@@ -611,6 +664,16 @@ After a successful Submit, it will navigate up the current URL through parent pa
 In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel.
 
 Video tutorial: none
+
+## \_parent=nLevelsUp, buttonLabel
+
+**Go to nth Parent after submit**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Can be used in form and menu views. Provides a quick method of navigating up the ancestor pages. Note that this is not the same as going back in navigation history. The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
 
 ## \_qt=bgColorTrue,bgColorFalse
 
@@ -637,6 +700,34 @@ To delete de columns based on the header’s exact text. This will delete them f
 This option is “somewhat” a bit more secure than \_hc since it’s not as easy to peek at data from the browser’s console. Though someone could intercept the data *before* it’s been removed, i.e. while it’s being sent by the server, so keep this in mind.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
+
+## \_recid=recIdFieldLabel
+
+**Auto-Populate Record IDs**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When used in a grid view, it will fetch each row’s record ID and use an API call to set its value in a background task. This is useful for external connectivity via WebHooks for example.
+
+Add a **Short Text** field to any table and label it **Record ID**. If you prefer another label, you can use the parameter to specify its value. The default label doesn’t require any parameter.
+
+As soon as an empty Record ID field is detected in the grid, it will be populated automatically.
+
+**Note**: the grid must have **Inline editing** enabled as well as the record ID field in that grid.
+
+### Existing Records
+
+You can use this to “retro-populate” existing records in large numbers by creating a filter that only displays records having an empty Record ID field. Each time a grid is populated a refresh is invoked, triggering the next page. This will continue until all records are updated.
+
+### New Records
+
+For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, it’s record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
+
+Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility. The grid only needs to contain a single field: the Record ID field.
+
+Video tutorial: none
 
 ## \_rv
 
@@ -689,6 +780,66 @@ Ex: **Customer Sale \_rvs=Client Sales, Store Sales**
 Here, the form’s visible title will be “Customer Sales”, and when submitted successfully, the two views with the title “Client Sales” and “Store Sales” will be refreshed.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=74s)
+
+## \_stc=numOfColumns, bgColor
+
+**Sticky Table Columns**
+
+**Used in**: Views
+
+**Supported Options**: None
+
+When used in a grid it will stick the first n columns. It can take up to 2 parameters `_stc=numOfColumns, background-color` or you can just add `_stc` and the default parameters of numOfColumns = 1 or 2 if bulk edit is applied and background-color = 'rgb(243 246 249)'. The background-color is needed for grids as cells are transparent, it stops the text from showing under the stuck columns.
+
+Examples:
+
+`_stc=, aliceblue  // will stick the first column and apply the background color of aliceblue`
+
+`_stc=3, // will stick the first 3 columns and apply the default background-color`
+
+## \_sth=numOfRecords, viewHeight
+
+**Sticky Table Header**
+
+**Used in**: Views
+
+**Supported Options**: None
+
+When used in a grid it will add a height to the grid and stick the header while the records scroll. It can take up to 2 parameters `_sth=numOfRecords, viewHeight` or you can just add `_sth` and the default parameters of numOfRecords = 10 and viewHeight = 800px. The number of records is the minimum number of records the table needs to have before the sticky header is applied. This stops the rows stretching to fill the height of the view i.e. If the grid has nine records the header will not stick.
+
+Examples:
+
+`_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
+
+`_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
+
+## \_style
+
+**Apply Style to an element**
+
+**Used in**: Views
+
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget
+
+To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
+
+Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
+
+Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
+
+Video tutorial: none
+
+## \_trk
+
+**Truncate Cell Text**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When used with a grid, any “long” cell text will be truncated and ended with an ellipse, to indicate more can be seen upon inline editing. The width of text will match that of the column’s custom settings in the Builder. The units must be in pixels, percentage is not supported.
+
+Video tutorial: none
 
 ## \_ts
 
@@ -768,155 +919,6 @@ Used when we need unique values, but with a few specific exceptions. See instruc
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
-## \_obf=field1, field2
-
-**Obfuscate text**
-
-**Used in**: Views and Fields
-
-**Supported options**: Multiple Instances, ktlRoles
-
-Supported by Grids and Details view types.
-
-Will turn any data in fields to asterisks '\*\*\*\*\*\*\*\*\*\*\*\*\*' to mask sensitive information. Useful when sharing screen captures. Also work with live sessions by hiding the real data until all is obfuscated.
-
-Parameters:
-
--   When used in a view, if none is provided, will obfuscate all fields
--   When used in a view, if some are provided, will obfuscate these specified fields
--   When used in a field, all views with this field will see it obfuscated
--   Parameters are not supported when used in a field
-
-Video tutorial: none
-
-## \_oln=url
-
-**Open Link in New page**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles, ktlTarget
-
-To redirect your browser to another URL, in a new tab.
-
-Can be used in a Grid, Search, Details and Rich Text views.
-
-### When used in a Grid, Search, Details
-
-The parameter is optional.
-
-If none are supplied, the keyword will be applied to the current view only.
-
-If using the **ktlTarget** option, then the only supported parameter is **page**, the keyword will be applied to all views. Ex: `_oln=ktlTarget, page`
-
-### When used in a Rich Text view
-
-After any text you intend to keep visible, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
-
-Ex: \_oln=[Support](https://ctrnd.com)
-
-When clicked on the Support top menu, a new tab will be opened to the Cortex R&D Inc. website.
-
-Video tutorial: none
-
-## \_ols=url
-
-**Open Link in Same page**
-
-**Used in**: Views (Rich Text only)
-
-**Supported options**: None
-
-To redirect your browser to another URL, on the same page. In the rich text, add the keyword **\_ols=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
-
-Video tutorial: none
-
-## \_recid=recIdFieldLabel
-
-**Auto-Populate Record IDs**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles
-
-When used in a grid view, it will fetch each row’s record ID and use an API call to set its value in a background task. This is useful for external connectivity via WebHooks for example.
-
-Add a **Short Text** field to any table and label it **Record ID**. If you prefer another label, you can use the parameter to specify its value. The default label doesn’t require any parameter.
-
-As soon as an empty Record ID field is detected in the grid, it will be populated automatically.
-
-### Existing Records
-
-You can use this to “retro-populate” existing records in large numbers by creating a filter that only displays records having an empty Record ID field. Each time a grid is populated a refresh is invoked, triggering the next page. This will continue until all records are updated.
-
-### New Records
-
-For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, it’s record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
-
-Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility. The grid only needs to contain a single field: the Record ID field.
-
-Video tutorial: none
-
-## \_stc=numOfColumns, bgColor
-
-**Sticky Table Columns**
-
-**Used in**: Views
-
-**Supported Options**: None
-
-When used in a grid it will stick the first n columns. It can take up to 2 parameters `_stc=numOfColumns, background-color` or you can just add `_stc` and the default parameters of numOfColumns = 1 or 2 if bulk edit is applied and background-color = 'rgb(243 246 249)'. The background-color is needed for grids as cells are transparent, it stops the text from showing under the stuck columns.
-
-Examples:
-
-`_stc=, aliceblue  // will stick the first column and apply the background color of aliceblue`
-
-`_stc=3, // will stick the first 3 columns and apply the default background-color`
-
-## \_sth=numOfRecords, viewHeight
-
-**Sticky Table Header**
-
-**Used in**: Views
-
-**Supported Options**: None
-
-When used in a grid it will add a height to the grid and stick the header while the records scroll. It can take up to 2 parameters `_sth=numOfRecords, viewHeight` or you can just add `_sth` and the default parameters of numOfRecords = 10 and viewHeight = 800px. The number of records is the minimum number of records the table needs to have before the sticky header is applied. This stops the rows stretching to fill the height of the view i.e. If the grid has nine records the header will not stick.
-
-Examples:
-
-`_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
-
-`_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
-
-## \_style
-
-**Apply Style to an element**
-
-**Used in**: Views
-
-**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget
-
-To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
-
-Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
-
-Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
-
-Video tutorial: none
-
-## \_trk
-
-**Truncate Cell Text**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles
-
-When used with a grid, any “long” cell text will be truncated and ended with an ellipse, to indicate more can be seen upon inline editing. The width of text will match that of the column’s custom settings in the Builder. The units must be in pixels, percentage is not supported.
-
-Video tutorial: none
-
 ## \_yourOwnKeywords
 
 **Used in**: Your implementation
@@ -948,14 +950,6 @@ Ex: **\_zoom=120,sel,.myClass**
 Will zoom in at 120% all elements having the class myClass.
 
 Video tutorial: none
-
-### Adding keywords to a rich text view to trigger features
-
-In the Builder, you can add a rich text view with these keywords to trigger special behavior.
-
-The page must have **only one view,** have the “Include this page in the Page Menu” flag active and be in the **top** **menu** (not in a sub-menu).
-
-Supported keywords: \_oln and \_ols.
 
 # Advanced Keywords Setup
 
