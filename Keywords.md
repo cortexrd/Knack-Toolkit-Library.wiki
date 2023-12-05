@@ -38,7 +38,7 @@ Example of a keywords using two groups:
 
 # Keyword Options
 
-Some keywords can also be used with **options** that will affect their behavior. The options can be used alone or combined with parameters. When used with parameters, the they must be enclosed in square brackets. The placement of the option group is not important. Each keyword can use many options, but only one of each kind.
+Some keywords can also be used with **options** that will affect their behavior. The options can be used alone or combined with parameters. When used with parameters, they must be enclosed in square brackets. The placement of the option group is not important. Each keyword can use many options, but only one of each kind.
 
 Here are the available options:
 
