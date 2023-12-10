@@ -1,6 +1,6 @@
 # Advanced Features
 
-These features are considered "advanced" in the sense that they require additional setup. Some of them provide communication methods between various parts of your app, thus leveraging quite powerful administration features.
+These features are considered "advanced" in the sense that they require some additional setup before they can be used.
 
 Namely:
 
@@ -11,43 +11,53 @@ Namely:
 5.  Remote SW Updates (the page and view setup will come soon)
 6.  User and Public Filters automatic Upload and Download
 
+Some of them provide/use communication mechanisms between various parts of your app, thus leveraging quite powerful administration features.
+
+# Pre-requisites
+
+Before proceeding with the Setup section that follows, it is assumed that the reader is familiar with the principles of KTL Customization found in this page: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features\#customizing-features](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#customizing-features)
+
 # Setup
 
-In this section, when you see a name for an object, a field or a view title, it must be written **exactly** as shown, case sensitive, spaces, everything. It is recommended to copy/paste to avoid any typos.
+**Important!!!** Throughout the following sections, whenever we mention the name of a table, a field or a view title, it must be written **exactly** as shown, case sensitive, spaces, punctuation, everything. It is recommended to copy/paste such text to avoid any typos.
 
 ## Invisible Menu
 
-Having an invisible menu is very useful.  It allows hosting any utility pages that the user don't need to see, but still accessible by you via its direct URL, and of course by the KTL as we'll see shortly.
+Having an invisible menu is very useful. It allows hosting any utility pages that the user don't need to see, but still accessible by the developers via its direct URL, and also by the KTL to perform background tasks.
 
-We will now create a hidden menu that will be your default place for any future utility hidden pages. 
+We will now create a hidden menu that will be your default place for any future utility hidden pages.
 
 1.  Add a new **Dropdown Menu** named **Invisible Menu**.
-2.  Do not any page yet, click Continue at bottom.
+2.  Do not add any page yet, click Continue at bottom.
 3.  In settings, uncheck Include this page in the Page Menu.
 
-The **iFrameWnd** will be its first resident.
+The **iFrameWnd** will soon be its first resident.
 
 ## iFrameWnd
 
-For a description of what is the iFrameWnd, see this page:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#iframe-window
+For a description of what is the iFrameWnd, see this page: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview\#iframe-window](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#iframe-window)
 
-To use this feature, you must set the iFrameWnd flag to true in the ktl.core.setCfg function.
+To use this feature, you must set the **iFrameWnd** flag to true in the **ktl.core.setCfg** function.
 
-Create a new Login Page and give permission to all users. Set Page Name to: **iFrameWnd**. Its URL should automatically be set to **iframewnd**. This page will be the placeholder for the next features. For now, leave it blank as we need to create a few objects first. Now, go back to the Invisible Menu and assign the iFrameWnd to it.
+If this is not done, take a moment to read that page: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features\#customizing-features](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#customizing-features)
+
+This section contains what you’ll need to set-up: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features\#the-ktl-setupscallbacks](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#the-ktl-setupscallbacks)
+
+Create a new Login Page and give permission to all users. Set Page Name to: **iFrameWnd**. Its URL should automatically be set to **iframewnd**. This page will be the placeholder for the next features. For now, leave it blank as we need to create a few tables first. Now, go back to the Invisible Menu and assign the iFrameWnd to it.
 
 ### User Preferences
 
-If you want to add User Preferences to your app, there are some already built-in, and you can also add your own. Follow this procedure:
+To add User Preferences to your app, there are some already built-in, and you can also add your own. Follow this procedure:
 
-1.  Create a Role called **Developer** and assign it to yourself.
-2.  In the Accounts object, add a Paragraph Text field named **User Prefs**.
+1.  Create a role called **Developer** and assign it to yourself.
+2.  In the Accounts table, add a Paragraph Text field named **User Prefs**.
 3.  In the iFrameWnd page, add a view: Type: Details, For: Logged-in Account. Once the view is added, remove all fields, then add User Prefs. Set the view title to **Current User Prefs \_ar=10**.
 4.  Add a Form view that updates the currently logged-in account. Once the view is added, remove all fields, then add User Prefs. Set the view title to **Update User Prefs**. Enable the form's auto-reload in the Submit rule.
 5.  Align both views on the same row to save space.
 6.  Go to User Pages (at the bottom of the Pages view) and edit the Account Settings page.
 7.  Add a menu named **My Settings** and move it to the top of the page.
 8.  Add a link to a new page named **My Preferences** and enter to edit that page.
-9.  Add a Form view that updates the currently logged-in account. Once the view is added, remove all fields, then add User Prefs. Set the view title to **My Preferences**.
+9.  Add a Form view that updates the currently logged-in account. Once the view is added, remove all fields, then add User Prefs. Set the view title to **My Preferences**. Enable the form's auto-reload in the Submit rule.
 10. Refresh your app and click on the - Account Settings link, then on My Preferences button in top menu.
 11. You will see 4 new checkboxes (dynamically generated by code): Show View ID, Show iFrameWnd, Show DebugWnd and Show Extra Debug.
 12. Check all 4, submit and view the result: view IDs will be shown in red next to each view, the iFrameWnd will appear at the bottom of the app, the DebugWnd will show up, and some new logs about WndMsg processing (REQ, ACK, etc.) will be shown in the console output.
@@ -55,74 +65,86 @@ If you want to add User Preferences to your app, there are some already built-in
 
 ### Heartbeat Monitoring
 
-If you want to add Heartbeat Monitoring to your app to assess an account's presence and generate alerts, or perform remote SW updates, follow this procedure:
+To add Heartbeat Monitoring to your app to assess an account's presence and generate alerts, or perform remote SW updates, follow this procedure:
 
 1.  Add the [User Preferences](#user-preferences) feature from the above procedure.
-2.  In the Accounts object, add these fields:
+2.  In the Accounts table, add these fields:
     1.  **SW Version**: Type: Short text.
     2.  **UTC HB**: Type: Date/Time, Date Format: mm/dd/yyyy, Default Date: none, Time Format: military, Default Time: none.
     3.  **TZ**: Type: Number, no decimals.
     4.  **LOC HB**: Type: Equation, Equation Type: Date, Date Type: hours, Result Type: Date, Equation Editor: {UTC HB}+{TZ}, Date Format: mm/dd/yyyy, Time Format: military.
     5.  **Online**: Type: Yes/No, Default No, Input: Checkbox.
-    6.  **UTC Last Activity**: Type: Date/Time, Date Format: mm/dd/yyyy, Time Format: military.
-3.  Create a **new object** called **App Settings** with these fields:
-    1.  Rename the default first field from App Settings Name to **Item**: Type: Short Text, set as object’s Display Field and Sort in Alphabetic order.
+    6.  **UTC ACT**: Type: Date/Time, Date Format: mm/dd/yyyy, Time Format: military.
+    7.  **LOC ACT:** Type: Equation, Equation Type: Date, Date Type: hours, Result Type: Date, Equation Editor: {UTC ACT}+{TZ}, Date Format: mm/dd/yyyy, Time Format: military.
+3.  Create a **new table** called **App Settings** with these fields:
+    1.  Rename the default first field from App Settings Name to **Item**: Type: Short Text, set as the table’s Display Field and Sort in Alphabetic order.
     2.  **Value**: Type: Paragraph Text.
     3.  **Date/Time**: Type: Date/Time, Date Format: mm/dd/yyyy, Time Format: military.
-4.  In the iFrameWnd page created above, add a Form view that updates the currently logged-in account. Once the view is added, remove all fields, then add on a first line: SW Version, UTC HB and LOC HB. Set LOC HB as read-only. Then on a second line: Online, UTC Last Activity and TZ. Set the view title to **Heartbeat**. In the form’s Submit rules, enable auto-reload and set the Confirmation message to “Heartbeat sent successfully.”.
-5.  Still in the iFrameWnd, add a table view that displays **App Settings**, with title: **App Settings \_ar=20**. Source filter: **Item Starting with APP**, sorted alphabetically A to Z. No Search, inline editing = On, 10 records at a time, no filtering allowed. Add all fields. Set Value’s Truncate Text to 75 characters.
+4.  In the iFrameWnd page created above, add a Form view that updates the currently logged-in account. Set the view title to **Heartbeat**. In the form’s Submit rules, enable auto-reload and set the Confirmation message to “**Heartbeat sent successfully.**”. Remove all fields, then add on a first line: SW Version, UTC HB and LOC HB. Set LOC HB as read-only. Then on a second line: Online, UTC ACT and TZ.
+5.  Still in the iFrameWnd, add a grid view that displays **App Settings**, with title: **App Settings \_ar=20**. Source filter: **Item Starting with APP**, sorted alphabetically A to Z. No Search, inline editing = On, 10 records at a time, no filtering allowed. Add all fields. Set Value’s Truncate Text to 75 characters.
 6.  Be sure you have the Show iFrameWnd checkbox on in [User Prefs](#user-preferences) above.
 7.  Refresh the app and you should see in the iFrameWnd the heartbeat being submitted every minute and the Online being set to Yes.
-8.  **VIEWER**: To view the heartbeats, online status, latest activity, SW Version, etc., create a Sysop Dashboard page accessible to Developer role only, with a table view that shows the Accounts having an Active status. Title: **Account Status \_ar=60**. Fields: Name, Online, LOC HB, UTC HB, UTC Last Activity, SW Version and User Prefs. This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
-9.  **Note**: The Online status flag is set, but not reset automatically. You’ll need to create a daily task to reset it. We also have some existing code that does it with API calls and will add it to the KTL soon. We will also provide all code for Online updates, emails and audio alerts, custom status colorizing, etc.
+
+**Creating an Account Status Viewer**:  
+To view the heartbeats, online status, latest activity, SW Version, etc., create a **Sysop Dashboard** page accessible to **Developer** role only, with a table view that shows the Accounts having an Active status. Title: **Account Status \_ar=60**. Fields: Name, Online, LOC HB, UTC HB, UTC ACT, LOC ACT, SW Version and User Prefs. This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
+
+**Note about the Online status flag**:  
+This flag is set to Yes programmatically by the KTL, but obviously, the only way to reset it (No) would be to use some supervision mechanism that declares the account offline after a specific amount of time.   
+  
+This being said, you have 3 options:  
+  
+a) Ignore the Online status if it’s not important to your organization.  
+b) You can create some (1, 2 or 3+) daily task(s) to reset it.  
+c) Leave the Status Monitoring page running 24/7, so the KTL code will take care of this in real-time using API calls. This is the best option and Cortex R&D Inc. can provide such solutions using Linux devices in Kiosk mode to do it. Please enquire for more information.
 
 ### SW Updates
 
-1.  Create a **Status Monitoring** page, where only the **Developer Role** can access, add a grid view for **App Settings** object. Title: **SW Update**. Filter Source on Item contains APP_KTL_VERSIONS. Settings: no search, Inline Edit = On, 10 records, no filtering. Leave three fields: Item, Value and Date/Time.
-2.  Add an **Action** column: Header: **Broadcast SW Update**, Link Text: **BROADCAST NOW**. Action is Update this record, Item to a field value: Item. Confirmation msg: SW Update in progress.... You can set the text style in bold red with the display rule: when Item is not blank.
+1.  Create a **Status Monitoring** page, where only the **Developer** role can access, add a grid view for **App Settings** table. Title: **SW Update**. Filter Source on Item contains APP_KTL_VERSIONS. Settings: no search, Inline Edit = On, 10 records, no filtering. Leave three fields: Item, Value and Date/Time.
+2.  Add an **Action** column: Header: **Broadcast SW Update**, Link Text: **BROADCAST NOW**. Action is Update this record, Item to a field value: Item. Confirmation msg: **SW Update in progress....** You can set the text style in bold red with the display rule: when Item is not blank.
 
 #### Synchronous Update
 
-When you have a new code release and you want all users to be updated synchronously:
-1. Open the Status Monitoring page created above.
-2. Increment your App's version number in the global variable:  window.APP_VERSION = '1.0.0';
-3. Copy/paste your code in the Javascript pane - do not save yet!
-4. Update the KTL version in the Loader if needed.  Sometimes you intentionally hold back a KTL update until you have an App update, then do both at the same time.
-5. Save the Javascript code.
-6. Refresh your app to get the latest version.
-7. Click BROADCAST NOW action.
+When you have a new code release, and you want all users to be updated synchronously:
 
-This will update the App Settings' APP_KTL_VERSIONS record.  All users with opened browsers will have their iFrameWnd detect the version change and force a page reload to get the latest code.
+1.  Open the Status Monitoring page created above.
+2.  Increment your App's version number in the global variable: window.APP_VERSION = '1.0.0';
+3.  Copy/paste your code in the Javascript pane –**but don’t save yet!**
+4.  Update the KTL version in the Loader if needed. Sometimes you intentionally hold back a KTL update until you have an App update, then do both at the same time.
+5.  Save the Javascript code.
+6.  Refresh your app to get the latest version.
+7.  Click the **BROADCAST NOW** action link.
 
-Those who are not online, will simply get the latest code when they launch the app next time.
+This will update the App Settings' APP_KTL_VERSIONS record. All users with opened browsers will have their iFrameWnd detect the version change and force a page reload to get the latest code.
+
+Those who are not online will simply get the latest code when they launch the app next time.
 
 ### User Filters
 
-In addition to being able to create named buttons for the User Filters that are saved in localStorage, it is possible with a bit of setup to upload your settings to Knack and download them back wherever and whenever needed. This two-way process is automatically done in the background, and can be seen as a backup method, but also to migrate them to other devices (or browsers, see note below). Note that if you migrate filters from one app to another, typically a temporary development copy, some filters may not work due to the record IDs that have changed for connected fields. This is a normal behavior, and the only way to fix this is to redo their settings and save back to the same button name.
+In addition to being able to create named buttons for the User Filters that are saved in localStorage, it is possible with a bit of setup to upload your settings to Knack and download them back wherever and whenever needed. This two-way process is automatically done in the background, and can be seen as a backup method, but also to migrate them to other devices (or browsers, see note below). Note that if you migrate filters from one app to another, typically a temporary development copy, some filters may stop working due to the record IDs that have changed for connected fields. This is a normal behavior, and the only way to fix this is to redo their settings and save back to the same button name.
 
 To support automatic Upload and Download, follow this procedure:
 
-1.  Create an object named **User Filters** and add these fields:
+1.  Create a table named **User Filters** and add these fields:
     1.  **Account**: Type: Connection to Accounts, all settings at default.
     2.  **Date/Time**: Type: Date/Time, Date Format: mm/dd/yyyy, Default Date: Current Date, Time Format: military, Default Time: Current Time.
     3.  **Filters Code**: Type: Paragraph Text.
-    4.  Object Settings : Display Field: Account, Sort Order: Account, a to z.
+    4.  Table’s settings : Display Field: Account, Sort Order: Account, a to z.
     5.  Delete the first default field created: User Filters Name.
 2.  Go to the **iFrameWnd** page and add a new Table that displays **User Filters** connected to the logged-in account. Call it **User Filters**, remove the Account column and leave only the Date/Time and Filters Code. Set Filters Code’s Truncate Text to 75 characters.
 3.  Source: Limit number of records to 1.
 4.  Settings: no search, Inline Editing = On, 10 records at a time, no filtering. Title: **User Filters \_ar=30** (you can change the 30 for 10 seconds temporarily for quicker testing, then put back to 30)
 
-**To assess this feature:**
+**To test this feature:**
 
 Open two different browsers (ex: Chrome and Edge) and log-in with your own account in both. Open them to the same page, where there’s a table with filtering enabled. Create a couple of filters in the first browser, wait about 30 seconds and you will see those filters appear in the second browser. Same applies for Public Filters: set a filter to Public, make changes to it, and all will be reflected in the other browser, but also for all users of that view.
 
-\*Note about browsers: the localStorage is not shared across different browsers (and also within the same browser but in private/incognito mode). This is when the automatic Upload/Download feature then comes in handy, by allowing this transfer to occur in real-time, within about 30 seconds.
+\*Note about browsers: the localStorage is not shared across different browsers (and also within the same browser but in private/incognito mode). This is when the automatic upload/download functionality has its usefulness, by allowing this transfer to occur in real-time, within about 30 seconds.
 
 ### Account Logging
 
 If you want to add Account Logging to your app, follow this procedure:
 
-1.  Create an object named Account Logs and add these fields:
+1.  Create a table named Account Logs and add these fields:
     1.  **Log Nb**: Type: Auto-Increment.
     2.  **Account**: Type: Connection to Accounts, all settings at default.
     3.  **Date/Time**: Type: Date/Time, Date Format: mm/dd/yyyy, Default Date: Current Date, Time Format: military, Default Time: Current Time.
@@ -130,7 +152,7 @@ If you want to add Account Logging to your app, follow this procedure:
     5.  **Details**: Type: Paragraph Text.
     6.  **Log Id**: Type: Short Text. See note below for details.
     7.  **Email To**: Type: Email.
-    8.  In the Object Settings: Display Field: Account, Sort Order: Log Nb, low to high.
+    8.  Table’s settings: Display Field: Account, Sort Order: Log Nb, low to high.
 2.  In the iFrameWnd, add a view: Type: Table, For: Account Logs, connected to the logged-in Account.
     1.  Once the view is added, remove all fields, then add Date/Time, Log Type, Details, Log ID, Email To and an Custom Email action with these settings, as from the screen capture [**KTL Account Logs Email Settings.jpg**](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/Docs/KTL%20Account%20Logs%20Email%20Settings.jpg).
     2.  The blank value to Email To in Action \#2 is intended. This field also acts as a flag and resetting it to blank prevents sending the email more than once.
