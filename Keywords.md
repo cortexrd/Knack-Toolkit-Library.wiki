@@ -965,7 +965,7 @@ Used when we need unique values, but with a few specific exceptions. See instruc
 
 Used to quickly see a Grid or Search view’s record details, upon clicking on its row. This will instantly show the record’s details without having to navigate back and forth between two pages.
 
-See instructions in the Advanced Keywords Setup / View Record Details \_vrd.
+See instructions in the [Advanced Keywords Setup / View Record Details \_vrd](#view-record-details-_vrd).
 
 Video tutorial: none
 
@@ -1037,7 +1037,7 @@ The \_uvx feature can combine more than one field in the same Add form, as long 
 
 Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used together in the same Search view. In that case both the \_uvc and \_uvx keywords must be included in its title or description.
 
-## View Record Details \_rvd
+## View Record Details \_vrd
 
 1.  This keyword is *driven* by a Grid or a Search view. For short, we will refer to that view as the “Grid”.
 2.  Add a Grid view to your page that displays the records you want.
