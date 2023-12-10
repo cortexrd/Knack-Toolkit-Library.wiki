@@ -1041,11 +1041,11 @@ Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used tog
 
 1.  This keyword is *driven* by a Grid or a Search view. For short, we will refer to that view as the “Grid”.
 2.  Add a Grid view to your page that displays the records you want.
-3.  Add a few fields and chose the one that will become the Reference Field. It’s a field that would be the best candidate to be searched in a Search view and give only the intended result. Ideally, it would be the Display Field of this table’s source, but any other field should work. As long as it would find only one or less than 10 records. Best results are achieved when choosing a field with unique values.
-4.  Add a Search view near your grid that has the same data source as the Grid above.
+3.  Add a few fields and chose one of them that will be designated as the *Reference Field*. It’s a field that would be the best candidate to be searched in a Search view and give only the intended result. Ideally, it would be the Display Field of this table’s source, but any other field should work. As long as it would find only one result, or less than 10. Best results are achieved when choosing a field having unique values.
+4.  Add a Search view near your grid that has the same data source as the Grid.
 5.  The search field must be the Reference Field chosen above. Advanced Filters: on, Default operator: is (leave value blank).
 6.  Settings: Display results in a list. Add the fields you want to see. Set the layout to your liking.
-7.  In the Grid view add the keyword: `_vrd=referenceField, searchView`. This tells the Grid view which Search view to use. The searchView may be the title or the view ID.
+7.  In the Grid view add the keyword: `_vrd=referenceField, searchView`. This tells the Grid view which Search view to use. Both parameters may be used by label/title or by field/view ID.
 8.  The Search field and operators are automatically hidden, mimicking the appearance of a Details view.
 9.  Typically, you may want to position the Search view at the right for the Grid view, to conveniently display details of the row clicked in the grid. And keep the Grid’s record low otherwise, the details (Search view) may become out of scope, forcing the user to scroll up and down repeatedly.
 10. Note that if the results contain multiple records, the record ID will be used to filter out unwanted records by removing them from the DOM, leaving only the one of interest. This can happen if the reference field value is not unique, like a person’s name.
