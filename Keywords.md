@@ -46,17 +46,41 @@ Here are the available options:
 
 Defines to which roles the keyword will be applied. If you wish to **exclude** a role, add an exclamation mark before. This option has the highest precedence. It is being evaluated before anything else, and if this condition is not satisfied, the keyword will not be executed. It is possible to add several roles, separated by a comma. The roles are compared from left to right against the roles of the logged-in account. As soon as a false condition is met, the keyword execution is aborted.
 
+Example:
+
+`_hv=[Monthly Sales], [ktlRoles, !Executive]`
+
+Will hide the view with title Monthly Sales if the user roles doesn’t include Executive.
+
 ## ktlTarget
 
 A *Universal Selector* (see below) that defines to which element the keyword will be applied. See *Universal Selectors* below for accepted values.
+
+Example:
+
+`_cls=[` `ktlFlashingOnOff], [ktlTarget, field_101, view_104]`
+
+Will add a KTL class that flashes the field_101 in view_104.
 
 ## ktlRefVal
 
 A *Universal Selector* (see below) from which the text or numeric value will be extracted. This value will then become the *reference* of a comparison that takes place in the processing of the keyword. Ex: with \_cfv, can be used to compare if a numeric value is higher than the reference, and apply a specified color in such case. The selector can be anywhere on the page, not necessarily in the same view. Can be a text value, a numeric value, a calculated summary like Total, Average, Maximum or Minimum. If the ktlRefVal contains only a field without a view, then the keyword’s view is used, and this field’s value becomes the reference in the comparison process for each record. See *Universal Selectors* below for accepted values.
 
+Example:
+
+`_cfv=[Price,gt,ktlRefVal,orange,#6575bb], [ktlRefVal, Average Sales, Store Details]`
+
+Will colorize the grid’s Price cells if its value is greater than the reference value found in the Average Sales field of the Store Details view.
+
 ### ktlSummary
 
 This is actually a “sub-option” of the ktlRefVal option. It is used to specify that the reference value shall be taken from a summary section, at the intersection of a row and column, using their label. If a view is specified, it must be the last parameter. If omitted, the current view is assumed by default.
+
+Example:
+
+`_cfv=[Price, lt, ktlRefVal, blue, lightblue, bold], [ktlRefVal, ktlSummary, Avg, Total Sales, view_219]`
+
+Will colorize the grid’s Price cells if its value is greater than the reference value found in the summary’s average of Total Sales in view_219.
 
 ## ktlCond
 
@@ -75,6 +99,7 @@ The following parameters must be supplied:
 -   **is** (exact match - text or numeric)
 -   **not** (not equals - text or numeric)
 -   **has** (contains text)
+-   **hasnt** (does not contain text)
 -   **sw** (starts with)
 -   **ew** (ends with)
 -   **equ** (equals - numeric only)
@@ -83,10 +108,21 @@ The following parameters must be supplied:
 -   **gt** (greater than)
 -   **gte** (greater than or equal)
 -   **in** (within range of time, ex: 17:00-08:00)
+-   **out** (outside range of time, ex: 17:00-08:00)
+
+Examples:
+
+`_hv=ktlCond, is, No, Franchise, Store Details`
+
+Will hide the current view if the Franchise field value is No in the Store Details view.
+
+`_hc=[Category, Price],[ktlCond, has, test, Item Desc, Add Item]`
+
+Will hide a grid’s Category and Price columns if the Add Item form contains text in its Item Desc field. This will update in real-time as you type!
 
 ### Keyword Options Examples
 
-For some examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
+For more examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
 
 ## Universal Selectors
 
@@ -919,6 +955,20 @@ Used when we need unique values, but with a few specific exceptions. See instruc
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
+## \_vrd=referenceField, searchView
+
+**View Record Details**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Used to quickly see a Grid or Search view’s record details, upon clicking on its row. This will instantly show the record’s details without having to navigate back and forth between two pages.
+
+See instructions in the Advanced Keywords Setup / View Record Details \_vrd.
+
+Video tutorial: none
+
 ## \_yourOwnKeywords
 
 **Used in**: Your implementation
@@ -987,11 +1037,24 @@ The \_uvx feature can combine more than one field in the same Add form, as long 
 
 Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used together in the same Search view. In that case both the \_uvc and \_uvx keywords must be included in its title or description.
 
+## View Record Details \_rvd
+
+1.  This keyword is *driven* by a Grid or a Search view. For short, we will refer to that view as the “Grid”.
+2.  Add a Grid view to your page that displays the records you want.
+3.  Add a few fields and chose the one that will become the Reference Field. It’s a field that would be the best candidate to be searched in a Search view and give only the intended result. Ideally, it would be the Display Field of this table’s source, but any other field should work. As long as it would find only one or less than 10 records. Best results are achieved when choosing a field with unique values.
+4.  Add a Search view near your grid that has the same data source as the Grid above.
+5.  The search field must be the Reference Field chosen above. Advanced Filters: on, Default operator: is (leave value blank).
+6.  Settings: Display results in a list. Add the fields you want to see. Set the layout to your liking.
+7.  In the Grid view add the keyword: `_vrd=referenceField, searchView`. This tells the Grid view which Search view to use. The searchView may be the title or the view ID.
+8.  The Search field and operators are automatically hidden, mimicking the appearance of a Details view.
+9.  Typically, you may want to position the Search view at the right for the Grid view, to conveniently display details of the row clicked in the grid. And keep the Grid’s record low otherwise, the details (Search view) may become out of scope, forcing the user to scroll up and down repeatedly.
+10. Note that if the results contain multiple records, the record ID will be used to filter out unwanted records by removing them from the DOM, leaving only the one of interest. This can happen if the reference field value is not unique, like a person’s name.
+
 # Need more keywords?
 
-If you would like to propose new keywords, please use the Issues page here:
+If you would like to propose new keywords or options, please use the Discussion page “Requests for Keywords” here:
 
-<https://github.com/cortexrd/Knack-Toolkit-Library/issues>
+<https://github.com/cortexrd/Knack-Toolkit-Library/discussions/36>
 
 Explain how you would see the ideal implementation and tell us a bit about your use cases.
 
