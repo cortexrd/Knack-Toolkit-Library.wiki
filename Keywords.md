@@ -377,6 +377,26 @@ The table **must have a Date/Time field**, and the first one found from the left
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
+## \_dpf=publicFilterName, h
+
+**Default Public Filter**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+This feature is typically used to provide a default view layout that can be based on the account role.
+
+When your app is set-up to use [Public Filters](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#public-filters), you can use this keyword to select which one will be automatically applied to the view when the page is loaded. By design, it will only be triggered on a scene render and not a view render.
+
+The view type must be a Grid and the keyword will only take effect if the view doesn’t already have an active filter.
+
+The first parameter is the name of the Public Filter button and must be an exact match.
+
+If the second parameter is ‘h’, the button will be hidden.
+
+Video tutorial: none
+
 ## \_ha
 
 **Header Alignment**
@@ -411,7 +431,15 @@ To hide a grid’s columns, based on the header’s exact text. The columns are 
 
 When added to a Grid or Search view, it will add a small arrow to each column’s header. When clicked, it will compress the column to a narrow, hatched vertical zone to save space. Clicking anywhere in the that zone will expand the column back to its normal size.
 
-Note: currently, the compressed columns are not persistent. Any subsequent refresh of that view will restore all columns to their normal size.
+The User Filters and Public Filters are the placeholder to save your collapsed columns settings and make them persistent.
+
+If saved in a Public Filter, you can also use the [\_dpf keyword](#__dpf=publicFilterName,_h) in conjunction to set the default button to activate when none is active.
+
+Additionally, you can customize the behavior of the \_hsc keyword using the `ktl.views.setCfg` function:
+
+-   Set the collapsed columns width in pixels. See **hscCollapsedColumnsWidth** variable.
+-   Enable globally in all grids and search views, so you won’t have to do it for each views. See the **hscGlobal** variable.
+-   Add a callback in your code to a function called **hscAllowed** that determines if that view can have collapsible columns, based on your own conditions. Ex: do not apply \_hsc if the device is in kiosk mode. Or only if the code runs on a mobile device.
 
 Video tutorial: none
 
