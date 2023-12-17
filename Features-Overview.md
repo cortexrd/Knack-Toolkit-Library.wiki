@@ -385,17 +385,17 @@ Provides a window to see local logs on mobile devices where we don't have the lu
 -   **lsLog**: Adds a log to localStorage, with timestamp to millisecond resolution. These logs can be shown in the debugWnd when visible, and optionally, in the console.log if you have one.
 -   **showDebugWnd**: Show or hide the debugWnd.
 
-## Logging
+## Account Logging
 
 ### Usage
 
 Provides comprehensive logging functionalities for just about anything you want to monitor, such as user activity, navigation, system status, errors, or simply traces for development and debugging. All logs are connected to a given account.
 
-To use this feature, you must set the iFrameWnd and all desired logging flags to true in the ktl.core.setCfg function, then follow the [Account Logs setup procedure](#account-logging).
+To use this feature, you must set-up the iFrameWnd and all desired logging flags to true in the ktl.core.setCfg function, then follow the [Account Logs setup procedure](#account-logging).
 
-All logs are aways saved in localStorage, with their timestamp. This is to prevent losing any of them in case of power outage or browser crash.
+All logs are always saved in localStorage, with their timestamp. This is to prevent losing any of them in case of power outage or browser crash.
 
-Then, at certain intervals, the logs are inserted to the Account Logs object with an API call, and upon confirmation, they are erased from localStorage.
+Then, at certain intervals, the logs are inserted to the Account Logs object with an **API call**, and upon confirmation, they are erased from localStorage.
 
 To minimize record consumption and API calls usage, navigation logs are agglomerated over an hour and sent only once as a single stringified object. A custom viewer then disassembles them for display in chronological order.
 
