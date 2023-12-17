@@ -391,7 +391,7 @@ Provides a window to see local logs on mobile devices where we don't have the lu
 
 Provides comprehensive logging functionalities for just about anything you want to monitor, such as user activity, navigation, system status, errors, or simply traces for development and debugging. All logs are connected to a given account.
 
-To use this feature, you must set-up the iFrameWnd and all desired logging flags to true in the ktl.core.setCfg function, then follow the [Account Logs setup procedure](#account-logging).
+To use this feature, you must set-up the iFrameWnd and all desired logging flags to true in the ktl.core.setCfg function, then follow the [Advanced Features Setup - Account Logging](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#account-logging).
 
 All logs are always saved in localStorage, with their timestamp. This is to prevent losing any of them in case of power outage or browser crash.
 
