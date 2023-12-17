@@ -10,13 +10,29 @@ This hidden utility sub-page has several views that provide background automated
 
 ## Heartbeat Monitoring
 
-Heartbeat Monitoring allows your app to assess an account's presence and generate alerts, or perform remote SW updates.
+Heartbeat Monitoring allows your app to assess an account's presence and generate alerts or perform remote SW updates.
 
 ## User Preferences
 
 User Preferences provides an object to store any information about the account. It is in the form of a string representing a JSON object. There are a few already built-in, and you can also add your own.
 
 ## Account Logging
+
+This will provide comprehensive logging capabilities to your application. All logs are connected to an account, and can collect vast amounts of information related to the following:
+
+-   Login date/time
+-   IP address
+-   OS type/version
+-   Browser type/version
+-   APP+KTL versions
+-   Navigation history, including URL, searches and filters
+-   Typical log types as Critical, App Errors, Server Errors, Warnings, Debug and Information
+-   Your own app-specific logs types as well
+-   User activity: count of mouse clicks and keypresses
+
+**WARNING!!!** This feature **can use a lot of API calls** in some cases. It is your responsibility to perform regular/frequent checks on your API usage. You may decide to disable some logging event to keep them within safe limits.
+
+This is done in the **ktl.log.setCfg** function for general flags. You can also achieve a finer level of control using the **logCategoryAllowed** callback to your app, where more specific conditions can be applied.
 
 ## Remote SW Updates
 
@@ -44,9 +60,9 @@ Also, it is assumed that your Accounts table still has its default name. If you 
 
 If a setup information is omitted, it means that you shall use the default. This applies to both fields and views.
 
-# Invisible Menu
+# Creating an Invisible Menu
 
-Having an invisible menu is very useful. It allows hosting any utility pages that the users don't need to see, but still accessible by the developers via its direct URL, and also by the KTL to perform background tasks.
+Having an invisible menu may be counterintuitive, but actually it will soon prove to be very useful. It allows hosting any utility pages that the users don't need to see, but still accessible by the developers via its direct URL, and also by the KTL to perform several background tasks.
 
 We will now create a hidden menu that will be your default place for any future utility hidden pages.
 
@@ -56,7 +72,7 @@ We will now create a hidden menu that will be your default place for any future 
 
 The **iFrameWnd** will soon be its first resident.
 
-# iFrameWnd
+# Creating the iFrameWnd
 
 For a description of what is the iFrameWnd, see this page: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview\#iframe-window](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#iframe-window)
 
@@ -128,21 +144,21 @@ See [Pre-requisites](#user-filters) above if you changed the name of the **Accou
 
 ## App Settings Table
 
-Create a **new table** called **App Settings** with these fields:
+Create a table named **App Settings** with these fields:
 
 1.  **Item**:
     1.  Rename the default first field from App Settings Name to **Item**
-        1.  Set it as the table’s Display Field
-        2.  Sort: Item, a to z
-    2.  **Value**: Paragraph Text
-    3.  **Date/Time**:
-        1.  Type: Date/Time
-        2.  Date Format: mm/dd/yyyy
-        3.  Time Format: military
+    2.  Set it as the table’s Display Field
+    3.  Sort: Item, a to z
+2.  **Value**: Paragraph Text
+3.  **Date/Time**:
+    1.  Type: Date/Time
+    2.  Date Format: mm/dd/yyyy
+    3.  Time Format: military
 
 ## User Filters Table
 
-Create a table named **User Filters** and add these fields:
+Create a table named **User Filters** with these fields:
 
 1.  **Account**: Connection to Accounts, all settings at default
     1.  **Date/Time**:
@@ -167,23 +183,23 @@ Delete the first default field created: User Filters Name.
     2.  Title: **Heartbeat**
     3.  Submit rules: auto-reload
     4.  Confirmation message: **Heartbeat sent successfully**
-    5.  Remove all fields, and on **first** line add:
+    5.  Fields on **first** line:
         1.  SW Version
         2.  UTC HB
         3.  LOC HB, as **read-only**
-    6.  On a **second** line, add:
+    6.  Fields on **second** line:
         1.  Online
         2.  UTC ACT
         3.  TZ
 2.  On a second row, add a Details view:
     1.  For Logged-in Account
-    2.  Remove all fields, and add: **User Prefs**
+    2.  Fields: **User Prefs**
     3.  Title: **Current User Prefs \_ar=10**
 3.  Still on second row, at right, add a Form view:
     1.  Updates the currently logged-in account
-    2.  Remove all fields, add: **User Prefs**
+    2.  Fields: **User Prefs**
     3.  Title: **Update User Prefs**
-    4.  Submit rule : auto-reload
+    4.  Submit rule: auto-reload
 4.  On a third row, add a Grid view:
     1.  Displays **App Settings**
     2.  Title: **App Settings \_ar=20**
@@ -207,7 +223,7 @@ Delete the first default field created: User Filters Name.
 
 ## User Preferences Page
 
-1.  Go to **User Pages** (at the bottom of the Pages view) and edit the **Account Settings** page.
+1.  Go to **User Pages** (at the bottom of the Pages view) and edit the **Account Settings** page
 2.  Add a menu:
     1.  Title: **My Settings**
     2.  Move it to the top of the page
@@ -217,14 +233,14 @@ Delete the first default field created: User Filters Name.
 4.  Add a Form view:
     1.  That updates the currently logged-in account
     2.  Title: **My Preferences**
-    3.  Remove all fields and add **User Prefs**
+    3.  Field: **User Prefs**
     4.  Submit rule: auto-reload
 
 ## Sysop Dashboards
 
-This section will guide you through the creation of a Sysop Dashboard pages to view and manage the various system-wide information.
+This section will guide you through the creation of a Sysop Dashboards menu with pages that will allow viewing and managing various system-wide information.
 
-These will be contained:
+These will be created:
 
 1.  A page to view all account status like heartbeats, online, latest user activity, SW Version and User Preferences
 2.  A page to broadcast synchronous software updates
@@ -258,7 +274,7 @@ These will be contained:
 This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
 
 **Note about the Online status flag**:  
-This flag is set to Yes programmatically by the KTL, but obviously, the only way to reset it (No) would be to use some supervision mechanism that declares the account offline after a specific amount of time since the last heartbeat has been received.
+This flag is set to Yes programmatically by the KTL, but obviously, the only way to reset it to No would be to use some kind of supervision mechanism that declares the account being offline after a specific amount of time since the last heartbeat has been received.
 
 This being said, you have 3 options:
 
@@ -272,9 +288,9 @@ Here are the reasons why you might want to broadcast a manual software update:
 
 -   You have some new code to release
 -   You want to update the KTL to a newer version
--   You want the users fetch the latest Builder’s changes
+-   You want the users to fetch the latest Builder’s changes
 -   Any combination of the above
-1.  Create a new Login page accessible to **SW Update** role **only**. Ideally, only one person should have that role to prevent clashing updates. Otherwise, establish a very clear procedure and communication protocol between the involved parties.
+1.  Create a new Login page accessible to **SW Update** role **only**. Ideally, only one person should have that role to prevent clashing updates. Otherwise, it will be crucial to establish a very clear procedure and communication protocol between the involved parties.
 2.  Title: **SW Update**
 3.  Icon: **bullhorn**
 4.  Add a Grid view that displays the **App Settings** table
@@ -292,14 +308,14 @@ Here are the reasons why you might want to broadcast a manual software update:
     4.  Add an **Action** column
         1.  Header: **Broadcast SW Update**
         2.  Link Text: **BROADCAST NOW**
-        3.  Action: Update this record, Item to a field value: Item (just a dummy action)
+        3.  Action: Update this record, **Item to a field value: Item** (just a dummy action)
         4.  Confirmation msg: **SW Update in progress...**
         5.  Text style: bold red with the display rule: when Item is not blank
 8.  Assign the page to the **Sysop Dashboards** menu
 
 ### Account Logging
 
-**In Sysop’s Accounts Logs Page**
+**Creating the Accounts Logs Page**
 
 1.  Create a new Login page accessible to **Sysop** role
 2.  Add a Grid view that displays the **Account Logs** table
@@ -377,12 +393,12 @@ Refresh your app to see all changes take effect.
 1.  Open your app on two different devices (or browsers - ex: Chrome and Edge)
 2.  Log-in with your own account in both
 3.  On both browsers go to the same page, where there’s a Grid with filtering enabled
-4.  Create a couple of filters in the first browser
-5.  Wait about 30 seconds and you will see those filters appear in the second browser
+4.  In a given view, create a couple of filters in the first browser
+5.  Wait about 30 seconds and in the second browser, you will see those filters appear for that same view.
 
 ## Broadcasting the SW Update
 
-Whenever you need to do a SW Update:
+Whenever you need to do a SW Update, do the following procedure:
 
 1.  Be sure to close all browsers that you have opened on this app
 2.  Open the SW Update page created previously
@@ -400,7 +416,7 @@ Whenever you need to do a SW Update:
 
 **IMPORTANT!!!** The **steps** **6 to 9** must be done **without interruption**, **otherwise all users will see their app page(s) reloading over and over again**.
 
-If this happens, click the BROADCAST NOW link once more and check if the value in the Grid matches the one in the Version Info Bar – as it should.
+If this happens, click BROADCAST NOW once again and check if the value in the Grid matches the one in the Version Info Bar – as it should.
 
 **If the looping persists**
 
