@@ -1,12 +1,10 @@
 # Advanced Features
 
-These features are considered "advanced" in the sense that they require some additional setup before they can be used.
-
-They provide or use communication mechanisms between various parts of your app, thus leveraging quite powerful administration features.
+The features labeled as "advanced" necessitate preliminary configuration before activation. They are designed to establish and utilize communication channels among different components of your application, unlocking robust administrative functionalities. This suite of advanced features is tailored to optimize interaction and coordination within your app, offering a higher level of control and efficiency in management tasks.
 
 ## iFrameWnd
 
-This hidden utility sub-page has several views that provide background automated tasks: Heartbeat Monitoring, User Preferences, Account Logging, User and Public Filters and Remote SW Updates.
+This concealed utility sub-page encompasses multiple views, each dedicated to facilitating essential background tasks automatically. These include Heartbeat Monitoring for system health checks, User Preferences management, detailed Account Logging, as well as the management of both User and Public Filters. Additionally, it supports Remote Software Updates, ensuring the system stays current with the latest enhancements. This comprehensive suite of tools operates behind the scenes to maintain smooth and efficient system functionality.
 
 ## Heartbeat Monitoring
 
@@ -14,7 +12,7 @@ Heartbeat Monitoring allows your app to assess an account's presence and generat
 
 ## User Preferences
 
-User Preferences provides an object to store any information about the account. It is in the form of a string representing a JSON object. There are a few already built-in, and you can also add your own.
+## This feature serves as a versatile repository for various account-related details. This system comes pre-equipped with a few standard preferences, and additionally offers the flexibility to incorporate custom preferences as needed. Structured as a string in JSON format, it eliminates the necessity for separate fields for each new parameter. Simply by adding a new parameter to the JSON object, it seamlessly expands to incorporate the additional information, providing a dynamic and efficient way to manage user preferences.
 
 ## Account Logging
 
@@ -36,15 +34,17 @@ This is done via the **ktl.log.setCfg** function for the more *general* flags. Y
 
 ## Remote SW Updates
 
-How many times you’d have liked to be able to tell all users to refresh their pages to see the latest code or Builder’s updates? Well… now it is possible. Whenever you need a remote refresh to be broadcast, this is the solution.
+Have you ever wished for the ability to prompt all users to refresh their pages to view the latest code or updates from the Builder? Now, that capability is within reach. Whenever there's a need to initiate a remote refresh across all users, this feature provides the perfect solution. It ensures that everyone has access to the most recent changes and updates in real-time, enhancing the overall user experience.
 
 ## User Filters
 
-In addition to being able to create named buttons for the User Filters that are saved in localStorage, it is possible with a bit of setup to upload your settings to Knack and download them back wherever and whenever needed. This two-way process is automatically done in the background, and can be seen as a backup method, but also to migrate them to other devices (or browsers, see note below). Note that if you migrate filters from one app to another, typically a temporary development copy, some filters may stop working due to the record IDs that have changed for connected fields. This is a normal behavior, and the only way to fix this is to redo their settings and save back to the same button name.
+The User Filters feature not only allows you to create named buttons that are stored in localStorage, but also offers the capability to sync your settings with Knack. With some initial setup, you can effortlessly upload your settings to Knack and retrieve them as needed, regardless of location or device. This dual-functionality acts both as a backup mechanism and a means to transfer settings across different devices or browsers (refer to the note below).
+
+However, be aware that migrating filters from one application to another, such as from a main application to a temporary development version, might lead to some filters becoming non-functional. This is typically due to changes in record IDs for connected fields in the new environment. This behavior is expected, and the solution is to reconfigure the settings and save them again using the same button name.
 
 ## Public Filters
 
-For those having the Public Filters role, they will be able to create a User Filter, but also to right-click on it and set it as Public. Doing this will upload the filter to the cloud and make it available to all users when they access that page and view. Only those with the Public Filters is role can drag’n drop the filter for re-ordering, rename or delete it.
+Individuals assigned the Public Filters role now have the added capability to not only create a User Filter but also to designate it as Public. By right-clicking on a User Filter and selecting the 'Set as Public' option, the filter is uploaded to the cloud, making it accessible to all users on that specific page and view. Furthermore, the privilege of reordering filters through drag-and-drop, renaming, or deleting them is exclusively reserved for users with the Public Filters role. This feature ensures a more streamlined and collaborative filtering experience across the user base.
 
 # Pre-requisites
 
