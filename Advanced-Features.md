@@ -30,11 +30,13 @@ This will provide comprehensive logging capabilities to your application. All lo
 -   Your own app-specific logs types as well
 -   User activity: count of mouse clicks and keypresses
 
-**WARNING!!!** This feature **can use a lot of API calls** in some cases. It is your responsibility to perform regular/frequent checks on your API usage. You may decide to disable some logging event to keep them within safe limits.
+**WARNING!!!** This feature **can use a lot of API calls** in some cases. It is your responsibility to perform regular/frequent checks on your API usage. You may decide to disable some **types** of logging events to keep them within safe limits.
 
-This is done in the **ktl.log.setCfg** function for general flags. You can also achieve a finer level of control using the **logCategoryAllowed** callback to your app, where more specific conditions can be applied.
+This is done via the **ktl.log.setCfg** function for the more *general* flags. You can also achieve a finer level of control using the **logCategoryAllowed** callback to your app where more specific conditions can be applied.
 
 ## Remote SW Updates
+
+How many times you’d have liked to be able to tell all users to refresh their pages to see the latest code or Builder’s updates? Well… now it is possible. Whenever you need a remote refresh to be broadcast, this is the solution.
 
 ## User Filters
 
@@ -284,7 +286,7 @@ This being said, you have 3 options:
 
 ### SW Update
 
-Here are the reasons why you might want to broadcast a manual software update:
+There are various reasons why you might want to broadcast a manual software update:
 
 -   You have some new code to release
 -   You want to update the KTL to a newer version
