@@ -8,11 +8,11 @@ This concealed utility sub-page encompasses multiple views, each dedicated to fa
 
 ## Heartbeat Monitoring
 
-Heartbeat Monitoring allows your app to assess an account's presence and generate alerts or perform remote SW updates.
+Heartbeat Monitoring is a feature that enables your application to continuously monitor the activity status of an account. This functionality facilitates the generation of timely alerts and supports the execution of remote software updates, ensuring that your application remains responsive and up-to-date with the latest changes or requirements.
 
 ## User Preferences
 
-## This feature serves as a versatile repository for various account-related details. This system comes pre-equipped with a few standard preferences, and additionally offers the flexibility to incorporate custom preferences as needed. Structured as a string in JSON format, it eliminates the necessity for separate fields for each new parameter. Simply by adding a new parameter to the JSON object, it seamlessly expands to incorporate the additional information, providing a dynamic and efficient way to manage user preferences.
+This feature serves as a versatile repository for various account-related details. This system comes pre-equipped with a few standard preferences, and additionally offers the flexibility to incorporate custom preferences as needed. Structured as a string in JSON format, it eliminates the necessity for separate fields for each new parameter. Simply by adding a new parameter to the JSON object, it seamlessly expands to incorporate the additional information, providing a dynamic and efficient way to manage user preferences.
 
 ## Account Logging
 
