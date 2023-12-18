@@ -64,7 +64,7 @@ If a setup information is omitted, it means that you shall use the default. This
 
 # Creating an Invisible Menu
 
-Having an invisible menu may be counterintuitive, but actually it will soon prove to be very useful. It allows hosting any utility pages that the users don't need to see, but still accessible by the developers via its direct URL, and also by the KTL to perform several background tasks.
+An initially hidden menu might appear unconventional, yet it's poised to demonstrate considerable utility. This design facilitates the inclusion of various utility pages, which, while not necessary for regular user visibility, remain accessible to developers through direct URLs. Additionally, it supports the iFrameWnd in executing numerous background operations effectively.
 
 We will now create a hidden menu that will be your default place for any future utility hidden pages.
 
