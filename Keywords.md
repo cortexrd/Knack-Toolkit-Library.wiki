@@ -425,6 +425,18 @@ Will copy all survey fields from the Survey Questions grid to this grid and crea
 
 Video tutorial: none
 
+## \_scs=style
+
+**Sorted Column Style**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+When added to a Grid or Search view, will apply the desired style to the sorted column. The style parameter syntax is exactly as in a CSS attribute.
+
+Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
+
 ## \_dl
 
 **Disable Links**
