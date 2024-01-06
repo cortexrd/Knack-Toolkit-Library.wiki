@@ -425,18 +425,6 @@ Will copy all survey fields from the Survey Questions grid to this grid and crea
 
 Video tutorial: none
 
-## \_scs=style
-
-**Sorted Column Style**
-
-**Used in**: Views
-
-**Supported options**: Multiple Instances, ktlRoles
-
-When added to a Grid or Search view, will apply the desired style to the sorted column. The style parameter syntax is exactly as in a CSS attribute.
-
-Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
-
 ## \_dl
 
 **Disable Links**
@@ -1021,6 +1009,20 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=74s)
 
+## \_scs=style
+
+**Sorted Column Style**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+When added to a Grid or Search view, will apply the desired style to the sorted column. The style parameter syntax is exactly as in a CSS attribute.
+
+Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
+
+Video tutorial: none
+
 ## \_stc=numOfColumns, bgColor
 
 **Sticky Table Columns**
@@ -1037,6 +1039,8 @@ Examples:
 
 `_stc=3, // will stick the first 3 columns and apply the default background-color`
 
+Video tutorial: none
+
 ## \_sth=numOfRecords, viewHeight
 
 **Sticky Table Header**
@@ -1052,6 +1056,8 @@ Examples:
 `_sth=, 1000  // will stick the header if grid has more than 10 records and add a height of 1000px`
 
 `_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
+
+Video tutorial: none
 
 ## \_style
 
