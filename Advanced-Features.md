@@ -99,9 +99,9 @@ Create these roles:
 -   Bulk Edit
 -   Bulk Delete
 -   Bulk Copy
+-   Public Filters
 -   Sysop
 -   SW Update (to implement)
--   Local Dev (to implement)
 
 Assign them all to yourself.
 
@@ -163,18 +163,30 @@ Create a table named **App Settings** with these fields:
 Create a table named **User Filters** with these fields:
 
 1.  **Account**: Connection to Accounts, all settings at default
-    1.  **Date/Time**:
-        1.  Type: Date/Time
-        2.  Date Format: mm/dd/yyyy
-        3.  Default Date: Current Date
-        4.  Time Format: military
-        5.  Default Time: Current Time
-    2.  **Filters Code**: Paragraph Text
-    3.  **Table’s settings**:
-        1.  Display Field: Account
-        2.  Sort: Account, a to z
+2.  **Date/Time**:
+    1.  Type: Date/Time
+    2.  Date Format: mm/dd/yyyy
+    3.  Default Date: Current Date
+    4.  Time Format: military
+    5.  Default Time: Current Time
+3.  **Filters Code**: Paragraph Text
+4.  **Table’s settings**:
+    1.  Display Field: Account
+    2.  Sort: Account, a to z
 
 Delete the first default field created: User Filters Name.
+
+## Account Logs
+
+1.  Create a table named **Account Logs** and add these fields:
+    1.  **Log Nb**: Type: Auto-Increment.
+    2.  **Account**: Type: Connection to Accounts, all settings at default.
+    3.  **Date/Time**: Type: Date/Time, Date Format: mm/dd/yyyy, Default Date: Current Date, Time Format: military, Default Time: Current Time.
+    4.  **Log Type**: Type: Short Text.
+    5.  **Details**: Type: Paragraph Text.
+    6.  **Log Id**: Type: Short Text. See note below for details.
+    7.  **Email To**: Type: Email.
+    8.  Table’s settings: Display Field: Account, Sort Order: Log Nb, low to high.
 
 # Adding the Views
 
@@ -222,6 +234,12 @@ Delete the first default field created: User Filters Name.
     7.  Inline Editing: On
     8.  10 records at a time
     9.  No filtering
+6.  On fifth row, add a grid view that display Account Logs for the currently logged-in account. @@@
+    1.  Once the view is added, remove all fields, then add Date/Time, Log Type, Details, Log ID, Email To and an Custom Email action with these settings, as from the screen capture [**KTL Account Logs Email Settings.jpg**](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/Docs/KTL%20Account%20Logs%20Email%20Settings.jpg).
+    2.  The blank value to Email To in Action \#2 is intended. This field also acts as a flag and resetting it to blank prevents sending the email more than once.
+    3.  The Outcome phrase “Account Logs - Email sent successfully” is used in the code to confirm completion, so it must be exactly the same.
+    4.  Set the view title to **Account Logs \_ar=30**, disable search, enable Inline editing, 10 records at a time, no filter.
+7.  Sort by Log Nb: high to low, limit to 5 records.
 
 ## User Preferences Page
 
@@ -321,7 +339,7 @@ There are various reasons why you might want to broadcast a manual software upda
 
 1.  Create a new Login page accessible to **Sysop** role
 2.  Add a Grid view that displays the **Account Logs** table
-    1.  Title: **Account Logs**
+    1.  Title: **Account Logs \_ar=60**
     2.  Settings:
         1.  Display Field: Account
         2.  Sort Order: Log Nb, low to high
@@ -329,7 +347,7 @@ There are various reasons why you might want to broadcast a manual software upda
         1.  **Log Nb**: Type: Auto-Increment
         2.  **Account**: Type: Connection to Accounts
         3.  **Date/Time**:
-            1.  Type: Date/Time
+            1.  **Type: Date/Time @@@ delete?**
             2.  Date Format: mm/dd/yyyy
             3.  Default Date: Current Date
             4.  Time Format: military
