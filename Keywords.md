@@ -89,7 +89,7 @@ Will trigger the keyword based on a condition – the result of a comparison bet
 The following parameters must be supplied:
 
 -   **Operator**: see the list below for all supported operators
--   **Value to compare**, that is the “fixed reference”
+-   **Value to compare**, that is the “fixed reference”. See note below about “Special Values”.
 -   **Against value**, that is a “dynamic value” (to be compared against): Can be…
     -   Field and View: both must be supplied. Can be by label/title or by ID. Supported in **Details** and **Form** views only.
     -   jQuery selector (see Universal Selectors)
@@ -110,6 +110,13 @@ The following parameters must be supplied:
 -   **in** (within range of time, ex: 17:00-08:00)
 -   **out** (outside range of time, ex: 17:00-08:00)
 
+**Special Values**
+
+These values can be used to trigger special behavior:
+
+-   **ktlMobile**: can be used with **is** and **not** operators. It will enable the keyword based on the device type – being mobile or not. The other parameters are ignored.
+-   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
+
 Examples:
 
 `_hv=ktlCond, is, No, Franchise, Store Details`
@@ -119,6 +126,14 @@ Will hide the current view if the Franchise field value is No in the Store Detai
 `_hc=[Category, Price],[ktlCond, has, test, Item Desc, Add Item]`
 
 Will hide a grid’s Category and Price columns if the Add Item form contains text in its Item Desc field. This will update in real-time as you type!
+
+`_hv=ktlCond, is, ktlMobile`
+
+Will hide the view if the device is mobile.
+
+`_cls=[ktlLinkDisabled], [ktlCond, is, ktlMatch, Survey, Completed Surveys], [ktlTarget, Survey]`
+
+Will add the ktlLinkDisabled class to disable the Survey link, if the Survey (name) has a match in the Completed Surveys grid (a utility grid hidden with \_hv). This is to prevent clicking in the link that would enter an already completed survey.
 
 ### Keyword Options Examples
 
@@ -303,6 +318,30 @@ The first group between square brackets will set the background in red and text 
 
 [Video tutorial](https://www.youtube.com/watch?v=OoYoPEMKF-c)
 
+## \_click=actionLinkText, auto, buttonLabel
+
+**Automated Clicks on Action Links**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+Will sequentially click on all Action Links with the specified text. Can be used with Grid and Search views.
+
+Parameters:
+
+-   **actionLinkText**: the text that is shown in the action link. Must be exclusive in that view.
+-   **auto** (optional): When added, will trigger the clicking operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
+-   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the clicking operation. Once clicked, the **auto** parameter above will also be applied if present.
+
+**Important**: It is crucial to properly filter your view to exclude any records that should not be clicked. Additionally, configure your Action to reset a value in a manner that prevents triggering an endless clicking loop.
+
+Example:
+
+`_click=Reset, auto, Reset Assigned`
+
+Video tutorial: none
+
 ## \_cls=class1, class2
 
 **Add/Remove Classes**
@@ -339,6 +378,53 @@ Adds a copy button to Grids, Search and Details views. When clicked, will copy t
 
 Video tutorial: none
 
+## \_cpyfrom=[srcView, auto, buttonLabel], [fieldsToCopy], [optional parameters]
+
+**Copy Records from View**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups , ktlRoles
+
+**Uses API calls**
+
+Allows copying all visible records from a source grid to this grid - called the destination grid, where the keyword is used. Will work even when both views have different data sources, but compatible field types with matching header text.
+
+The grid must have **Inline Edit enabled** as well as for each field you intend to be copied. All non-editable fields will be ignored.
+
+Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets.
+
+The parameters are as follows.
+
+**First Group:**
+
+-   **srcView:** Mandatory, specifies the view ID or title of the source grid.
+-   **auto** (optional): When added, will trigger the copy operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
+-   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the copy operation. Once clicked, the **auto** parameter above will also be applied if present.
+
+**Second Group**
+
+This group is optional and is an enumeration of the fields to be copied for each record. They must be in text format, **never the field ID** since this label is used to find the matching headers in both grids. This also means that, to do the mapping properly, the headers must not only match, but also have the **same field type**.
+
+To copy all fields, leave empty like this: **[]** or omit group. Note that if you omit this second group, you can’t use any additional groups.
+
+**Third Group+**
+
+The following groups are optional and can be used to perform special mapping. Again, the `destGridViewHeader` parameter must be the textual header of the destination grid, not the field ID.
+
+They can be used to…
+
+-   map a header to a fixed value from an external **Details field/view** in same page. Format is: `[destGridViewHeader, srcDetailsViewField, srcDetailsView]` . The two last parameters can be by IDs or label/title.
+-   map a header to special value. Currently, we support the **ktlLoggedInAccount** option to use the currently logged-in account’s record ID. Format is: `[destGridViewHeader, ktlLoggedInAccount]`. Of course the field must be a connection field to the **Accounts** table.
+
+Example:
+
+`_cpyfrom=[Survey Questions, auto], [], [Account, ktlLoggedInAccount], [Survey, Survey, Survey Details]`
+
+Will copy all survey fields from the Survey Questions grid to this grid and create a connection to the logged-in user in the Account field. Will also assign the value from the Survey field in Survey Details view to the Survey field in this view.
+
+Video tutorial: none
+
 ## \_dl
 
 **Disable Links**
@@ -349,7 +435,7 @@ Video tutorial: none
 
 When added to a Grid, Search or Details view, will disable clicking on any link.
 
-Note: Action link are still enabled.
+Note: Action links are still enabled, only regular link are affected.
 
 Video tutorial: none
 
@@ -377,6 +463,37 @@ The table **must have a Date/Time field**, and the first one found from the left
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
+## \_dnd=dndType, [other type-specific parameters]
+
+**Drag'n Drop**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+**Uses API calls**
+
+The first parameter is the Drag’n Drop operation type:
+
+**sort**
+
+At present, this is the only supported method. It enables the manual reordering of grid rows by moving them up and down.
+
+Setup Instructions:
+
+1.  Add a numeric field to the grid's table. Let’s call it “**Order**” (not strict).
+2.  Ensure that both the grid and the Order field are set to Inline Editable.
+3.  Configure the grid's data source to sort based on the Order numeric field, arranging the values from lowest to highest.
+4.  To maintain the intended sorting functionality, incorporate the **\_nsg** (No Sort on Grid) keyword and disable Search and Filtering. This is crucial to prevent unpredictable outcomes since the API is applied to all visible records in the grid.
+
+**src**
+
+**dst**
+
+These are not yet implemented but will allow moving elements from one view to another.
+
+Video tutorial: none
+
 ## \_dpf=publicFilterName, h
 
 **Default Public Filter**
@@ -394,6 +511,23 @@ The view type must be a Grid and the keyword will only take effect if the view d
 The first parameter is the name of the Public Filter button and must be an exact match.
 
 If the second parameter is ‘h’, the button will be hidden.
+
+Video tutorial: none
+
+## \_footer
+
+**Add Footer to all Pages**
+
+**Used in**: Views
+
+**Supported options**: none
+
+Will dynamically append a footer to each page in the application.
+
+Setup instructions:
+
+1.  Create a Rich Text view with the desired elements that will be your footer
+2.  At the very end, or on a separate line ideally, add the **\_footer** keyword.
 
 Video tutorial: none
 
@@ -597,6 +731,26 @@ Match Color of the whole row to the cell at a specific column in a table. Can be
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1353s)
 
+## \_nbo=edit, copy, delete
+
+**No Bulk Operations**
+
+**Used in**: Views
+
+**Supported options**: none
+
+Disables the bulk operations for this view. Applies to Grid and Search views.
+
+The parameters can be any combination of these:
+
+-   edit
+-   copy
+-   delete
+
+No parameter means all.
+
+Video tutorial: none
+
 ## \_nf=field_x, field_y, field_z
 
 **No Filtering**
@@ -638,6 +792,18 @@ Allows entering development notes or instructions in a view's title or descripti
 
 Video tutorial: none
 
+## \_nswd
+
+**No Spinner WatchDog**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Disables the spinner watchdog that causes a page reload after a timeout of 60 seconds waiting. Only one instance of this keyword in any view is required per page. Applies to all views.
+
+Video tutorial: none
+
 ## \_num
 
 **Numeric only**
@@ -649,8 +815,6 @@ Video tutorial: none
 Enforces numeric characters only, including dot and minus sign. This will prevent entering any other characters even if the field type is short text. Validation is done in real time with enforceNumeric.
 
 Video tutorial: same as \_int
-
-Video tutorial: none
 
 ## \_obf=field1, field2
 
@@ -1092,6 +1256,38 @@ The KTL offers several classes that can be used both with the keywords and any w
 
 Here’s the list:
 
+## ktlBlurry
+
+Will create a simulated blurry effect, using a combination of transparency and shadow effects. Can be used to obliterate text.
+
+## ktlBottomExtraSpaces
+
+Will a margin of 500px at the bottom of an element. Typically used to allow scrolling down further more on touch devices, while using a virtual keyboard that would otherwise block access to the fields of interest.
+
+## ktlCollapse
+
+Will hide an element by setting its visibility property to collapse.
+
+The visibility: collapse property is specifically designed for table rows and columns. It hides the row or column, but unlike display: none, it preserves the space that the row or column would have taken up. If used on non-table elements, it behaves like visibility: hidden.
+
+## ktlDenseGrid
+
+When used in a grid view, will force text padding to 1px for top-bottom and 2px for left-right. Used when high-density grids are needed.
+
+## ktlDisplayNone
+
+Will hide an element by setting its display property to none.
+
+This approach completely removes the element from the document flow. The element is not rendered at all, meaning it takes up no space, is not visible, and cannot be interacted with by Javascript (in terms of events). This is a common method for hiding elements that you might want to show later via Javascript.
+
+## ktlFlashingFadeInOut
+
+Same as ktlFlashingOnOff above, but with a smooth transition between the two opacities for a softer, more subtle effect.
+
+## ktlFlashingOnOff
+
+Will cause an element to flash at a rate specified by value ktlFlashRate. Default rate is 1 second. The flash feature is designed to attract attention, while keeping the data visible at all time. This is done by alternating its opacity between 100% to 30%.
+
 ## ktlHidden
 
 Will move an element far away from the screen to hide it, by setting position:absolute and left:-9000px.
@@ -1100,23 +1296,21 @@ This method physically moves the element far off-screen. It is still rendered by
 
 This method is often used when you want the element to remain accessible to your code or to make API calls on a view, while being visually hidden.
 
-## ktlDisplayNone
+## ktlInvisibleScrollBars
 
-Will hide an element by setting its display property to none.
+Will remove all scroll bars from page but leave scrollable in both directions. Useful to maximize real-estate usage in high-density pages.
 
-This approach completely removes the element from the document flow. The element is not rendered at all, meaning it takes up no space, is not visible, and cannot be interacted with by Javascript (in terms of events). This is a common method for hiding elements that you might want to show later via Javascript.
+## ktlLinkDisabled
 
-## ktlCollapse
+Will disable mouse clicks on the link and change its color to semi-transparent gray.
 
-Will hide an element by setting its visibility property to collapse.
+## ktlNarrowMarginsPage
 
-The visibility: collapse property is specifically designed for table rows and columns. It hides the row or column, but unlike display: none, it preserves the space that the row or column would have taken up. If used on non-table elements, it behaves like visibility: hidden.
+When applied to the **.kn-scene** class, will reduce page margins and padding to a minimum of 2px to maximize real-estate usage.
 
-## ktlVisibilityHidden
+## ktlNoBgColor
 
-Will hide an element by setting its visibility property to hidden.
-
-This method makes the element invisible, but unlike display: none, the element still occupies its space in the layout. The element is not visible, but it can still be interacted with by Javascript. This method is useful when you want to hide something visually but maintain its space in the layout.
+Forces the background color of the element to transparent.
 
 ## ktlNoInlineEdit
 
@@ -1126,38 +1320,6 @@ Disables inline editing in a grid, in terms of user interaction. The API calls r
 
 Sets the background color of the element to the typical Knack’s pink for error messages.
 
-## ktlBottomExtraSpaces
-
-Will a margin of 500px at the bottom of an element. Typically used to allow scrolling down further more on touch devices, while using a virtual keyboard that would otherwise block access to the fields of interest.
-
-## sortDisabled
-
-When used in grid views, will disable sorting when clicking on the headers.
-
-## ktlSingleLineTable
-
-Will force all text to be continuous, disabling wraparounds. Typically used in grid views to maximize vertical density.
-
-## ktlNarrowMarginsPage
-
-When applied to the **.kn-scene** class, will reduce page margins and padding to a minimum of 2px to maximize real-estate usage.
-
-## ktlDenseGrid
-
-When used in a grid view, will force text padding to 1px for top-bottom and 2px for left-right. Used when high-density grids are needed.
-
-## ktlFlashingOnOff
-
-Will cause an element to flash at a rate specified by value ktlFlashRate. Default rate is 1 second. The flash feature is designed to attract attention, while keeping the data visible at all time. This is done by alternating its opacity between 100% to 30%.
-
-## ktlFlashingFadeInOut
-
-Same as ktlFlashingOnOff above, but with a smooth transition between the two opacities for a softer, more subtle effect.
-
-## ktlBlurry
-
-Will create a simulated blurry effect, using a combination of transparency and shadow effects. Can be used to obliterate text.
-
 ## ktlOutline
 
 Will create a surrounding box of 2px solid width border, having a color specified by ktlOutlineColor. Default color is green.
@@ -1166,9 +1328,23 @@ Will create a surrounding box of 2px solid width border, having a color specifie
 
 Same as ktlOutline box above, but having hard-coded blue, dashed lines.
 
-## ktlNoBgColor
+## ktlRemove
 
-Forces the background color of the element to transparent.
+Will delete this element from the page (DOM). Note that this class is not in the KTL.css file. It is directly processed by the \_cls keyword.
+
+## ktlSingleLineTable
+
+Will force all text to be continuous, disabling wraparounds. Typically used in grid views to maximize vertical density.
+
+## ktlSortDisabled
+
+When used in grid views, will disable sorting when clicking on the headers.
+
+## ktlVisibilityHidden
+
+Will hide an element by setting its visibility property to hidden.
+
+This method makes the element invisible, but unlike display: none, the element still occupies its space in the layout. The element is not visible, but it can still be interacted with by Javascript. This method is useful when you want to hide something visually but maintain its space in the layout.
 
 ## Others
 
