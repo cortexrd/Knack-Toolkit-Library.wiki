@@ -374,7 +374,7 @@ Video tutorial: none
 
 **Supported options**: none
 
-Add this keyword to a modal add/edit form, to close the form without scrolling back all the way to the top and refresh the desired parent views to see the latest changes.
+Add this keyword to a modal add/edit form, to close the form without scrolling back all the way to the top. Also refreshes the desired parent views to see the latest changes.
 
 Set up the Submit rule to **Show a confirmation message** – not Redirect to parent page.
 
