@@ -366,6 +366,25 @@ Will remove the *.is-small* class in view_206, if logged-in user has the Sales r
 
 Video tutorial: none
 
+## \_cmr=viewsToRefresh
+
+**Close Modal and Refresh Parent Views**
+
+**Used in**: Views
+
+**Supported options**: none
+
+Add this keyword to a modal add/edit form, set up the Submit rule to Show a confirmation message – not Redirect to parent page.
+
+Parameters are:
+
+1.  A list of views to refresh in the parent page. View IDs or title
+2.  No parameter: to refresh **all views** in parent page.
+
+Example: `_cmr=view_123, My View Title`
+
+Video tutorial: none
+
 ## \_copy
 
 **Copy to Clipboard**
