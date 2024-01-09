@@ -374,11 +374,13 @@ Video tutorial: none
 
 **Supported options**: none
 
-Add this keyword to a modal add/edit form, set up the Submit rule to Show a confirmation message – not Redirect to parent page.
+Add this keyword to a modal add/edit form, to close the form without scrolling back all the way to the top and refresh the desired parent views to see the latest changes.
+
+Set up the Submit rule to **Show a confirmation message** – not Redirect to parent page.
 
 Parameters are:
 
-1.  A list of views to refresh in the parent page. View IDs or title
+1.  A list of views to refresh in the parent page. Can be view IDs or title
 2.  No parameter: to refresh **all views** in parent page.
 
 Example: `_cmr=view_123, My View Title`
