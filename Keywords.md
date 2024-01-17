@@ -125,7 +125,7 @@ Will hide the current view if the Franchise field value is No in the Store Detai
 
 `_hc=[Category, Price],[ktlCond, has, test, Item Desc, Add Item]`
 
-Will hide a grid’s Category and Price columns if the Add Item form contains text in its Item Desc field. This will update in real-time as you type!
+Will hide a grid’s Category and Price columns if the Add Item form contains test in its Item Desc field. This will update in real-time as you type!
 
 `_hv=ktlCond, is, ktlMobile`
 
@@ -183,6 +183,28 @@ Will colorize the column having the title “Sales” with yellow text on dark g
 Here's the complete list of all keywords, in alphabetical order.
 
 You will see what is specific to each such as where to use them (ex: view, field), what are the supported options and if possible, to use multiple instances.
+
+## \_ac
+
+**Auto Complete**
+
+**Used in**: Fields
+
+**Supported options**: none
+
+This feature addresses the broken auto-complete (also known as autofill) functionality commonly found in most web browsers. It offers a solution to enhance data input efficiency by recalling prior text entries from a list, reducing the need for repetitive and time-consuming typing.
+
+All entries are stored in the local storage of your workstation and cannot be automatically migrated, although manual migration is possible. Please be aware that clearing your browser's cache will result in the removal of all stored entries.
+
+You can enable this feature for both Short Text and Paragraph Text field types, and it will be applied universally across the application within all Add and Edit forms. However, please note that it is not supported during inline edits.
+
+Usage:
+
+When typing in a field with this feature enabled and where previous text entries exist, a drop-down menu will appear, displaying those past entries. As you continue typing, the filtering becomes more precise. You can select an entry either by clicking on it or by using the keyboard, utilizing the up and down arrows, followed by the Tab key to make your selection.
+
+You may also click the X to delete an unwanted entry.
+
+Video tutorial: none
 
 ## \_al
 
@@ -274,7 +296,7 @@ The parameters are as follows:
 -   **gt** (greater than)
 -   **gte** (greater than or equal)
 
-**referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to an external “referenced” value that can change dynamically. When used, this option must be added as the first token of an additional group, followed by a comma and an *Universal Selector* that fetches the reference value in real-time.
+**referenceValue** (required): Any literal text or numeric value against which the field value will be compared. For “empty” string, leave two consecutive commas. When a fixed value or text is not desirable, a special option can be used instead: **ktlRefVal**. This links to a reference value that can change dynamically. When used, this option must be added as the first token of an additional group, followed by a comma and a *Universal Selector* that fetches the reference value in real-time. At a minimum, a field must be specified. In this case the view is assumed to be the current one and the value is extracted from each record during processing. If a view is specified, it must be a Details view.
 
 **textColor** (required): any standard “named colors” or hex values starting with \# and has 3, 4, 6, or 8 digits is supported.
 
@@ -308,13 +330,13 @@ The first group between square brackets will set the background in red and text 
 
 **Additional notes:**
 
--   The square brackets are optional if you have only one group of parameters
+-   The square brackets are optional if you have only one group of parameters.
 -   Be careful to avoid conflicting conditions since they will yield unpredictable results.
 -   The group of parameters are applied from left to right, so that if you have overlapping conditions, the last one will have precedence.
 -   Transparency is useful to combine the visual effects of various colors
 -   This keyword can be used in a view’s title or description.
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
--   Using \_cfv in both the view and the field simultaneously is supported but the field will supersede the view’s colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
+-   Using \_cfv in both the view and the field simultaneously is supported but the views will supersede the fields colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
 
 [Video tutorial](https://www.youtube.com/watch?v=OoYoPEMKF-c)
 
@@ -776,11 +798,13 @@ Video tutorial: none
 
 **No Filtering**
 
-**Used in**: Views
+**Used in**: Views and Fields
 
 **Supported options**: ktlRoles
 
 Will prevent filtering on these fields, even if they are visible in the table.
+
+If used in fields, the filtering will be disabled for that field in all views.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=585s)
 
