@@ -1165,8 +1165,8 @@ Used to provide additional information on the field being hovered over by the mo
 Tooltips can be added to…
 
 -   Fields: In such case, it will be applied across the board, in all views.
-    -   Views: for more localized instances, overriding the field’s text. The supported view types are the Grids, Details, Lists and Forms.
-    -   Action Links: to explain the intention and outcome of a click.
+-   Views: for more localized instances, overriding the field’s text. The upported view types are the Grids, Details, Lists and Forms.
+-   Action Links: to explain the intention and outcome of a click.
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
 
@@ -1181,9 +1181,9 @@ Used in a Field
 When the \_ttip keyword is used in a field's description, the second group may contain any combination of the following parameters that will define in which view types it will take effect:
 
 -   t = grid/table
-    -   d = details
-    -   f = form
-    -   l = list
+-   d = details
+-   f = form
+-   l = list
 
 Example:
 
