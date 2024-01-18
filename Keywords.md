@@ -474,11 +474,19 @@ Video tutorial: none
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, ktlTarget
 
 When added to a Grid, Search or Details view, will disable clicking on any link.
 
-Note: Action links are still enabled, only regular link are affected.
+If ktlTarget is used with “page” as parameter, then all links in the page will be disabled. Other ktlTarget parameters (ex: field/view or jQuery) are not supported.
+
+Notes:
+
+1.  Action Links are still enabled
+2.  Only URLs, Phone Numbers and Emails links are affected
+3.  The disabled links appearance will become grayish, semi-transparent and without the underline
+4.  Mouse clicks are disabled
+5.  Uses the built-in ktlLinkDisabled
 
 Video tutorial: none
 
