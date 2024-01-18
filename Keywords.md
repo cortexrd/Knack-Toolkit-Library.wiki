@@ -486,7 +486,7 @@ Notes:
 2.  Only URLs, Phone Numbers and Emails links are affected
 3.  The disabled links appearance will become grayish, semi-transparent and without the underline
 4.  Mouse clicks are disabled
-5.  Uses the built-in ktlLinkDisabled
+5.  Uses the built-in ktlLinkDisabled class
 
 Video tutorial: none
 
@@ -1156,31 +1156,54 @@ Add Timestamp to view header.
 
 **Tooltip**
 
-**Used in**: Fields
+**Used in**: Views and Fields
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles
 
-To add tooltips to any fields' label in a Grid, Details, List, or Form. It will add a question mark icon to the fields label and when the mouse moves over the icon a tooltip will appear. The \_ttip keyword needs to be in the field's description. For example, \_ttip=[This will add a Details & Form Tooltip], [df]. Options available are:
+Used to add a tooltip that provides additional information on the field being hovered over by the mouse.
 
-t = grid/table
+Tooltips can be added to…
 
-d = details
+1.  Fields: In such case, it will be applied across the board, in all views.
+    1.  Views: for more localized instances, overriding the field’s text. The supported view types are the Grids, Details, Lists and Forms.
+    2.  Action Links: to explain the intention and outcome of a click.
 
-f = form
+For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
 
-l = list
+This keyword’s implementation is somewhat different that most others, in the sense that its parameters must always come in **pairs of groups**.
 
-For the keyword to work the parameters must in groups of 2 an example of the keyword with multiple parameter groups would be:
+**The first group** is always the tooltip text.
 
-`_ttip=[This is a form tooltip], [f], [this is a details and a grid tooltip], [dt]`
+**The second group** contains “*context-specific*” parameters that will depend on whether it’s being used in a field or in a view.
+
+Used in a Field
+
+When the \_ttip keyword is used in a field's description, the second group may contain any combination of the following parameters that will define in which view types it will take effect:
+
+1.  t = grid/table
+    1.  d = details
+        1.  f = form
+        2.  l = list
+
+Example:
+
+`_ttip=[This will add a Details & Form Tooltip], [df]`
+
+Example:
+
+`_ttip=[This is a Form Tooltip], [f], [This is a Details and a Grid Tooltip], [dt]`
 
 In this example:
 
-`_ttip=[This tooltip will be added to all 4 views], [tdfl]`
+`_ttip=[This Tooltip will be added to all 4 view types], [tdfl]`
 
 The same tooltip will be added to Grids, Details, Forms, and List views
 
-The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
+Used in a View
+
+When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
+
+Tooltip styling: The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
 
 ## \_uc
 
