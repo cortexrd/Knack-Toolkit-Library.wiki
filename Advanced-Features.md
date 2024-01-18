@@ -12,7 +12,7 @@ Heartbeat Monitoring is a feature that enables your application to continuously 
 
 ## User Preferences
 
-This feature serves as a versatile repository for various account-related details. This system comes pre-equipped with a few standard preferences, and additionally offers the flexibility to incorporate custom preferences as needed. Structured as a string in JSON format, it eliminates the necessity for separate fields for each new parameter. Simply by adding a new parameter to the JSON object, it seamlessly expands to incorporate the additional information, providing a dynamic and efficient way to manage user preferences.
+This feature serves as a versatile repository for various account-related details. This system comes pre-equipped with a few standard preferences, and additionally offers the flexibility to incorporate custom preferences as needed. Structured as a string in JSON format, it eliminates the necessity for separate fields for each new parameter. Simply by adding a new additional object property, it seamlessly expands to incorporate the additional information, providing a dynamic and efficient way to manage user preferences.
 
 ## Account Logging
 
@@ -25,7 +25,7 @@ This will provide comprehensive logging capabilities to your application. All lo
 -   APP+KTL versions
 -   Navigation history, including URL, searches and filters
 -   Typical log types as Critical, App Errors, Server Errors, Warnings, Debug and Information
--   Your own app-specific logs types as well
+-   Your own app-specific log types as well
 -   User activity: count of mouse clicks and keypresses
 
 **WARNING!!!** This feature **can use a lot of API calls** in some cases. It is your responsibility to perform regular/frequent checks on your API usage. You may decide to disable some **types** of logging events to keep them within safe limits.
@@ -60,7 +60,7 @@ Also, it is assumed that your Accounts table still has its default name. If you 
 
 ## Defaults
 
-If a setup information is omitted, it means that you shall use the default. This applies to both fields and views.
+**IMPORTANT**: For any setup parameter that is omitted from the documentation for a field or a view, it means that you shall use the default.
 
 # Creating an Invisible Menu
 
@@ -278,9 +278,10 @@ These will be created:
 2.  Title: **Status Monitoring \_ar=60 \_ts**
 3.  Icon: **eye**
 4.  Add a Grid view that displays all Accounts
-5.  Add the narrow margins and high-density classes in the description: `_cls=[ktlNarrowMarginsPage], [ktlTarget,scene] _cls=[ktlDenseGrid],[ktlTarget, $('.kn-table')]`
-6.  Source filter: **User Status is active**
-7.  Fields:
+5.  Enable Inline Editing
+6.  Add the narrow margins and high-density classes in the description: `_cls=[ktlNarrowMarginsPage], [ktlTarget,scene] _cls=[ktlDenseGrid],[ktlTarget, $('.kn-table')]`
+7.  Source filter: **User Status is active**
+8.  Fields:
     1.  Name
     2.  Online
     3.  LOC HB
@@ -289,7 +290,7 @@ These will be created:
     6.  LOC ACT
     7.  SW Version
     8.  User Prefs
-8.  Assign the page to the **Sysop Dashboards** menu
+9.  Assign the page to the **Sysop Dashboards** menu
 
 This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
 
