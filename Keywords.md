@@ -754,9 +754,23 @@ For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used
 
 **Supported options**: None
 
-Add this to the main “controlling” view, and all other views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
+Add this to the main “controlling” view, and all other linked views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
+
+## \_ls=vTitle1,vTitle2
+
+**Linked Searches**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Add this to the main “controlling” view, and all other linked views will apply the same searched text.
+
+Supported view type: Grid.
+
+Video Tutorial: none
 
 ## \_lub and \_lud
 
@@ -1165,7 +1179,7 @@ Used to provide additional information on the field being hovered over by the mo
 Tooltips can be added to…
 
 -   Fields: In such case, it will be applied across the board, in all views.
--   Views: for more localized instances, overriding the field’s text. The supported view types are the Grids, Details, Lists and Forms.
+-   Views: for more localized instances, overriding the field’s text. The upported view types are the Grids, Details, Lists and Forms.
 -   Action Links: to explain the intention and outcome of a click.
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
