@@ -756,6 +756,8 @@ For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used
 
 Add this to the main “controlling” view, and all other linked views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
 
+Note that the linked views don’t require their Filter feature to be enabled for this to work. This is useful if you want to save real-estate or prevent filtering on these views.
+
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
 
 ## \_ls=vTitle1,vTitle2
@@ -767,6 +769,8 @@ Add this to the main “controlling” view, and all other linked views will app
 **Supported options**: None
 
 Add this to the main “controlling” view, and all other linked views will apply the same searched text.
+
+Note that the linked views don’t require their Search feature to be enabled for this to work. This is useful if you want to save real-estate or prevent searching on these views.
 
 Supported view type: Grid.
 
