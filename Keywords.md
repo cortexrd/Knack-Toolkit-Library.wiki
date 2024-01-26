@@ -382,7 +382,7 @@ Examples:
 
 Will flash the headers of all tables on the page.
 
-\_cls=[!is-small], [ktlTarget, \$('\#view_206 th .is-small')], [ktlRoles, Sales]
+\_cls=[!is-small], [ktlTarget, \$('\#view_206 .is-small')], [ktlRoles, Sales]
 
 Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
 
@@ -396,14 +396,19 @@ Video tutorial: none
 
 **Supported options**: none
 
-Add this keyword to a modal add/edit form, to close the form without scrolling back all the way to the top. Also refreshes the desired parent views to see the latest changes.
+Add this keyword to a **modal add/edit form**, to close the form without scrolling back all the way to the top. Also refreshes the desired parent views to see the latest changes.
 
 Set up the Submit rule to **Show a confirmation message** – not Redirect to parent page.
 
-Parameters are:
+Depending on where you add the keyword, it will have different behaviors:
 
-1.  A list of views to refresh in the parent page. Can be view IDs or title
-2.  No parameter: to refresh **all views** in parent page.
+-   Added to the Form, it will take effect upon clicking on Submit.
+-   Added any other view (than the Form), it will take effect upon closing the modal page.
+
+Parameters can be the following:
+
+-   A list of views to refresh in the parent page. Can be view IDs or title.
+-   No parameter: to refresh **all views** in parent page.
 
 Example: `_cmr=view_123, My View Title`
 
@@ -465,6 +470,28 @@ Example:
 `_cpyfrom=[Survey Questions, auto], [], [Account, ktlLoggedInAccount], [Survey, Survey, Survey Details]`
 
 Will copy all survey fields from the Survey Questions grid to this grid and create a connection to the logged-in user in the Account field. Will also assign the value from the Survey field in Survey Details view to the Survey field in this view.
+
+Video tutorial: none
+
+## \_da=alignment, field1, field2…
+
+**Data Alignment**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When used in a details view, the data for the desired fields will be aligned as specified.
+
+Parameters:
+
+-   First parameter is the alignment type. Can be one of the following options:
+    -   left
+    -   center
+    -   right
+-   Second and following parameters are optional.
+    -   If no parameters, then all fields will be aligned
+    -   If a list of field is supplied, only those will be aligned. Can be field ID or field label
 
 Video tutorial: none
 
@@ -562,6 +589,22 @@ The view type must be a Grid and the keyword will only take effect if the view d
 The first parameter is the name of the Public Filter button and must be an exact match.
 
 If the second parameter is ‘h’, the button will be hidden.
+
+Video tutorial: none
+
+## \_dv
+
+**Disable View**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Used to disable all clickable items from a view, including links, action links and inline edits.
+
+The following types are supported: Grid, Search, List, Menu and Forms.
+
+Also, when used in a Form, will disable all input fields.
 
 Video tutorial: none
 
@@ -1014,17 +1057,21 @@ Add a **Short Text** field to any table and label it **Record ID**. If you prefe
 
 As soon as an empty Record ID field is detected in the grid, it will be populated automatically.
 
-**Note**: the grid must have **Inline editing** enabled as well as the record ID field in that grid.
+**Note**: the grid must have **Inline editing** enabled as well as the Record ID field in that grid.
 
 ### Existing Records
 
-You can use this to “retro-populate” existing records in large numbers by creating a filter that only displays records having an empty Record ID field. Each time a grid is populated a refresh is invoked, triggering the next page. This will continue until all records are updated.
+You can use this to “retro-populate” existing records in large numbers by creating a filter that only displays records having an empty Record ID field. After the grid’s page is fully populated, the code will automatically trigger a refresh of that grid. This enables a continuous processing chain of empty IDs until all records are updated.
 
 ### New Records
 
-For new records, add a grid with \_recid keyword in the same page as the Add Form. Each time a new records is added, its record ID will be updated automatically. Be sure that the new record will be visible in the grid, otherwise it will be missed. This is usually done by setting the sort order appropriately, using Auto Increment high to low or a Date/Time most recent at top.
+For new records, add a grid with the \_recid keyword in the same page as the Add Form. Each time a new record is added, its record ID will be updated automatically. Ensure that new records will be visible in the grid, otherwise they will be missed. This is usually done by setting the sort order appropriately, using Auto Increment from high to low or a Date/Time with most recent at top.
 
-Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility. The grid only needs to contain a single field: the Record ID field.
+Remember that this grid can be hidden using the \_hv keyword if it only serves as a background utility.
+
+The Record ID field may also be hidden using the \_hf keyword. And may be combined with ktlRoles to be visible only to the Developer role.
+
+The grid only needs to contain a single field: the Record ID field.
 
 Video tutorial: none
 
