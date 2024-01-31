@@ -58,7 +58,7 @@ A *Universal Selector* (see below) that defines to which element the keyword wil
 
 Example:
 
-`_cls=[` `ktlFlashingOnOff], [ktlTarget, field_101, view_104]`
+`_cls=[ktlFlashingOnOff], [ktlTarget, field_101, view_104]`
 
 Will add a KTL class that flashes the field_101 in view_104.
 
@@ -562,11 +562,15 @@ Setup Instructions:
 1.  Add a numeric field to the grid's table. Let’s call it “**Order**” (not strict).
 2.  Ensure that both the grid and the Order field are set to Inline Editable.
 3.  Configure the grid's data source to sort based on the Order numeric field, arranging the values from lowest to highest.
-4.  To maintain the intended sorting functionality, incorporate the **\_nsg** (No Sort on Grid) keyword and disable Search and Filtering. This is crucial to prevent unpredictable outcomes since the API is applied to all visible records in the grid.
+4.  To maintain the intended sorting functionality, it is important to add the **\_nsg** (No Sort on Grid) keyword and disable Search and Filtering. This is crucial to prevent unpredictable outcomes since the API is applied to all visible records in the grid.
 
 **src**
 
+Future improvements.
+
 **dst**
+
+Future improvements.
 
 These are not yet implemented but will allow moving elements from one view to another.
 
@@ -586,9 +590,10 @@ When your app is set-up to use [Public Filters](https://github.com/cortexrd/Knac
 
 The view type must be a Grid and the keyword will only take effect if the view doesn’t already have an active filter.
 
-The first parameter is the name of the Public Filter button and must be an exact match.
+Parameters:
 
-If the second parameter is ‘h’, the button will be hidden.
+-   The first parameter is the name of the Public Filter button and must be an exact match.
+-   If the second parameter is ‘h’, the button will be hidden.
 
 Video tutorial: none
 
@@ -659,7 +664,7 @@ To hide a grid’s columns, based on the header’s exact text. The columns are 
 
 When added to a Grid or Search view, it will add a small arrow to each column’s header. When clicked, it will compress the column to a narrow, hatched vertical zone to save space. Clicking anywhere in the that zone will expand the column back to its normal size.
 
-The User Filters and Public Filters are the placeholder to save your collapsed columns settings and make them persistent.
+The User Filters and Public Filters are the placeholders to save your collapsed columns settings and make them persistent.
 
 If saved in a Public Filter, you can also use the [\_dpf keyword](#__dpf=publicFilterName,_h) in conjunction to set the default button to activate when none is active.
 
@@ -671,7 +676,7 @@ Additionally, you can customize the behavior of the \_hsc keyword using the `ktl
 
 Video tutorial: none
 
-## \_hf=fieldLabel1, fieldLabel2
+## \_hf=field1, field2…
 
 **Hide Fields**
 
@@ -789,7 +794,7 @@ For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
-## \_lf=vTitle1,vTitle2
+## \_lf=view1, view2…
 
 **Linked Filters**
 
@@ -803,7 +808,7 @@ Note that the linked views don’t require their Filter feature to be enabled fo
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
 
-## \_ls=vTitle1,vTitle2
+## \_ls=view1, view2…
 
 **Linked Searches**
 
@@ -1043,7 +1048,7 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
 
-## \_recid=recIdFieldLabel
+## \_recid=recIdField
 
 **Auto-Populate Record IDs**
 
@@ -1075,6 +1080,30 @@ The grid only needs to contain a single field: the Record ID field.
 
 Video tutorial: none
 
+## \_ro=field, option1, option2…
+
+**Remove Options**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles, ktlCond
+
+This is used in form views to limit the choices available to a user by excluding specified options for a given field.
+
+Applicable fields include:
+
+-   Multiple Choices
+-   Booleans (such as Checkboxes, Radio Buttons, and Yes/No selections)
+-   Single or Multiple Selection Dropdowns with fewer than 500 entries.
+
+To the specified field, it will remove the listed options.
+
+Example: `_ro=Sale, 50%, 75%`
+
+Will modify the Sales field by removing the 50% and 75% options, leaving others like 15% and 25% still available.
+
+Video tutorial: none
+
 ## \_rv
 
 **Remove View**
@@ -1087,7 +1116,7 @@ Removes the view from the screen but also from the DOM. Used to save real-estate
 
 Video tutorial: see \_hv
 
-## \_rvd=vConfTitle,vTitle1,vTitle2
+## \_rvd=confirmationView, view1, view2…
 
 **Refresh Views after a calendar's event Drag’n Drop**
 
@@ -1095,11 +1124,16 @@ Video tutorial: see \_hv
 
 **Supported options**: ktlRoles
 
-Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed. The first parameter **vConfTitle** is a List view of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information. It only serves to perform a GET API call on it.
+Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed.
+
+Parameters:
+
+-   The first parameter is a List view’s ID or title of same object as the calendar, with the events’ date/time field, that must be added in the same page as the Calendar view. It should have the **\_hv** keyword since it’s a utility view that displays no useful information to the user. It only serves to perform a GET API call on it.
+-   The following parameters are optional and are a list of views that should be refreshed after the event change has been validated.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=377s)
 
-## \_rvr=vTitle1,vTitle2
+## \_rvr=view1, view2…
 
 **Refresh Views after a Refresh**
 
@@ -1111,7 +1145,7 @@ Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be tak
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=12s)
 
-## \_rvs=vTitle1,vTitle2
+## \_rvs=view1, view2…
 
 **Refresh Views after a Submit**
 
