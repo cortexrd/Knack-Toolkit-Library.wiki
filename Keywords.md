@@ -630,6 +630,26 @@ Setup instructions:
 
 Video tutorial: none
 
+## \_ebo=[edit, copy, delete]
+
+**Enable Bulk Operations**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Will enable any Bulk Operations, without requiring the specific user role. This is a per-view solution, vs per-role.
+
+The parameters can be any combination of these:
+
+-   edit
+-   copy
+-   delete
+
+No parameter means all.
+
+Video tutorial: none
+
 ## \_ha
 
 **Header Alignment**
@@ -848,13 +868,13 @@ Match Color of the whole row to the cell at a specific column in a table. Can be
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1353s)
 
-## \_nbo=edit, copy, delete
+## \_nbo=[edit, copy, delete]
 
 **No Bulk Operations**
 
 **Used in**: Views
 
-**Supported options**: none
+**Supported options**: ktlRoles
 
 Disables the bulk operations for this view. Applies to Grid and Search views.
 
