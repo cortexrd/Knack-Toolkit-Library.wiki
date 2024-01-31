@@ -1124,7 +1124,7 @@ Video tutorial: see \_hv
 
 **Supported options**: ktlRoles
 
-Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional view titles are supplied, those will be refreshed.
+Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Optionally, if additional views are supplied, those will be refreshed as well.
 
 Parameters:
 
