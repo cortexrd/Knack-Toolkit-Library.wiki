@@ -648,6 +648,20 @@ The parameters can be any combination of these:
 
 No parameter means all.
 
+Examples:
+
+`_ebo=edit, copy, delete`
+
+Would enable all of them. No parameters would do the same, or any combination, as desired.
+
+In such case, the bulk ops would be enabled, regardless of whether the user has the Bulk Op role(s).
+
+If you combine this with a new User Role, you can then enable per user and per view.
+
+`_ebo=[edit, delete], [ktlRoles, Bulk Ops Per View]`
+
+Aassign the role "Bulk Ops Per View" to those users only. The role name can be anything, not being dictated by the KTL.
+
 Video tutorial: none
 
 ## \_ha
