@@ -230,7 +230,7 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
-## \_bcg=size, fieldId, h
+## \_bcg=size, field, h
 
 **Barcode Generator**
 
@@ -238,12 +238,12 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 **Supported options**: ktlRoles
 
-When used in a Details view, will generate a QR Code containing the text of the specified field.
+Used to generate a QR Code containing the text of the specified field. It can be used with Details, List and Form views. When used in a Form view, the QR code will be generated in real-time, as the user types characters in the input field.
 
 -   The size parameter defines the dimension in pixels. If omitted, 200 is used by default. Minimum is 30 pixels.
--   The fieldId parameter defines which field to use, by its ID. If omitted, the first one is used.
--   adding the "h" parameter will remove the text
--   if the text is present, the code will be placed above it
+-   The field parameter defines which field to use, by its ID or label. If omitted and in a Details view, the first one is used.
+-   adding the "h" parameter will remove the text.
+-   if the text is visible, the QR code will be placed above if in a Details or List view, and below if in a Form view.
 
 Examples:
 
@@ -253,9 +253,11 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
 \_bcg=,,h
 
-Will create a QR code of 200x200 pixels for the first field found, without the text.
+Will create a QR code of 200x200 pixels for the first field found in a Details view, without the text.
 
 Video tutorial: none
+
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/qr-codes/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/qr-codes/)
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
@@ -1032,6 +1034,22 @@ To redirect your browser to another URL, on the same page. In the rich text, add
 
 Video tutorial: none
 
+## \_parent=nLevelsUp, buttonLabel
+
+**Go to nth Parent after submit**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Can be used in Form and Menu views. Provides a quick method of navigating up the ancestor pages.
+
+**Note!!**  This is *not* the same as going back in navigation history.
+
+The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
+
+Can be used in a Form or Menu views.
+
 ### Used in a Form
 
 Useful when a series of cascaded Add Record forms will bring the user deep into nested child pages. This is also known as the “Wizard” interface, asking simple questions in a sequence of minimalistic forms.
@@ -1042,19 +1060,11 @@ After a successful Submit, it will navigate up the current URL through parent pa
 
 ### Used in a Menu
 
-In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel.
+In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel, and will be appended as the last button if other exist in the menu.
+
+Using a menu with \_parent can be useful when you need to hide the crumb trails, and you’re navigating deeper and deeper in a succession of Grid+Details+Details+Form+(…) then you want to jump right back at the top page, for example.
 
 Video tutorial: none
-
-## \_parent=nLevelsUp, buttonLabel
-
-**Go to nth Parent after submit**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles
-
-Can be used in form and menu views. Provides a quick method of navigating up the ancestor pages. Note that this is not the same as going back in navigation history. The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
 
 ## \_qt=bgColorTrue,bgColorFalse
 
