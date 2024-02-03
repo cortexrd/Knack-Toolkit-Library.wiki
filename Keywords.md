@@ -1048,7 +1048,7 @@ Can be used in Form and Menu views. Provides a quick method of navigating up the
 
 The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
 
-Can be used in a Form or Menu views.
+The first parameter is optional and is the number of parent levels to go up and valid values are from 2 to 10. If none are supplied, then 2 is the default value.
 
 ### Used in a Form
 
@@ -1056,11 +1056,11 @@ Useful when a series of cascaded Add Record forms will bring the user deep into 
 
 In such cases, the existing Submit Rules do not allow jumping straight to the top ancestor page once in the last child page. The *Go to the parent page* option is limited to the immediate parent and *Redirect to an existing page* won't let you choose that upper *nth* parent because the Builder doesn’t know the record ID at build time.
 
-After a successful Submit, it will navigate up the current URL through parent pages. The number of levels is determined by the nLevelsUp parameter. Valid values are from 1 to 10. The buttonLabel parameter is not used in form views.
+After a successful Submit, it will navigate up the current URL through parent pages. The number of levels is determined by the nLevelsUp parameter. The second parameter buttonLabel is ignored in a Form view.
 
 ### Used in a Menu
 
-In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel, and will be appended as the last button if other exist in the menu.
+In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel, and will be appended as the last button if other exist in the menu. If no buttonLabel is provided, then the default is **Go Back**.
 
 Using a menu with \_parent can be useful when you need to hide the crumb trails, and you’re navigating deeper and deeper in a succession of Grid+Details+Details+Form+(…) then you want to jump right back at the top page, for example.
 
