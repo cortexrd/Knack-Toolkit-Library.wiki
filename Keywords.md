@@ -1181,7 +1181,7 @@ Setup Instructions:
 2.  Add a List view with the same Data Source as the calendar and include only one field, the same as the Date Field of the calendar. Set **Use a limited number records** to 1 record only. Note that this record will never show anything meaningful, just the first record that happens to be there, and it will never change. The sole purpose of this view is to allow an API call in the background.
 3.  Set all parameters for the List view to defaults, display 10 records, disable Search and Filtering. Set title to something like **DnD Confirmation** - or other, as desired. Add the **\_hv** keyword to hide it since it’s only a utility view.
 4.  Add any additional views that are to be refreshed when the DnD operation has succeeded. Be sure that those views have the same Date Field included to see the changes.
-5.  Add the keyword: **\_dnd=DnD Confirmation, view1, view2, …** Where the view1 and following are those to be refreshed when the DnD operation has succeeded.
+5.  Add the keyword: **\_rvd=DnD Confirmation, view1, view2, …** Where the view1 and following are those to be refreshed when the DnD operation has succeeded.
 6.  You can see a green confirmation log in the console for each event change.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=377s)
