@@ -1380,7 +1380,7 @@ Used in a View
 
 When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
 
-Tooltip icon: The default icon is 'fa-question-circle'. But it can be any other icon you want from the **Font Awesome** library (must be from same version as Knack’s). To change the icon, go in the Builder and find an icon you like. Hover over it and note its name. Ex: **shopping-cart**. The icon’s name must be preceded by the prefix **fa-**, thus becoming **fa-shopping-cart**.
+Tooltip icon: The default icon is 'fa-question-circle'. But it can be any other icon you want from the **Font Awesome** library (must be from same version as Knack’s). To change the icon, go in the Builder at any place where you can select an icon and find one that you like. Hover over it and note its name. Ex: **shopping-cart**. Add the prefix **fa-** and it becomes **fa-shopping-cart**.
 
 This will be the second parameter of the second group, as in this example:
 
