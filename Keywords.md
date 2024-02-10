@@ -553,18 +553,37 @@ The table **must have a Date/Time field**, and the first one found from the left
 
 **Uses API calls**
 
+Parameters:
+
 The first parameter is the Drag’n Drop operation type:
 
 **sort**
 
-At present, this is the only supported method. It enables the manual reordering of grid rows by moving them up and down.
+Currently, **sort** is the only supported method.
+
+It enables the manual reordering of grid rows by moving them up and down. Upon a drop event all records will be automatically re-numbered from 1 to n.
+
+When the grid has groupings, the records can only be moved within their current group.
+
+It is possible to set an upper limit for the re-numbering process. This can be useful to assign a special meaning to upper values that should remain. Note that these rows can still be dragged upwards in the grid to be reassigned to a lower Order value if needed. See Optional Parameters below for more details.
 
 Setup Instructions:
 
 1.  Add a numeric field to the grid's table. Let’s call it “**Order**” (not strict).
 2.  Ensure that both the grid and the Order field are set to Inline Editable.
 3.  Configure the grid's data source to sort based on the Order numeric field, arranging the values from lowest to highest.
-4.  To maintain the intended sorting functionality, it is important to add the **\_nsg** (No Sort on Grid) keyword and disable Search and Filtering. This is crucial to prevent unpredictable outcomes since the API is applied to all visible records in the grid.
+4.  To maintain the intended sorting functionality, it is important to add the **\_nsg** (No Sort on Grid) keyword and **disable Search and Filtering**. This is crucial to prevent unpredictable outcomes since the API is applied to all visible records in the grid.
+5.  Optionally, you may want to add \_ni to the Order field to prevent manual inline editing.
+
+Optional parameters:
+
+If you need to limit the upper numbering, use the **lte, numericValue** option in a separate group (**lte** stands for less than or equal).
+
+Examples:
+
+`_dnd=[sort, Order], [lte, 99]`
+
+Will sort on the Order column and stop the renumbering process at 98 inclusively.
 
 **src**
 
@@ -576,7 +595,13 @@ Future improvements.
 
 These are not yet implemented but will allow moving elements from one view to another.
 
+Callbacks:
+
+It is possible to handle Drag’n Drop’s **Start**, **Move** and **End** events in your App for specific processing. It requires a bit of additional setup. If interested, please contact us for details.
+
 Video tutorial: none
+
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#dragn-drop/](https://ctrnd.knack.com/ktl-tutorials#dragn-drop/)
 
 ## \_dpf=publicFilterName, h
 
@@ -590,7 +615,7 @@ This feature is typically used to provide a default view layout that can be base
 
 When your app is set-up to use [Public Filters](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#public-filters), you can use this keyword to select which one will be automatically applied to the view when the page is loaded. By design, it will only be triggered on a scene render and not a view render.
 
-The view type must be a Grid and the keyword will only take effect if the view doesn’t already have an active filter.
+The view type must be a grid and the keyword will only take effect if the view doesn’t already have an active filter.
 
 Parameters:
 
@@ -1349,11 +1374,17 @@ In this example:
 
 `_ttip=[This Tooltip will be added to all 4 view types], [tdfl]`
 
-The same tooltip will be added to Grids, Details, Forms, and List views
+The same tooltip will be added to Grids, Details, Forms, and List views.
 
 Used in a View
 
 When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
+
+Tooltip icon: The default icon is 'fa-question-circle'. But it can be any other icon you want from the **Font Awesome** library (must be from same version as Knack’s). To change the icon, go in the Builder and find an icon you like. Hover over it and note its name. Ex: **shopping-cart**. The icon’s name must be preceded by the prefix **fa-**, thus becoming **fa-shopping-cart**.
+
+This will be the second parameter of the second group, as in this example:
+
+**\_ttip=[View all purchases], [t, fa-shopping-cart]**
 
 Tooltip styling: The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
 
