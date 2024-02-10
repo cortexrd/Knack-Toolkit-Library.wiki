@@ -869,6 +869,8 @@ Note that the linked views don’t require their Filter feature to be enabled fo
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
 
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/linked-filters3/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/linked-filters3/)
+
 ## \_ls=view1, view2…
 
 **Linked Searches**
