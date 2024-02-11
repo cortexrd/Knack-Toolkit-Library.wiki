@@ -1543,9 +1543,21 @@ Each QR code contains:
 
 ### Creating the QR Codes: \_afsg
 
+You will add this keyword to an Add Record Form view.
+
+Note: Even though Edit forms will also work, they wouldn’t have much value in real life applications since they would overwrite the same QR code each time, making them ephemeral. Unless that’s what your use case, of course.
+
+Add the fields you need to be processed at the destination page.
+
+Supported field types:
+
+-   Short text
+-   Numbers
+-   Connected fields, single selection
+
 Parameters:
 
-This keyword requires multiple parameter groups.
+This keyword requires multiple parameter groups, like this:
 
 `_afsg=[landingPageUrl, formView, qrCodeSize], [qr, field1, field2,...], [auto, submit, close, closeDelay], [disable, field1, field2,...]`
 
@@ -1560,7 +1572,7 @@ Group 1:
 Group 2: (optional)
 
 1.  **qr**: means “Use the QR Code’s embedded data to auto-populate the following fields: …”
-2.  **field 1, field2, …**  : A list of all fields to be populated, by label or ID. Currently supported field types: short text, numbers and single selection drop-downs.
+2.  **field 1, field2, …**  : A list of all fields to be populated, by label or ID. See Supported field types above.
 
 Group 3: (optional)
 
@@ -1580,7 +1592,9 @@ Note: for the optional groups 2, 3 and 4, the order is not strict.
 
 Add this keyword to an **Add Record Form** to automate the filling of specified fields, submit and close the page.
 
-Note: this feature will **not** work with Edit Record Forms.
+Note: this feature will **not** work with Edit Forms.
+
+Parameters: None
 
 The behavior is defined by its companion, the **\_afsg** keyword above.
 
@@ -1595,7 +1609,7 @@ This streamlined approach optimizes form submission efficiency by automating ent
 
 Note about the URL and the Tables:
 
-The source and destination tables don’t need to be the same. As long as the fields’ labels and types are matching for short text and number fields, it will work. For connected fields, it is a bit more complicated since you need to know the foreign record ID somehow, typically using manual lookup, then copy/pasting the value to a short text field and adding the square brackets like this: [“recordId”].
+The source and destination tables don’t need to be the same. As long as the fields’ labels and types are matching for short text and number fields, it will work. For connected fields, it is a bit more complicated since you need to know the foreign record ID somehow, typically using manual lookup, then copy/pasting the value to a short text field and adding the square brackets like this: [“65c8e0d31d464e00288e2cd7”]
 
 About the URL, it can be just about anything, not limited to the same app. This means that you can even point a completely different app in another account.
 
