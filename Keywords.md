@@ -218,7 +218,7 @@ The "Auto-Fill and Submit" (_afs) and "AFS - Generate QR" (_afsg) feature introd
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [\_afs/g - Auto-Fill and Submit / Generate QR](#__afs/g_-_Auto-Fill)
+See the Advanced Keywords Setup page: [\_afs/g - Auto-Fill and Submit / Generate QR](#_afsg---auto-fill-and-submit--generate-qr)
 
 Video tutorial: none
 
