@@ -206,6 +206,24 @@ You may also click the X to delete an unwanted entry.
 
 Video tutorial: none
 
+## \_afs/g
+
+**Auto-Fill and Submit / Generate QR**
+
+**Used in**: Views
+
+**Supported options**: keyword-dependent, see Advanced Setup for details.
+
+The "Auto-Fill and Submit" (_afs) and "AFS - Generate QR" (_afsg) feature introduces an innovative approach to form submission and data entry processes. By enabling the automatic filling of forms through the scanning of a QR code, this feature streamlines the submission process, reducing manual input errors and saving time. It is especially designed to enhance efficiency in data collection and processing. The QR code contains all necessary instructions for the form, including the landing URL, which fields to auto-populate, which to disable, and whether the form should be submitted automatically or close itself, making it an ideal solution for fast-paced environments where accuracy and speed are paramount.
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [\_afs/g - Auto-Fill and Submit / Generate QR](#__afs/g_-_Auto-Fill)
+
+Video tutorial: none
+
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#auto-fill-and-submit-qr-generator/](https://ctrnd.knack.com/ktl-tutorials#auto-fill-and-submit-qr-generator/)
+
 ## \_al
 
 **Auto-Login**
@@ -281,7 +299,7 @@ The color formats supported are:
 -   named values (ex: red, purple)
 -   hex values with optional transparency (ex: \#ff08, or \#ffff0080 for 50% transparent yellow)
 
-The parameters are as follows:
+Parameters:
 
 **colHeader** (required): The colorization will be applied to the cells of the column having this header. The field ID can also be used instead of the header text. Note: if used in a field, the colHeader must match the field name.
 
@@ -407,7 +425,9 @@ Depending on where you add the keyword, it will have different behaviors:
 -   Added to the Form, it will take effect upon clicking on Submit.
 -   Added any other view (than the Form), it will take effect upon closing the modal page.
 
-Parameters can be the following:
+Parameters:
+
+Can be the following:
 
 -   A list of views to refresh in the parent page. Can be view IDs or title.
 -   No parameter: to refresh **all views** in parent page.
@@ -444,7 +464,7 @@ The grid must have **Inline Edit enabled** as well as for each field you intend 
 
 Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets.
 
-The parameters are as follows.
+Parameters:
 
 **First Group:**
 
@@ -667,7 +687,15 @@ Video tutorial: none
 
 Will enable any Bulk Operations, without requiring the specific user role. This is a per-view solution, vs per-role.
 
-The parameters can be any combination of these:
+Refer to this section about Bulk Operations:
+
+[https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview\#bulk-operations](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#bulk-operations)
+
+You must ensure that all settings are applied properly for each operation.
+
+Parameters:
+
+Can be any combination of these:
 
 -   edit
 -   copy
@@ -921,7 +949,9 @@ Match Color of the whole row to the cell at a specific column in a table. Can be
 
 Disables the bulk operations for this view. Applies to Grid and Search views.
 
-The parameters can be any combination of these:
+Parameters:
+
+Can be any combination of these:
 
 -   edit
 -   copy
@@ -973,6 +1003,18 @@ Notes:
 Allows entering development notes or instructions in a view's title or description. Similar to the Description text box in a field.
 
 Video tutorial: none
+
+## \_nsg
+
+**No Sorting on Grid**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Add this to a grid view to disable sorting. Done by disabling mouse click on the grid’s header by adding the class ktlSortDisabled.
+
+Video Tutorial: none
 
 ## \_nswd
 
@@ -1355,7 +1397,7 @@ This keyword’s implementation is somewhat different that most others, in the s
 
 **The second group** contains “*context-specific*” parameters that will depend on whether it’s being used in a field or in a view.
 
-Used in a Field
+Used in a Field:
 
 When the \_ttip keyword is used in a field's description, the second group may contain any combination of the following parameters that will define in which view types it will take effect:
 
@@ -1378,7 +1420,7 @@ In this example:
 
 The same tooltip will be added to Grids, Details, Forms, and List views.
 
-Used in a View
+Used in a View:
 
 When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
 
@@ -1410,7 +1452,11 @@ To convert text to uppercase in real-time
 
 **Supported options**: None
 
-Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view. See instructions in the Advanced Keywords Setup / [Unique Value Check \_uvc](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-value-check-_uvc).
+Used when it is not possible to use the Builder’s **Must be unique** option due to the nature of the field. This is the case for Connected and Text Formula fields. This feature requires additional setup in the field’s description and a dedicated hidden Search view.
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [Unique Value Check \_uvc](#_uvc---unique-value-check).
 
 [Video tutorial](https://www.youtube.com/watch?v=vmiN8aM-bOY)
 
@@ -1422,7 +1468,11 @@ Used when it is not possible to use the Builder’s **Must be unique** option du
 
 **Supported options**: None
 
-Used when we need unique values, but with a few specific exceptions. See instructions in the Advanced Keywords Setup / [Unique Values Exceptions \_uvx](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#unique-values-exceptions-_uvx).
+Used when we need unique values, but with a few specific exceptions.
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [Unique Values Exceptions \_uvx](#_uvx---unique-values-exceptions).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
@@ -1436,7 +1486,9 @@ Used when we need unique values, but with a few specific exceptions. See instruc
 
 Used to quickly see a Grid or Search view’s record details, upon clicking on its row. This will instantly show the record’s details without having to navigate back and forth between two pages.
 
-See instructions in the [Advanced Keywords Setup / View Record Details \_vrd](#view-record-details-_vrd).
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#view-record-details-_vrd).
 
 Video tutorial: none
 
@@ -1476,7 +1528,78 @@ Video tutorial: none
 
 Some keywords require additional setup, and this section provides the step-by-step procedure that applies to each.
 
-## Unique Value Check \_uvc
+## \_afs/g - Auto-Fill and Submit / Generate QR
+
+This feature is actually two-fold:
+
+1.  Creating the QR codes, from an admin page
+2.  Scanning QR codes, from a public page without login
+
+Each QR code contains:
+
+1.  The landing URL
+2.  View and Field data
+3.  Automation instructions
+
+### Creating the QR Codes: \_afsg
+
+Parameters:
+
+This keyword requires multiple parameter groups.
+
+`_afsg=[landingPageUrl, formView, qrCodeSize], [qr, field1, field2,...], [auto, submit, close, closeDelay], [disable, field1, field2,...]`
+
+Description of each group:
+
+Group 1:
+
+1.  **URL**: The landing page, where the Add Record Form is located.
+2.  **Add Form**: Add Record Form view in the landing page, by title or ID.
+3.  **QR Code Size**: in pixels. Default is 200px.
+
+Group 2: (optional)
+
+1.  **qr**: means “Use the QR Code’s embedded data to auto-populate the following fields: …”
+2.  **field 1, field2, …**  : A list of all fields to be populated, by label or ID. Currently supported field types: short text, numbers and single selection drop-downs.
+
+Group 3: (optional)
+
+1.  **auto**: to enable process automation
+2.  **submit**: optional, will submit without user intervention
+3.  **close**: optional, will close the page without user intervention
+4.  **close delay** (in seconds): optional, defines how many seconds to wait before auto-closing. If not delay is provided, will close instantly. If Submit is included it will close after the operation has succeeded.
+
+Group 4: (optional)
+
+1.  **disable**: will disable all fields specified
+2.  **field 1, field 2, …** : the list of fields to be disabled and grayed-out.
+
+Note: for the optional groups 2, 3 and 4, the order is not strict.
+
+### Scan and Process the QR Codes: \_afs
+
+Add this keyword to an **Add Record Form** to automate the filling of specified fields, submit and close the page.
+
+Note: this feature will **not** work with Edit Record Forms.
+
+The behavior is defined by its companion, the **\_afsg** keyword above.
+
+Upon scanning the QR code:
+
+1.  Will open the Landing Page, with the Add Record Form.
+2.  Auto-populate fields, based on the information “baked” inside the QR Code.
+3.  Disable specified fields to prevent overwriting by user.
+4.  Apply automated actions: Submits and/or Close (close with optional delay).
+
+This streamlined approach optimizes form submission efficiency by automating entry and processing through QR code technology.
+
+Note about the URL and the Tables:
+
+The source and destination tables don’t need to be the same. As long as the fields’ labels and types are matching for short text and number fields, it will work. For connected fields, it is a bit more complicated since you need to know the foreign record ID somehow, typically using manual lookup, then copy/pasting the value to a short text field and adding the square brackets like this: [“recordId”].
+
+About the URL, it can be just about anything, not limited to the same app. This means that you can even point a completely different app in another account.
+
+## \_uvc - Unique Value Check
 
 1.  In the field of interest, add the \_uvc keyword in its description.
 2.  Create an **Add form** containing the \_uvc field, and add in the title or description: **\_uvc=fieldName1, fieldName2, fieldName3**
@@ -1488,7 +1611,7 @@ Some keywords require additional setup, and this section provides the step-by-st
 8.  Add \_uvc and \_hv to the view title or description.
 9.  Adding duplicate values should prevent submitting and show an error message.
 
-## Unique Values Exceptions \_uvx
+## \_uvx - Unique Values Exceptions
 
 1.  In the field of interest, add the \_uvx keyword in its description with this format:
 
@@ -1508,7 +1631,7 @@ The \_uvx feature can combine more than one field in the same Add form, as long 
 
 Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used together in the same Search view. In that case both the \_uvc and \_uvx keywords must be included in its title or description.
 
-## View Record Details \_vrd
+## \_vrd - View Record Details
 
 1.  This keyword is *driven* by a Grid or a Search view. For short, we will refer to that view as the “Grid”.
 2.  Add a Grid view to your page that displays the records you want.
@@ -1523,9 +1646,9 @@ Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used tog
 
 # Need more keywords?
 
-If you would like to propose new keywords or options, please use the Discussion page “Requests for Keywords” here:
+If you would like to propose new keywords or options, please use the **Discussion** page here: <https://github.com/cortexrd/Knack-Toolkit-Library/discussions>
 
-<https://github.com/cortexrd/Knack-Toolkit-Library/discussions/36>
+Click on “**New discussion**“ (green button) and select “**Ideas**”.
 
 Explain how you would see the ideal implementation and tell us a bit about your use cases.
 
