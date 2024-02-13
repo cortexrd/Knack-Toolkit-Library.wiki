@@ -672,8 +672,8 @@ Will dynamically append a footer to each page in the application.
 
 Setup instructions:
 
-1.  Create a Rich Text view with the desired elements that will be your footer
-2.  At the very end, or on a separate line ideally, add the **\_footer** keyword.
+1.  Create a new page with only a Rich Text view in it. Add any desired elements that you want to appear as your app-wide footer.
+2.  At the very end, or on a separate line ideally, add the **\_footer** keyword, without parameter.
 
 Video tutorial: none
 
@@ -776,6 +776,40 @@ Video tutorial: none
 To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 When used in a field, parameters are ignored.
+
+Video tutorial: none
+
+## \_hsr=[dr, duration, rate], [clr, outlineColor], [cls, class1, class2, …], [style, styleString]
+
+**Highlight Submitted Record**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups
+
+Used in an Add or Edit Form view to highlight the record just submitted. The behavior and highlight modes are highly customizable.
+
+Parameters:
+
+The parameters must be separated into up to 4 groups. All are optional.
+
+Group 1:
+
+**dr**: Duration and Rate. The duration is in seconds and defined how long the confirmation message will remain visible. Rate is a number in milliseconds that defines how fast the flashing will occur. Lower values will flash faster. Range is zero to 50000. Zero disables flashing, giving a steady color.
+
+Group 2:
+
+**clr**: The color of the Outline, if the ktlOutline class is used. See cls below. Can be any named value like red or a hex value like \#FF0 (for yellow).
+
+Group 3:
+
+**cls**: Will add the specified classes that are the following parameters, separated by commas. Can be KTL’s built-in classes or any other that you create.
+
+Group4:
+
+**style:** Will apply the desired style, like colors, font size, weight, etc.
+
+By default, if no parameter is supplied, the records will flash with a pale yellow background color for one second and a flash rate of 500ms.
 
 Video tutorial: none
 
@@ -1161,6 +1195,28 @@ This option is “somewhat” a bit more secure than \_hc since it’s not as ea
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
 
+## \_rcm=delayToRemove
+
+**Remove Confirmation Message**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Used in Add or Edit Form views to automatically suppress the confirmation message that is shown after a submit has successfully completed. Optionally, a delay can be provided to leave enough time to read the message before the suppression occurs.
+
+Note: Any error or neutral message types won’t be suppressed.
+
+Parameters:
+
+The only parameter is the delay in seconds to wait before suppressing the message.
+
+This parameter is optional and if not provided, will be zero.
+
+Zero means instant suppression of the message, i.e. never visible.
+
+Video tutorial: none
+
 ## \_recid=recIdField
 
 **Auto-Populate Record IDs**
@@ -1193,6 +1249,20 @@ The grid only needs to contain a single field: the Record ID field.
 
 Video tutorial: none
 
+## \_rlv=field1, field2…
+
+**Reload Last Values**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Used in Add or Edit Form views to minimize redundant data entry, thus saving time and reducing errors. This is achieved by reloading the last form data submitted for each specified field.
+
+Note that this keyword leverages the existing feature **persistenForm**, so it must also be enabled using the **ktl.core.setCfg** function.
+
+Video tutorial: none
+
 ## \_ro=field, option1, option2…
 
 **Remove Options**
@@ -1207,7 +1277,7 @@ Applicable fields include:
 
 -   Multiple Choices
 -   Booleans (such as Checkboxes, Radio Buttons, and Yes/No selections)
--   Single or Multiple Selection Dropdowns with fewer than 500 entries.
+-   Single or Multiple Selection Drop-downs with fewer than 500 entries.
 
 To the specified field, it will remove the listed options.
 
@@ -1294,6 +1364,35 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 When added to a Grid or Search view, will apply the desired style to the sorted column. The style parameter syntax is exactly as in a CSS attribute.
 
 Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
+
+Video tutorial: none
+
+## \_sddt=delay, minNumChars
+
+**Searchable Drop-Down Thresholds**
+
+**Used in**: Fields
+
+**Supported options**: None
+
+When added to a connected field, this keyword will fix the issue where some characters disappear while typing in the search input of the drop-down, rendering the usage of this object quite frustrating.
+
+Note that this issue will manifest itself only when…
+
+1.  the number of entries are greater than 500.
+2.  you’re typing at a medium-slow speed.
+3.  you’re typing more than 2 characters.
+
+To address this issue, you need to provide two parameters.
+
+Parameters:
+
+1.  a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
+2.  the minimum number of character that need to be typed-in before the search is triggered.
+
+Both must be supplied and there are no default values. These are set internally by the drop-down object.
+
+The fix will be applied to the field across all views.
 
 Video tutorial: none
 
