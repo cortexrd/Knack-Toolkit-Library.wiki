@@ -1587,9 +1587,11 @@ Used to quickly see a Grid or Search view’s record details, upon clicking on i
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#view-record-details-_vrd).
+See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#__vrd---view-record-details).
 
 Video tutorial: none
+
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/view-records-details-vrd/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/view-records-details-vrd/)
 
 ## \_yourOwnKeywords
 
@@ -1671,7 +1673,7 @@ Group 1:
 Group 2: (optional)
 
 1.  **qr**: means “Use the QR Code’s embedded data to auto-populate the following fields: …”
-2.  **field 1, field2, …**  : A list of all fields to be populated, by label or ID. See Supported field types above.
+2.  **field 1, field2, …** : A list of all fields to be populated, by label or ID. See Supported field types above.
 
 Group 3: (optional)
 
