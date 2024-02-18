@@ -1587,7 +1587,7 @@ Used to quickly see a Grid or Search view’s record details, upon clicking on i
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#__vrd---view-record-details).
+See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#_vrd---view-record-details).
 
 Video tutorial: none
 
