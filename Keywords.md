@@ -563,6 +563,8 @@ The table **must have a Date/Time field**, and the first one found from the left
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/date-time-picker-dtp/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/date-time-picker-dtp/)
+
 ## \_dnd=dndType, [other type-specific parameters]
 
 **Drag'n Drop**
