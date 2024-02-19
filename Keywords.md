@@ -775,7 +775,7 @@ Video tutorial: none
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
-To hide fields in a form or details view, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
+To hide fields in forms, details or list views, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 When used in a field, parameters are ignored.
 
