@@ -791,13 +791,17 @@ Video tutorial: none
 
 Used in an Add or Edit Form view to highlight the record just submitted. The behavior and highlight modes are highly customizable.
 
+This can used when the form and other views to be highlighted are in the same scene. It does not apply to modal forms.
+
+Note: Do not use the \_rvs keyword along with \_hsr, as this would cause double-refreshes since \_hsr already triggers a render of all views in scene.
+
 Parameters:
 
 The parameters must be separated into up to 4 groups. All are optional.
 
 Group 1:
 
-**dr**: Duration and Rate. The duration is in seconds and defined how long the confirmation message will remain visible. Rate is a number in milliseconds that defines how fast the flashing will occur. Lower values will flash faster. Range is zero to 50000. Zero disables flashing, giving a steady color.
+**dr**: Duration and Rate. The duration is in milliseconds and defines how long the highlight will remain visible. Range is 100 to 3600000 (1 hour). Rate is a number in milliseconds that defines how fast the flashing will occur, when a flashing class is specified in the cls parameters (ignored otherwise). See cls below. Lower values will flash faster. Range is zero to 50000. Zero disables flashing, giving a steady color.
 
 Group 2:
 
@@ -807,11 +811,19 @@ Group 3:
 
 **cls**: Will add the specified classes that are the following parameters, separated by commas. Can be KTL’s built-in classes or any other that you create.
 
+If flashing is desired, these classes are available, built-in the KTL: **ktlFlashingOnOff** and **ktlFlashingFadeInOut**. In such cases, the rate parameter will also be applied.
+
 Group4:
 
 **style:** Will apply the desired style, like colors, font size, weight, etc.
 
 By default, if no parameter is supplied, the records will flash with a pale yellow background color for one second and a flash rate of 500ms.
+
+Example:
+
+`_hsr=[dr, 2000, 500], [clr, purple], [cls, ktlFlashingOnOff, ktlOutline], [style, background-color: indianred; font-weight: bold; color: yellow;]`
+
+Will flash the record for 2 seconds at 500ms rate, with a purple outline, an indianared background color, and bold/yellow text.
 
 Video tutorial: none
 
@@ -1211,7 +1223,7 @@ Note: Any error or neutral message types won’t be suppressed.
 
 Parameters:
 
-The only parameter is the delay in seconds to wait before suppressing the message.
+The only parameter is the delay in milliseconds to wait before suppressing the message. Range is zero to 3600000 (1 hour).
 
 This parameter is optional and if not provided, will be zero.
 
