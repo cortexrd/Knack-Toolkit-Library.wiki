@@ -791,9 +791,12 @@ Video tutorial: none
 
 Used in an Add or Edit Form view to highlight the record just submitted. The behavior and highlight modes are highly customizable.
 
-This can used when the form and other views to be highlighted are in the same scene. It does not apply to modal forms.
+This can used when the form and other views to be highlighted are in the same scene.
 
-Note: Do not use the \_rvs keyword along with \_hsr, as this would cause double-refreshes since \_hsr already triggers a render of all views in scene.
+Notes:
+
+1.  This keyword will work with modal scenes, as long as the views to be refreshed are also present in the same scene and the submit rule doesn’t close the modal page. It will not work when the views to be refreshed are separated, i.e. in the background of the modal page.
+2.  Do not use the \_rvs keyword along with \_hsr, as this would cause double-refreshes since \_hsr already triggers a render of all views in scene.
 
 Parameters:
 
