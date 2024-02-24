@@ -511,7 +511,7 @@ Example:
 
 Will copy all survey fields from the Survey Questions grid to this grid and create a connection to the logged-in user in the Account field. Will also assign the value from the Survey field in Survey Details view to the Survey field in this view.
 
-The ktlMsg option can be used in another group to define the text to be displayed during the copy operation. See the [Keywords Options](#_keyword-options) section for more details on ktlMsg.
+The ktlMsg option can be used in another group to define the text to be displayed during the copy operation. See the [Keywords Options](#keyword-options) section for more details on ktlMsg.
 
 Example:
 
