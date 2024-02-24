@@ -872,7 +872,7 @@ Used to save real-estate while keeping the title in the Builder and allow the fu
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, ktlCond
+**Supported options**: Multiple Instances, ktlRoles, ktlCond
 
 Moves the view away from screen but kept in DOM. Used to save real-estate, while maintaining API calls and automated search capabilities.
 
@@ -1218,7 +1218,19 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop. Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired. To override the app-wide default colors, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
+Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop.
+
+Parameters:
+
+Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired.
+
+It is possible to make the operation more silent with these app-wide flags in the quickToggleParams object:
+
+showSpinner: can set to false to hide the spinner.
+
+showNotification: can set to false to hide the popup progress message.
+
+To override the app-wide default colors and behavior, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1247s)
 
@@ -1334,7 +1346,7 @@ Video tutorial: none
 
 **Used in**: Views
 
-**Supported options**: ktlRoles, ktlCond
+**Supported options**: Multiple Instances, ktlRoles, ktlCond
 
 Removes the view from the screen but also from the DOM. Used to save real-estate. Note that API calls and accessing this view's elements is not possible when using this keyword.
 
