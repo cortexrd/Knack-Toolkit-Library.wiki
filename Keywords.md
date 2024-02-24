@@ -117,7 +117,18 @@ These values can be used to trigger special behavior:
 -   **ktlMobile**: can be used with **is** and **not** operators. It will enable the keyword based on the device type – being mobile or not. The other parameters are ignored.
 -   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
 
-Examples:
+## ktlMsg
+
+Can be used to define a text message that will be displayed in a popup during lengthy operations.
+
+The first parameter is the type of message, is required and defined the behavior.
+
+The supported types:
+
+-   **static**: just a simple fixed text message. Ex: Please wait…
+-   **count**: (future improvement) will display am item count and total to be processed. Ex: Copying record 5 of 20
+
+## Examples
 
 `_hv=ktlCond, is, No, Franchise, Store Details`
 
@@ -448,21 +459,27 @@ Adds a copy button to Grids, Search and Details views. When clicked, will copy t
 
 Video tutorial: none
 
-## \_cpyfrom=[srcView, auto, buttonLabel], [fieldsToCopy], [optional parameters]
+## \_cpyfrom=[srcView, auto, buttonLabel, mode], [fieldsToCopy], [optional parameters]
 
 **Copy Records from View**
 
 **Used in**: Views
 
-**Supported options**: Parameter Groups , ktlRoles
+**Supported options**: Parameter Groups , ktlRoles, ktlMsg
 
 **Uses API calls**
 
 Allows copying all visible records from a source grid to this grid - called the destination grid, where the keyword is used. Will work even when both views have different data sources, but compatible field types with matching header text.
 
-The grid must have **Inline Edit enabled** as well as for each field you intend to be copied. All non-editable fields will be ignored.
+There are two modes of operation: **Add** and **Edit**.
 
-Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets.
+**Add** is used to insert all records from the source grid in the destination grid. The destination grid must be empty and the operation will not occur if it has any record.
+
+**Edit** is used to update any records in the destination grid with information found in the source grid. This also works with duplicate records, which means that if the course grid has one record and the destination has 5 instances of that same record, all 5 instances will be updated. The Edit mode can be used to copy connected records where such connections would not be possible otherwise.
+
+The destination grid must have **Inline Edit enabled** as well as for each field you intend to be copied. All non-editable fields will be ignored.
+
+Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets. The order is important.
 
 Parameters:
 
@@ -471,6 +488,7 @@ Parameters:
 -   **srcView:** Mandatory, specifies the view ID or title of the source grid.
 -   **auto** (optional): When added, will trigger the copy operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
 -   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the copy operation. Once clicked, the **auto** parameter above will also be applied if present.
+-   **mode** (optional): Can be Add or Edit. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
 
 **Second Group**
 
@@ -492,6 +510,12 @@ Example:
 `_cpyfrom=[Survey Questions, auto], [], [Account, ktlLoggedInAccount], [Survey, Survey, Survey Details]`
 
 Will copy all survey fields from the Survey Questions grid to this grid and create a connection to the logged-in user in the Account field. Will also assign the value from the Survey field in Survey Details view to the Survey field in this view.
+
+The ktlMsg option can be used in another group to define the text to be displayed during the copy operation. See the [Keywords Options](#_keyword-options) section for more details on ktlMsg.
+
+Example:
+
+`_cpyfrom=[Survey Questions, auto], [ktlMsg, static, Copying records, please wait…]`
 
 Video tutorial: none
 
@@ -1885,3 +1909,41 @@ This method makes the element invisible, but unlike display: none, the element s
 There are several other undocumented classes that are mostly used internally by the KTL. But feel free to use them as desired for your app.
 
 The complete list can be found in this file: [KTL.css](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL.css)
+
+# Console Utilities
+
+These are commands that can be invoked in the browser’s console.
+
+## ktlkw(stringToFind)
+
+Used to search and display the ktlKeywords object content.
+
+Parameters:
+
+If no parameter is specified, will show all keywords and their parameters.
+
+If a parameter is specified, it must be a string in quotes. It can be a keyword, a keyword option, a view ID or any other text you need to find.
+
+Examples:
+
+ktlkw() will show everything.
+
+ktlkw(‘_ar’) will show all instances of the auto refresh keyword.
+
+ktlkw(‘ktlCond’) will show all instances of the ktlCond keyword option.
+
+ktlkw(‘view_123’) will show all keywords and parameters in the view_123.
+
+## kw2str(depth)
+
+Will display the content and the count of elements found in the ktlKeyword object, based on the depth level is parameter.
+
+Depth can be a value from 1 to 10. 10 being the default when no parameter is supplied.
+
+A value of 1 will only show the views and fields with keywords, but not the keywords themselves.
+
+A value of 2 will show the views, fields and all keywords therein, but not the keywords parameters.
+
+Typically a value of 6 will show everything (same as 10) since the ktlKeywords object is only 6 levels deep.
+
+Note that this function uses the **ktl.core.objectToString** function, which can be used to inspect any other object for debugging.
