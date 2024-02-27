@@ -1709,19 +1709,21 @@ Supported field types:
 -   Numbers
 -   Connected fields, single selection
 
+In the table that is the data source of the Add form, you must create a field named “**QR Code URL**” of type **Link**. This field will contain the endpoint URL with all the parameters, that will be used to generate the QR Code. By design, this field will appear as disabled in the form, so it’s normal and expected.
+
 Parameters:
 
 This keyword requires multiple parameter groups, like this:
 
-`_afsg=[landingPageUrl, formView, qrCodeSize], [qr, field1, field2,...], [auto, submit, close, closeDelay], [disable, field1, field2,...]`
+`_afsg=[landingPageUrl, addFormView, qrCodeSize], [qr, field1, field2,...], [auto, submit, close, closeDelay], [disable, field1, field2,...]`
 
 Description of each group:
 
 Group 1:
 
-1.  **URL**: The landing page, where the Add Record Form is located.
+1.  **URL**: The landing page, where the Add Record Form is located. Must end with a forward slash “**/**”.
 2.  **Add Form**: Add Record Form view in the landing page, by title or ID.
-3.  **QR Code Size**: in pixels. Default is 200px.
+3.  **QR Code Size**: in pixels. Default is 200.
 
 Group 2: (optional)
 
@@ -1730,17 +1732,21 @@ Group 2: (optional)
 
 Group 3: (optional)
 
-1.  **auto**: to enable process automation
-2.  **submit**: optional, will submit without user intervention
-3.  **close**: optional, will close the page without user intervention
-4.  **close delay** (in seconds): optional, defines how many seconds to wait before auto-closing. If not delay is provided, will close instantly. If Submit is included it will close after the operation has succeeded.
+1.  **auto**: to enable process automation.
+2.  **submit**: optional, will submit without user intervention.
+3.  **close**: optional, will close the page without user intervention.
+4.  **close delay** (in seconds): optional, defines how many seconds to wait before auto-closing. If no delay is provided, will close instantly. If Submit is included it will close after the operation has succeeded.
 
 Group 4: (optional)
 
-1.  **disable**: will disable all fields specified
+1.  **disable**: will disable all fields specified. This is useful to display information to the user but as read-only.
 2.  **field 1, field 2, …** : the list of fields to be disabled and grayed-out.
 
 Note: for the optional groups 2, 3 and 4, the order is not strict.
+
+Real-time QR Code update:
+
+When you refresh the page with the Add form view, you will see a QR Code that has already been generated. If you have input fields, you will notice that the QR Code is updated in real-time, as you type text or when you select an entry from a drop-down selector.
 
 ### Scan and Process the QR Codes: \_afs
 
