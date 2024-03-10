@@ -958,6 +958,41 @@ For Kiosk mode only, when there’s no keyboard/mouse. When this keyword is used
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
+## \_lbl=[labelText], [viewTypes]
+
+**Label Text**
+
+**Used in**: Fields
+
+**Supported options**: Multiple Instances
+
+Allows changing the displayed label or header of a field at runtime. This is typically useful to keep the Builder's labels short and have a more elaborate and descriptive text showing up on the user's pages.
+
+The keyword is used in the field and will be applied across the board.
+
+Parameters:
+
+This keyword’s parameters must always come in **pairs of groups**.
+
+**The first group** is the text to be used for the field’s label of header.
+
+**The second group** contains any combination of the following parameters that will define in which view types it will take effect:
+
+-   t = grid/table
+-   d = details
+-   f = form
+-   l = list
+
+Example:
+
+`_lbl=[Tell us more about you], [f]`
+
+`_lbl=[About you], [tdl]`
+
+Will display “Tell us more about you” in form views only, and display “About you” in grids, lists and details views.
+
+Video Tutorial: none
+
 ## \_lf=view1, view2…
 
 **Linked Filters**
@@ -1044,9 +1079,11 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Will prevent filtering on these fields, even if they are visible in the table.
+Will prevent filtering on these fields, even if they are visible in the view.
 
 If used in fields, the filtering will be disabled for that field in all views.
+
+Supported view types are grids and lists.
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=585s)
 
@@ -1192,7 +1229,7 @@ Can be used in Form and Menu views. Provides a quick method of navigating up the
 
 The code parses the URL and trims out the portions containing record IDs to go upwards. This is mostly when you want to hide the crumb trails or save a few clicks to the users.
 
-The first parameter is optional and is the number of parent levels to go up and valid values are from 2 to 10. If none are supplied, then 2 is the default value.
+The first parameter is optional and is the number of parent levels to go up and valid values are from 1 to 10. If none are supplied, then 1 is the default value.
 
 ### Used in a Form
 
@@ -1521,7 +1558,7 @@ Add Timestamp to view header.
 
 **Used in**: Views
 
-**Supported options**: none
+**Supported options**: ktlRoles
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
 
@@ -1543,9 +1580,11 @@ Tooltips can be added to…
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
 
-This keyword’s implementation is somewhat different that most others, in the sense that its parameters must always come in **pairs of groups**.
+Parameters:
 
-**The first group** is always the tooltip text.
+This keyword’s parameters must always come in **pairs of groups**.
+
+**The first group** is the tooltip text.
 
 **The second group** contains “*context-specific*” parameters that will depend on whether it’s being used in a field or in a view.
 
@@ -1627,6 +1666,20 @@ Setup Instructions:
 See the Advanced Keywords Setup page: [Unique Values Exceptions \_uvx](#_uvx---unique-values-exceptions).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
+
+## \_vk
+
+**Enable Virtual Keyboard**
+
+**Used in**: Views
+
+**Supported options**: None
+
+When used in a view (any type), will force the virtual keyboard to show up when an input field gains focus.
+
+Normally, the virtual keyboard is only enabled when running under Linux and is typically used in embedded platforms like the Raspberry PI along with a touch screen, where there’s no keyboard in kiosk mode.
+
+Video tutorial: none
 
 ## \_vrd=referenceField, searchView
 
@@ -1882,7 +1935,11 @@ Will disable mouse clicks on the link and change its color to semi-transparent g
 
 ## ktlNarrowMarginsPage
 
-When applied to the **.kn-scene** class, will reduce page margins and padding to a minimum of 2px to maximize real-estate usage.
+When applied to the .**kn-content** class, will reduce page margins and padding to a minimum of 2px to maximize real-estate usage.
+
+To have narrow margins, use this in **one** view in your page:
+
+\_cls=[ktlNarrowMarginsPage], [ktlTarget,page]
 
 ## ktlNoBgColor
 
