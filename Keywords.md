@@ -475,7 +475,7 @@ There are two modes of operation: **Add** and **Edit**.
 
 **Add** is used to insert all records from the source grid in the destination grid. The destination grid must be empty and the operation will not occur if it has any record.
 
-**Edit** is used to update any records in the destination grid with information found in the source grid. This also works with duplicate records, which means that if the course grid has one record and the destination has 5 instances of that same record, all 5 instances will be updated. The Edit mode can be used to copy connected records where such connections would not be possible otherwise.
+**Edit** is used to update any records in the destination grid with information found in the source grid. This also works with duplicate records, which means that if the sourse grid has one record and the destination has 5 instances of that same record, all 5 instances will be updated. The Edit mode can be used to copy connected records where such connections would not be possible otherwise.
 
 The destination grid must have **Inline Edit enabled** as well as for each field you intend to be copied. All non-editable fields will be ignored.
 
