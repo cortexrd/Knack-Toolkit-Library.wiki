@@ -1580,9 +1580,11 @@ Tooltips can be added to…
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
 
-This keyword’s parameters must always come in pairs of groups.
+**Parameters:**
 
-**Parameters when used in a Field:**
+This keyword’s parameters must always come in pairs of groups and will depend whether it is used in a field or in a view.
+
+**Used in a Field:**
 
 Group1:
 
@@ -1611,9 +1613,15 @@ Will show the first tooltip in a form, and the second one in a grid.
 
 Will show the tooltip in grid, details, forms, and list views.
 
-**Parameters when used in a View:**
+**Used in a View:**
 
-When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
+Group1:
+
+The tooltip text.
+
+Group2:
+
+Defines which label or header it will be apply to.
 
 Example:
 
