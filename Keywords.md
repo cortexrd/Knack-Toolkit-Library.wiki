@@ -1575,53 +1575,71 @@ Used to provide additional information on the field being hovered over by the mo
 Tooltips can be added to…
 
 -   Fields: In such case, it will be applied across the board, in all views.
--   Views: for more localized instances, overriding the field’s text. The upported view types are the Grids, Details, Lists and Forms.
+-   Views: for more localized instances, overriding the field’s text. The supported view types are the Grids, Details, Lists and Forms.
 -   Action Links: to explain the intention and outcome of a click.
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
 
-Parameters:
+This keyword’s parameters must always come in pairs of groups.
 
-This keyword’s parameters must always come in **pairs of groups**.
+**Parameters when used in a Field:**
 
-**The first group** is the tooltip text.
+Group1:
 
-**The second group** contains “*context-specific*” parameters that will depend on whether it’s being used in a field or in a view.
+The tooltip text.
 
-Used in a Field:
+Group2:
 
-When the \_ttip keyword is used in a field's description, the second group may contain any combination of the following parameters that will define in which view types it will take effect:
+Contains any combination of the following letters that define in which view types it will take effect:
 
 -   t = grid/table
 -   d = details
 -   f = form
 -   l = list
 
-Example:
+Examples:
 
 `_ttip=[This will add a Details & Form Tooltip], [df]`
 
-Example:
+Will show the tooltip only when the field is used in a details or a form view.
 
 `_ttip=[This is a Form Tooltip], [f], [This is a Details and a Grid Tooltip], [dt]`
 
-In this example:
+Will show the first tooltip in a form, and the second one in a grid.
 
 `_ttip=[This Tooltip will be added to all 4 view types], [tdfl]`
 
-The same tooltip will be added to Grids, Details, Forms, and List views.
+Will show the tooltip in grid, details, forms, and list views.
 
-Used in a View:
+**Parameters when used in a View:**
 
 When the \_ttip keyword is used in a view’s title or description, the second group defines which label or header it shall be applied to.
 
-Tooltip icon: The default icon is 'fa-question-circle'. But it can be any other icon you want from the **Font Awesome** library (must be from same version as Knack’s). To change the icon, go in the Builder at any place where you can select an icon and find one that you like. Hover over it and note its name. Ex: **shopping-cart**. Add the prefix **fa-** and it becomes **fa-shopping-cart**.
+Example:
 
-This will be the second parameter of the second group, as in this example:
+`_ttip=[Click here to send an email to the store owner], [Email]`
 
-**\_ttip=[View all purchases], [t, fa-shopping-cart]**
+Will show the tooltip when used in a grid, list or details view with an action link that has the Email header or label.
 
-Tooltip styling: The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
+**To change the default tooltip icon:**
+
+The default icon is 'fa-question-circle'. But it can be any other icon you want from the Font Awesome library (must be from same version as Knack’s). The easiest way to select a new icon is to go to the Builder in a page where you can add an icon and find one that you like from the list. Hover over it and note its name. Ex: **shopping-cart**. Add the prefix **fa-** and it becomes **fa-shopping-cart**.
+
+This will be the second parameter of the second group.
+
+Examples:
+
+`_ttip=[View all purchases], [t, fa-shopping-cart]`
+
+Used in a field, will show the tooltip in a grid.
+
+`_ttip=[Phone number in View], [Phone, fa-phone-square]`
+
+Used in a view, will show the tooltip in a grid, list or details view with the Phone header or label.
+
+**Tooltip styling:**
+
+The icon color and the tooltip background-color and color can be edited by adding the **tooltipStyles** config from the defaults file into the core cfg area.
 
 ## \_uc
 
