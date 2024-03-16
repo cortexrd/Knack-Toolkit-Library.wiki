@@ -1582,7 +1582,7 @@ For each tooltip added, a question mark icon will show up on the associated labe
 
 **Parameters:**
 
-This keyword’s parameters must always come in pairs of groups and will depend whether it is used in a field or in a view.
+This keyword’s parameters must always come in pairs of groups and will depend on whether it is used in a field or in a view.
 
 **Used in a Field:**
 
