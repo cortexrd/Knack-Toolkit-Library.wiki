@@ -134,3 +134,103 @@ Since the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/bl
 Omitting to do so will not have any negative impact other than not fully benefiting from the latest updates.
 
 GitHub is great as showing each submitted set of changes over time.
+
+# List of Customizable Features
+
+## Core Settings
+
+**Developer Names**: Add the full names of the users having the Developer role in this app, separated by commas. This is mostly used for remote SW updates. Also adds a few more detailed debug logs.
+
+**Developer Email**: The email to be notified in case of a critical error being logged. Single entry.
+
+**Developer Options PIN**: When you click on the Version Info Bar, you will be prompted to enter these characters if you don’t have the **Developer** role. Once entered, you have access to advanced debug features.
+
+## General Features
+
+### Version Info Bar
+
+The Version Info Bar serves many purposes in the KTL. It displays the App and KTL versions, but also serves as a privileged access to important developer features. It is recommended that is remains active, at least to developers.
+
+**Show App Info**: If you want to see your App version number in the Version Info Bar.
+
+**Show KTL Info**: If you want to see the KTL version number in the Version Info Bar.
+
+**Show to these roles only**: The Version Info Bar will only be visible the users having the roles in the comma-separated list. If left empty, it will be visible to all.
+
+**Default Horizontal Pos**: The Version Info Bar’s horizontal position on desktop devices.
+
+**Default Vertical Position**: The Version Info Bar’s vertical position on desktop devices.
+
+**Mobile Horizontal Pos**: The Version Info Bar’s horizontal position on mobile devices.
+
+**Mobile Vertical Position**: The Version Info Bar’s vertical position on mobile devices.
+
+**Default Opacity**: If you want to “tone down” the Version Info Bar, a lower value will make it less visible, being more transparent. Values can be between 0 (fully visible) and 100 (invisible).
+
+**Opacity on Hover**: This is used to override the default opacity when the mouse hovers over the Version Info Bar. It can be used to hide the bar and make it visible only to the “knowledgeable” users who know where it is located.
+
+### Main Feature Switches
+
+**Show Menu in Title**: Adds the menu in the browser’s tab.
+
+**Select Text on Focus**: When an input field gains focus (is clicked on or tabbed to), will select all text within.
+
+**Inline Edit Color**: Colorizes all grid cells that are inline-editable.
+
+**Row Hover Highlight**: Colorizes grid rows when hovered.
+
+**Auto Focus**: Upon scene render, will automatically set the input focus on a specific field, based on an algorithm. Default is “first found text input or search field”, but can also be your own.
+
+**Sorted Menus**: Will sort all menus in alphabetical order, overriding the Builder’s order.
+
+**User Filters**: Enables the user filter feature, where you can define a filter, then add a “named button” to it.
+
+**Persistent Form**: When refreshing a scene containing a form view, it will reload the last entered values of each field, instead of erasing and forcing the user to re-enter everything all over.
+
+**Calendar Go To Date**: Adds a “Go To Date” date picker above each calendar views. This provides a convenient, quick and direct access to a specific date.
+
+**Remember Me**: When a login screen is displayed, will turn on the “Remember me” checkbox. This will allow your login to expire after 2 weeks instead of 2 days.
+
+**Form Pre Validation**: Will enforce form pre-validation and pre-emptively disable the Submit button in real-time, indicating an issue that must be resolved before submitting. For each field not in compliance, their background color will become pink. This is notably used by the Enforce Numeric feature and other user-defined criteria.
+
+**Spinner Watch Dog**: When enabled, a timeout will occur if the spinner is detected beyond a certain amount of time specified by “Spinner Watchdog Delay” (see below). After that delay expires, the default behavior is to reload the page. This can be overridden with your own code with the spinnerWatchDogTimeout function.
+
+**Idle Watch Dog**: When enabled, a timeout will occur if no user activity is detected beyond a certain amount of time specified by “Idle Watchdog Delay” (see below). There is no default behavior, but you can provide your own code with the idleWatchDogTimeout function.
+
+**Debug Window**: a
+
+**Dev Info Popup**: a
+
+**Dev Pause Auto Refresh**: a
+
+**Virtual Keyboard**: a
+
+**iFrameWnd**: a
+
+### Bulk Operations
+
+### Popup Style
+
+### Tooltip Styles
+
+## Scenes
+
+## Views
+
+### Quick Toggle Params
+
+## Fields
+
+## Persistent Forms
+
+## System Colors
+
+## Advanced Settings
+
+### iFrameWnd
+
+## Logging
+
+## Kiosk
+
+## 
