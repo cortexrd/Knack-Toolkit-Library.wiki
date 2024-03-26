@@ -2,7 +2,7 @@
 
 **Note**: For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
 
-It is possible to control the KTL’s behavior to match your needs. For example, you may want to disable a feature, modify the default colors, or respond to an event that the KTL has generated for your app.
+It is possible to control the KTL’s behavior to match your needs. For example, you may want to disable a feature, modify the default colors, or respond to an event that the KTL has generated for your App.
 
 The process is done using two mechanisms: **setups** and **callbacks**.
 
@@ -10,11 +10,11 @@ The process is done using two mechanisms: **setups** and **callbacks**.
 
 **App -\> KTL**
 
-A setup is done when your app sends the KTL a set of parameters to initialize itself differently than its defaults. It is usually done at startup, with hard coded or computed values.
+A setup is done when your App sends the KTL a set of parameters to initialize itself differently than its defaults. It is usually done at startup, with hard coded or computed values.
 
-But a setup can also occur at any other time later (runtime), using values that are based on your app’s business logic, like the account roles, time of day, geographic location, etc., but also user interactions like preference changes.
+But a setup can also occur at any other time later (runtime), using values that are based on your App’s business logic, like the account roles, time of day, geographic location, etc., but also user interactions like preference changes.
 
-To use setups, you must add each one you need manually in your app’s code, as explained below.
+To use setups, you must add each one you need manually in your App’s code, as explained below.
 
 ## Callbacks
 
@@ -24,9 +24,9 @@ The callbacks play a major role, and can be seen as the “interface” that the
 
 Some callbacks will provide additional information called “parameters”.
 
-Those without parameters are simple event notifications, like idleWatchDogTimeout for example. A typical use case would be that the idleWatchDogTimeout event would notify your app that no mouse of keyboard activity has occurred in the last hour. Then, you could decide to force a logout, or a logout but only if the account Role does not include Developer. In short, the applicable logic is all yours at that point.
+Those without parameters are simple event notifications, like idleWatchDogTimeout for example. A typical use case would be that the idleWatchDogTimeout event would notify your App that no mouse of keyboard activity has occurred in the last hour. Then, you could decide to force a logout, or a logout but only if the account Role does not include Developer. In short, the applicable logic is all yours at that point.
 
-To use callbacks, you must add each one you need manually in your app’s code, as explained below.
+To use callbacks, you must add each one you need manually in your App’s code, as explained below.
 
 # Adding Setups and Callbacks
 
@@ -53,13 +53,13 @@ The number of lines contained will grow over time as you need more customization
 
 This is where you can disable features, for example. More on this below.
 
-### Your app-specific code
+### Your App-specific code
 
 Copy your existing code from the Javascript pane in the Builder to this section, after the comment: **//Your App-specific code goes here...**
 
 ### Workflow
 
-Each time you want to change the KTL setup, callbacks or your own code, do all the editing in this file. Then when you need to test it, copy its content to the Javascript pane in the Builder, save, refresh your app and see if all works as expected.
+Each time you want to change the KTL setup, callbacks or your own code, do all the editing in this file. Then when you need to test it, copy its content to the Javascript pane in the Builder, save, refresh your App and see if all works as expected.
 
 Keep an eye on the console output (F12 in most browsers) to see if there are errors.
 
@@ -110,7 +110,7 @@ For those who are interested in knowing more about the details, here’s the man
 
 ### Callbacks
 
-You can customize each existing callback that you need in your app by **copying** its default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code.
+You can customize each existing callback that you need in your App by **copying** its default implementation from [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) to your file and modifying its code.
 
 **NOTE!!!** There is no need to copy all the file contents - but only those few functions that you need.
 
@@ -126,13 +126,13 @@ Ex: For **onSceneRender**, we need this line in **ktl.scenes.setCfg**.
         })
 ```
 
-This creates the hook between the KTL and your app.
+This creates the hook between the KTL and your App.
 
 ### Testing
 
 1.  Copy/paste the content of your file in the Javascript pane and save.
 2.  If you are in Dev mode, the previous step is not required since the local file server will load the code from your workstation directly.
-3.  Open a browser to your Knack app.
+3.  Open a browser to your Knack App.
 4.  Check console logs to see if all is looking good.
 
 ## Keeping your MyApp file in Sync
@@ -143,11 +143,41 @@ Omitting to do so will not have any negative impact other than not fully benefit
 
 GitHub is great as showing each submitted set of changes over time.
 
-# The KTL Configurator app
+# The KTL Configurator App
 
-The [**KTL_Configurator**](https://ctrnd.s3.amazonaws.com/KTL_Configurator.html) application allows you to customize the KTL features easily with its intuitive user interface, and it will generate all the code you need to get started in a few minutes.
+The [**KTL_Configurator**](https://ctrnd.s3.amazonaws.com/KTL_Configurator.html) application simplifies the customization of KTL features through its user-friendly interface. It generates all the necessary code to get your customizations up and running in minutes.
 
-You can click on the question mark icon or set the focus on a field to jump at the relevant documentation section automatically.
+The question mark icon automatically direct you to the relevant documentation section, making your configuration journey smoother.
+
+### Getting Started with Configuration
+
+Understanding the workflow is crucial before you start configuring your app. This guide outlines the essential steps and provides tips for a seamless setup process.
+
+As you dive into configuring your app, you'll adjust various fields to tailor the functionality to your needs. Due to unforeseen circumstances such as power outages, lost connections, accidental refreshes, or computer glitches, it's advisable to periodically save your progress.
+
+## Using the Save, Load, Export and Import buttons
+
+To safeguard your work, simply enter a unique App name at the top of the page and press the Enter key. By default, this action triggers a Save operation, storing your settings locally in your browser. This means you can pick up right where you left off, continuing to adjust settings and hitting Enter to save as you go.
+
+Once you're satisfied with the configuration, it's time to implement your settings. Click on "Generate Configuration" followed by "Copy to Clipboard." Now, you can paste this configuration directly into your Builder, replacing any previous setup.
+
+### Iterate and Perfect
+
+This process is iterative. Feel free to adjust and re-save your settings multiple times until everything aligns perfectly with your vision.
+
+### Backing Up Your Work
+
+After fine-tuning your configuration, creating a backup is a smart move. Simply click on "Export" and select a filename that reflects your App name. This step ensures you have a saved version of your hard work that's not just stored locally.
+
+### Importing Configurations
+
+The "Import" function serves as the gateway to bring in a previously saved .ktlcfg file into your workspace. If the configuration isn't already saved in your browser's localStorage, it will be loaded into memory for you to work with.
+
+### Starting Fresh
+
+If you're embarking on a new project, you might begin by loading an existing configuration as a template. From there, make your modifications to tailor the settings to your new App. Remember to rename your App at the top to avoid overwriting your original configuration. Then, hit Save, and you're all set to develop another great App experience.
+
+Remember, these tools are designed to make your workflow smoother and more efficient, ensuring that your creative process is only limited by your imagination.
 
 # List of Customizable Features
 
@@ -155,7 +185,7 @@ You can click on the question mark icon or set the focus on a field to jump at t
 
 These settings control advanced and developer-oriented features.
 
-**Developer Names**: Add the full names of the users having the Developer role in this app, separated by commas. This is mostly used for remote SW updates. Also adds a few more detailed debug logs.
+**Developer Names**: Add the full names of the users having the Developer role in this App, separated by commas. This is mostly used for remote SW updates. Also adds a few more detailed debug logs.
 
 **Developer Email**: The email to be notified in case of a critical error being logged. Single entry.
 
@@ -163,7 +193,7 @@ These settings control advanced and developer-oriented features.
 
 ## General Features
 
-Those features are app-wide, i.e. applied across the board.
+Those features are App-wide, i.e. applied across the board.
 
 ### Version Info Bar
 
@@ -226,7 +256,7 @@ These are the “top-level” switches and are used to quickly turn on or off an
 
 **Dev Info Popup**: Enables the Developer Info Popup window that can be used to visualize information on the field or view being hovered over. This is triggered by holding down the Ctrl+Shift buttons while moving the mouse around.
 
-**Dev Pause Auto Refresh**: Shows the Pause Auto-Refresh checkbox at the center-top of the app. This is a convenient feature for users having the Developer role, where it is possible to momentarily pause the auto-refresh mechanism, while inspecting the data or the HTML structure while the app still runs (i.e. not in a breakpoint).
+**Dev Pause Auto Refresh**: Shows the Pause Auto-Refresh checkbox at the center-top of the App. This is a convenient feature for users having the Developer role, where it is possible to momentarily pause the auto-refresh mechanism, while inspecting the data or the HTML structure while the App still runs (i.e. not in a breakpoint).
 
 **Virtual Keyboard**: Enables the custom KTL-friendly Virtual Keyboard for Linux devices using a touch screen.
 
@@ -354,7 +384,7 @@ To set the field-related parameters.
 
 ### iFrameWnd
 
-**Send Heartbeat**: When true, the app will use the iFrameWnd to send its heartbeat message to Knack. This allows monitoring the account’s online status and last heartbeat date/time. False will disable the heartbeat mechanism.
+**Send Heartbeat**: When true, the App will use the iFrameWnd to send its heartbeat message to Knack. This allows monitoring the account’s online status and last heartbeat date/time. False will disable the heartbeat mechanism.
 
 ## Logging
 
@@ -374,7 +404,7 @@ All logs are stored and displayed as JSON strings. This may be a bit harder to r
 
 **Debug**: True will enable debug logs. Typically, these are used temporarily during development, and removed when done. Can also be used permanently to monitor any suspicious issues.
 
-**Login**: True will enable login logs. Used to see who logged-in your app, and displays various information like operating system, browser, IP address, etc.
+**Login**: True will enable login logs. Used to see who logged-in your App, and displays various information like operating system, browser, IP address, etc.
 
 **Activity**: True will enable user activity logs. Used to gather counters of keypresses and mouse clicks per hour. Only the counters are sent and not the details of which keys are pressed nor what is clicked.
 
