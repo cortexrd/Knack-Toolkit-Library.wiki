@@ -208,7 +208,7 @@ To access the developer features, there are two methods:
 
 **Show KTL Info**: If you want to see the KTL version number in the Version Info Bar.
 
-**Show to these roles only**: The Version Info Bar will only be visible the users having the roles in the comma-separated list. If left empty, it will be visible to all.
+**Show to These Roles Only**: The Version Info Bar will only be visible the users having the roles in the comma-separated list. If left empty, it will be visible to all.
 
 **Default Horizontal Pos**: The Version Info Bar’s horizontal position on desktop devices.
 
