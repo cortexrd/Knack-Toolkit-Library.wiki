@@ -153,6 +153,8 @@ These settings control some advanced and developer features.
 
 ## General Features
 
+Those features are app-wide, i.e. applied across the board.
+
 ### Version Info Bar
 
 The Version Info Bar serves many purposes in the KTL. It displays the App and KTL versions, but also serves as a privileged access to important developer features. It is recommended that it remains active, at least to developers.
@@ -274,7 +276,7 @@ To set the scene-related parameters.
 
 **Spinner Watchdog Delay (seconds)**: This value in seconds will define how long the KTL will wait when the spinner is showing on the screen or on a button before invoking the spinnerWatchDogTimeout callback. This is typically used to prevent excessive delays after submitting a form. The default behavior is to refresh the page but can be overridden by your own code.
 
-**Spinner WatchDog Exclude Scenes (comma-separated IDs)**: This defined which scenes are not subject to a spinner timeout. Typically used in scenes where a lengthy operation is considered acceptable, as it’s often the case with report views.
+**Spinner WatchDog Exclude Scenes (comma-separated IDs)**: This defines which scenes are not subject to a spinner timeout. Typically used in scenes where a lengthy operation is considered acceptable, as it’s often the case with report views.
 
 ## Views
 
@@ -300,7 +302,7 @@ This feature allows toggling a Yes/No field type quickly without using the inlin
 
 **KTL Outline Color**: Defines the border color to be used for the ktlOutline class.
 
-**HSC Collapsed Columns Width (in pixels)** : Used by the Hide/Show Columns feature and defines the width of the collapsed columns. Values can be from 0 to 500 pixels.
+**HSC Collapsed Columns Width (in pixels)**: Used by the Hide/Show Columns feature and defines the width of the collapsed columns. Values can be from 0 to 500 pixels.
 
 **Global Hide/Show Columns**: When false, the Hide/Show Columns feature will require the \_hsc keyword for each view where needed. If true, the feature is applied across the board, not requiring a keyword per view.
 
@@ -308,30 +310,78 @@ This feature allows toggling a Yes/No field type quickly without using the inlin
 
 To set the field-related parameters.
 
-**Text As Numeric (comma-separated field IDs)** : Allows specifying which fields must be considered as numeric, even though they are short text as their native type. This will prevent entering alphabetic characters or non-numeric valid values, otherwise the Submit button will be disabled.
+**Text As Numeric (comma-separated field IDs)**: Allows specifying which fields must be considered as numeric, even though they are short text as their native type. This will prevent entering alphabetic characters or non-numeric valid values, otherwise the Submit button will be disabled.
 
-**Exclude Scenes (comma-separated scene IDs)** : Defines
+**Text As Numeric Exclude Scenes (comma-separated scene IDs)**: Defines which scenes are not subject to numeric values enforcement. Typically used in scenes where exceptions are allowed.
 
-**Horizontal Radio Buttons**: Defines
+**Horizontal Radio Buttons**: True will change the default orientation of radio buttons from vertical to horizontal.
 
-**Horizontal Checkboxes**: Defines
+**Horizontal Checkboxes**: True will change the default orientation of checkboxes from vertical to horizontal.
 
-**Barcode Timeout (seconds)** : Defines
+**Barcode Timeout (seconds)**: When using a barcode reader, this defines the number of milliseconds that can elapse without any incoming character before the end of stream is declared and the code is ready for processing.
 
-**Barcode Minimum Length**: Defines
+**Barcode Minimum Length**: When using a barcode reader, this defines the minimum number of characters that must be received for the code be declared valid and ready for processing.
 
-**Convert Number to Tel**: Defines
+**Convert Number to Tel**: True will change the default field types from text to tel (telephone). This enables switching to a phone-style virtual keyboard for easier numeric entry. Prevents from constantly having to switch from alpha to numeric mode. Mostly useful on mobile devices.
 
 ## Persistent Forms
 
+**Scenes to Exclude (comma-separated IDs)**: Defines which scenes are not subject to form persistence. For these, the data will never be reloaded after a page refresh.
+
+**Fields to Exclude (comma-separated IDs)**: Defines which fields are not subject to form persistence. For these, the data will never be reloaded after a page refresh.
+
 ## System Colors
+
+**Inline Edit Background Color**: Defines the background color for cells that are inline editable.
+
+**Inline Edit Font Weight**: Defines the font weight of text for cells that are inline editable.
+
+**Table Row Hover Background Color**: Defines the background color for rows while being hovered with the mouse. This overrides the Builder’s settings even when its Row Hover flag is turned off.
 
 ## Advanced Settings
 
 ### iFrameWnd
 
+**Send Heartbeat**: When true, the app will use the iFrameWnd to send its heartbeat message to Knack. This allows monitoring the account’s online status and last heartbeat date/time. False will disable the heartbeat mechanism.
+
 ## Logging
+
+The Account Logging feature can be very useful for diagnostics and monitoring of various states and activities. But it can also use a lot of API calls. These flags give you finer control over the logging capabilities and API usage.
+
+All logs are stored and displayed as JSON strings. This may be a bit harder to read but opens the door to further processing using JavaScript.
+
+**Critical**: True will enable critical logs and an email will be sent to the main developer, as specified by the Developer Email field in the [Core Settings](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#core-settings).
+
+**Error**: True will enable error logs.
+
+**Server Error**: True will enable server error logs. When a server error occurs, the first log will be recorded locally, but then stopped until next log-in. This is to prevent overflowing due to a cascading effect (a log triggers another log, etc.).
+
+**Warning**: True will enable warning logs.
+
+**Info**: True will enable info logs. This is where you will see all SW updates occurences.
+
+**Debug**: True will enable debug logs. Typically, these are used temporarily during development, and removed when done. Can also be used permanently to monitor any suspicious issues.
+
+**Login**: True will enable login logs. Used to see who logged-in your app, and displays various information like operating system, browser, IP address, etc.
+
+**Activity**: True will enable user activity logs. Used to gather counters of keypresses and mouse clicks per hour. Only the counters are sent and not the details of which keys are pressed nor what is clicked.
+
+**Navigation**: True will enable navigation logs. This provides valuable information regarding the user’s page access, view searches and filtering applied.
 
 ## Kiosk
 
-## 
+The Kiosk mode forces the App to be displayed in full screen, without an address bar, no menus, no possibility to log out and larger buttons. Typically used as passive dashboard displays, data entry terminals or point of sales.
+
+It’s often required to have additional buttons to ease navigation and interactions. These are the default buttons available in the KTL, but you can also add your own.
+
+**Refresh, Back and Done Buttons**
+
+All buttons have the same 4 settings.
+
+**HTML**: Defines the HTML content of the button, typically used to set an icon or style.
+
+**ID**: Defines the unique ID of the button.
+
+**href**: Defines the link to be followed when clicking on the button. Can also be an inline function that executes custom code.
+
+**Scenes to Exclude (comma-separated IDs)**: Defines the scenes where the button should not exist.
