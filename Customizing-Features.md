@@ -93,6 +93,10 @@ Ex: Bulk Edit is enabled by default, but not useable until the User Role is crea
 
 ## Customizing Features
 
+The [**KTL_Configurator**](https://ctrnd.s3.amazonaws.com/KTL_Configurator.html) application allows you to customize the KTL features easily with its intuitive user interface, and it will generate all the code you need to get started in a few minutes.
+
+For those who are interested in knowing more about the details, here’s the manual procedure.
+
 1.  Open the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file in your favorite editor.
 
 ### Flags
@@ -139,6 +143,8 @@ GitHub is great as showing each submitted set of changes over time.
 
 ## Core Settings
 
+These settings control some advanced and developer features.
+
 **Developer Names**: Add the full names of the users having the Developer role in this app, separated by commas. This is mostly used for remote SW updates. Also adds a few more detailed debug logs.
 
 **Developer Email**: The email to be notified in case of a critical error being logged. Single entry.
@@ -149,7 +155,12 @@ GitHub is great as showing each submitted set of changes over time.
 
 ### Version Info Bar
 
-The Version Info Bar serves many purposes in the KTL. It displays the App and KTL versions, but also serves as a privileged access to important developer features. It is recommended that is remains active, at least to developers.
+The Version Info Bar serves many purposes in the KTL. It displays the App and KTL versions, but also serves as a privileged access to important developer features. It is recommended that it remains active, at least to developers.
+
+To access the developer features, there are two methods:
+
+1.  Have the Developer role.
+    1.  Set a PIN that will be asked to those who click on the Version Info Bar and don’t have the Developer role. See Developer Options PIN in the Core Settings above for more details.
 
 **Show App Info**: If you want to see your App version number in the Version Info Bar.
 
@@ -197,29 +208,119 @@ The Version Info Bar serves many purposes in the KTL. It displays the App and KT
 
 **Idle Watch Dog**: When enabled, a timeout will occur if no user activity is detected beyond a certain amount of time specified by “Idle Watchdog Delay” (see below). There is no default behavior, but you can provide your own code with the idleWatchDogTimeout function.
 
-**Debug Window**: a
+**Debug Window**: Enables a small draggable window where you can send logs that are stored in the localStorage, in a ring buffer of up to 100 logs. This is useful to trace the code execution on devices where you don’t have a console output, such as Android or iOS. To open that window, you must click in the Version Info Bar and then DebugWnd. To create logs, use the ktl.debugWnd.lsLog() function.
 
-**Dev Info Popup**: a
+**Dev Info Popup**: Enables the Developer Info Popup window that can be used to visualize information on the field or view being hovered over. This is triggered by holding down the Ctrl+Shift buttons while moving the mouse around.
 
-**Dev Pause Auto Refresh**: a
+**Dev Pause Auto Refresh**: Shows the Pause Auto-Refresh checkbox at the center-top of the app. This is a convenient feature for users having the Developer role, where it is possible to momentarily pause the auto-refresh mechanism, while inspecting the data or the HTML structure while the app still runs (i.e. not in a breakpoint).
 
-**Virtual Keyboard**: a
+**Virtual Keyboard**: Enables the custom KTL-friendly Virtual Keyboard for Linux devices using a touch screen.
 
-**iFrameWnd**: a
+**iFrameWnd**: Enables the iFrameWnd utility sub-page, where advanced features can be leveraged.
 
 ### Bulk Operations
 
+To perform actions on multiple records at once. See this page for more details: [Bulk Operations](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#bulk-operations)
+
+**Bulk Edit**: Enables Bulk Edit operations for all users having the Bulk Edit role.
+
+**Bulk Copy**: Enables Bulk Copy operations for all users having the Bulk Copy role. Note: this feature is referred to as **Duplicate** in the user interface.
+
+**Bulk Delete**: Enables Bulk Delete operations for all users having the Bulk Delete role.
+
 ### Popup Style
+
+This will set the style for the ktl.core.timedPopup window. The syntax is exactly as can be found in the elements section of the Browser’s DevTools. By default, there are 3 basic styles, but they can be customized and more can be added at will. It is good practice to start the style with a semicolon for easy adding to existing styles.
+
+The 3 basic styles are:
+
+**Success**: Will show a green popup with bold black text and border.
+
+**Warning**: Will show a yellow popup with bold black text and border.
+
+**Error**: Will show a red popup with bold black text and border.
 
 ### Tooltip Styles
 
+This is used to customize the colors of the Tooltips (_ttip keyword), based on the context. It is possible to choose the colors for text, background and icon.
+
+These are the elements that can be configured and are quite self-explanatory.
+
+**Form View Background Color**
+
+**Form View Text Color**
+
+**Form View Icon Color**
+
+**Details/List View Background Color**
+
+**Details/List View Text Color**
+
+**Details/List View Icon Color**
+
+**Table View Background Color**
+
+**Table View Text Color**
+
+**Table View Icon Color**
+
 ## Scenes
+
+To set the scene-related parameters.
+
+**Version Display Name**: This text will be used in the Version Info Bar as the App’s name. Can be useful when you need a more descriptive or shorter label.
+
+**Idle Watchdog Delay (minutes)**: This value in minutes will define how long the KTL will wait before invoking the idleWatchDogTimeout callback. This is useful to detect and take specific action when there’s no user action such as a mouse move, click, or keypress for a given time.
+
+**Spinner Watchdog Delay (seconds)**: This value in seconds will define how long the KTL will wait when the spinner is showing on the screen or on a button before invoking the spinnerWatchDogTimeout callback. This is typically used to prevent excessive delays after submitting a form. The default behavior is to refresh the page but can be overridden by your own code.
+
+**Spinner WatchDog Exclude Scenes (comma-separated IDs)**: This defined which scenes are not subject to a spinner timeout. Typically used in scenes where a lengthy operation is considered acceptable, as it’s often the case with report views.
 
 ## Views
 
+To set the view-related parameters.
+
 ### Quick Toggle Params
 
+This feature allows toggling a Yes/No field type quickly without using the inline edit. Just tap all the cells to be toggled in a continuous sequence and all will be applied in background while you can resume working.
+
+**Background Color (True)**: Defines the background color of the cell when the value is Yes, True or On.
+
+**Background Color (False)**: Defines the background color of the cell when the value is No, False or Off.
+
+**Background Color (Pending)**: Defines the background color of the cell while the status is pending to indicate your click has been properly queued and is in progress.
+
+**Show Spinner**: Defines whether the spinner will show up during the processing.
+
+**Show Notification**: Defines whether a progress indicator will show up during the processing. Will display the number of operations remaining.
+
+**Global Header Alignment**: When false, the Header Alignment feature will require the \_ha keyword for each view where needed. If true, the alignment is applied across the board, not requiring a keyword per view.
+
+**KTL Flash Rate**: Defines the flash rate in seconds for the ktlFlashingFadeInOut and ktlFlashingOnOff classes.
+
+**KTL Outline Color**: Defines the border color to be used for the ktlOutline class.
+
+**HSC Collapsed Columns Width (in pixels)** : Used by the Hide/Show Columns feature and defines the width of the collapsed columns. Values can be from 0 to 500 pixels.
+
+**Global Hide/Show Columns**: When false, the Hide/Show Columns feature will require the \_hsc keyword for each view where needed. If true, the feature is applied across the board, not requiring a keyword per view.
+
 ## Fields
+
+To set the field-related parameters.
+
+**Text As Numeric (comma-separated field IDs)** : Allows specifying which fields must be considered as numeric, even though they are short text as their native type. This will prevent entering alphabetic characters or non-numeric valid values, otherwise the Submit button will be disabled.
+
+**Exclude Scenes (comma-separated scene IDs)** : Defines
+
+**Horizontal Radio Buttons**: Defines
+
+**Horizontal Checkboxes**: Defines
+
+**Barcode Timeout (seconds)** : Defines
+
+**Barcode Minimum Length**: Defines
+
+**Convert Number to Tel**: Defines
 
 ## Persistent Forms
 
