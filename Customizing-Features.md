@@ -93,7 +93,7 @@ Ex: Bulk Edit is enabled by default, but not usable until the User Role is creat
 
 ## Customizing Features
 
-For a quick start on customizing features, [see the KTL_Configurator section here](#_the-ktl-configurator-app).
+For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
 
 For those who are interested in knowing more about the details, here’s the manual procedure.
 
