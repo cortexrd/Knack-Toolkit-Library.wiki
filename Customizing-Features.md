@@ -294,7 +294,7 @@ To set the scene-related parameters.
 
 To set the view-related parameters.
 
-### Quick Toggle Params
+### Quick Toggle
 
 This feature allows toggling a Yes/No field type quickly without using the inline edit. Just tap all the cells to be toggled in a continuous sequence and all will be applied in background while you can resume working.
 
