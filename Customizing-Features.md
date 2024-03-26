@@ -139,11 +139,17 @@ Omitting to do so will not have any negative impact other than not fully benefit
 
 GitHub is great as showing each submitted set of changes over time.
 
+# The KTL Configurator app
+
+The [**KTL_Configurator**](https://ctrnd.s3.amazonaws.com/KTL_Configurator.html) application allows you to customize the KTL features easily with its intuitive user interface, and it will generate all the code you need to get started in a few minutes.
+
+You can click on the question mark icon or set the focus on a field to jump at the relevant documentation section automatically.
+
 # List of Customizable Features
 
 ## Core Settings
 
-These settings control some advanced and developer features.
+These settings control advanced and developer-oriented features.
 
 **Developer Names**: Add the full names of the users having the Developer role in this app, separated by commas. This is mostly used for remote SW updates. Also adds a few more detailed debug logs.
 
@@ -184,6 +190,8 @@ To access the developer features, there are two methods:
 
 ### Main Feature Switches
 
+These are the “top-level” switches and are used to quickly turn on or off any feature without affecting their more specific settings, as some can be found in the sections further below.
+
 **Show Menu in Title**: Adds the menu in the browser’s tab.
 
 **Select Text on Focus**: When an input field gains focus (is clicked on or tabbed to), will select all text within.
@@ -204,7 +212,7 @@ To access the developer features, there are two methods:
 
 **Remember Me**: When a login screen is displayed, will turn on the “Remember me” checkbox. This will allow your login to expire after 2 weeks instead of 2 days.
 
-**Form Pre Validation**: Will enforce form pre-validation and pre-emptively disable the Submit button in real-time, indicating an issue that must be resolved before submitting. For each field not in compliance, their background color will become pink. This is notably used by the Enforce Numeric feature and other user-defined criteria.
+**Form Pre-Validation**: Will enforce form pre-validation and pre-emptively disable the Submit button in real-time, indicating an issue that must be resolved before submitting. For each field not in compliance, their background color will become pink. This is notably used by the Enforce Numeric feature and other user-defined criteria.
 
 **Spinner Watch Dog**: When enabled, a timeout will occur if the spinner is detected beyond a certain amount of time specified by “Spinner Watchdog Delay” (see below). After that delay expires, the default behavior is to reload the page. This can be overridden with your own code with the spinnerWatchDogTimeout function.
 
