@@ -83,17 +83,17 @@ just before the last curly bracket.
 
 In MyApp.js, locate the **ktl.core.setCfg** function. This is where you will find the basic feature flags, under **enabled**.
 
-All KTL **basic** features are **enabled by default**. So you must explicitly disable them individually.
+All KTL **basic** features are **enabled by default**. So, you must explicitly disable them individually.
 
 For example, you don’t want to see the version info bar at top-right of the page, set this to false: **showAppInfo: false**
 
-**Note**: Some advanced features that require some additional configuration are enabled by default but won’t take effect until the setup is completed.
+**Note**: Some advanced features that require some additional configurations are enabled by default but won’t take effect until the setup is completed.
 
-Ex: Bulk Edit is enabled by default, but not useable until the User Role is created and assigned to an account, the grid has Inline Editing enabled and the keyword added to the view.
+Ex: Bulk Edit is enabled by default, but not usable until the User Role is created and assigned to an account, the grid has Inline Editing enabled and the keyword added to the view.
 
 ## Customizing Features
 
-The [**KTL_Configurator**](https://ctrnd.s3.amazonaws.com/KTL_Configurator.html) application allows you to customize the KTL features easily with its intuitive user interface, and it will generate all the code you need to get started in a few minutes.
+For a quick start on customizing features, [see the KTL_Configurator section here](#_the-ktl-configurator-app).
 
 For those who are interested in knowing more about the details, here’s the manual procedure.
 
