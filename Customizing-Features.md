@@ -1,5 +1,7 @@
 # Customizing Features
 
+**Note**: For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
+
 It is possible to control the KTL’s behavior to match your needs. For example, you may want to disable a feature, modify the default colors, or respond to an event that the KTL has generated for your app.
 
 The process is done using two mechanisms: **setups** and **callbacks**.
@@ -65,6 +67,8 @@ If you’re tired of this redundant routine, consider using the KTL’s **Dev mo
 
 # Disabling and Customizing Features
 
+**Note**: For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
+
 Before you can disable or customize features, it is assumed that you have read and implemented the previous section: [Adding Setups and Callbacks](#adding-setups-and-callbacks).
 
 ## Disabling All Features
@@ -93,7 +97,7 @@ Ex: Bulk Edit is enabled by default, but not usable until the User Role is creat
 
 ## Customizing Features
 
-For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
+**Note**: For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
 
 For those who are interested in knowing more about the details, here’s the manual procedure.
 
