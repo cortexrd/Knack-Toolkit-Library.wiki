@@ -370,9 +370,9 @@ To set the field-related parameters.
 
 **Horizontal Checkboxes**: True will change the default orientation of checkboxes from vertical to horizontal.
 
-**Barcode Timeout (seconds)**: When using a barcode reader, this defines the number of milliseconds that can elapse without any incoming character before the end of stream is declared and the code is ready for processing.
+**Barcode Timeout (Milliseconds):** This setting specifies the duration, in milliseconds, allowed between each character input from a barcode reader. If the time gap exceeds this limit, the input sequence is considered complete, and the barcode is processed. This feature ensures timely data handling by distinguishing between separate scanning events.
 
-**Barcode Minimum Length**: When using a barcode reader, this defines the minimum number of characters that must be received for the code be declared valid and ready for processing.
+**Barcode Minimum Length:** This parameter sets the required minimum number of characters for a barcode input to be considered valid. It ensures that only complete and potentially valid barcodes are processed, enhancing data integrity, and reducing the likelihood of errors due to partial scans.
 
 **Convert Number to Tel**: True will change the default field types from text to tel (telephone). This enables switching to a phone-style virtual keyboard for easier numeric entry. Prevents from constantly having to switch from alpha to numeric mode. Mostly useful on mobile devices.
 
@@ -392,9 +392,11 @@ To set the field-related parameters.
 
 ## Advanced Settings
 
+To provide a thorough understanding of the sections below, it is strongly recommended to read and fully grasp the information presented on this page: [Advanced Features in the Knack Toolkit Library](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features). This resource offers an in-depth exploration of advanced functionalities and settings within the Toolkit, ensuring that users can effectively implement and optimize these features within their applications.
+
 ### iFrameWnd
 
-**Send Heartbeat**: When true, the App will use the iFrameWnd to send its heartbeat message to Knack. This allows monitoring the account’s online status and last heartbeat date/time. False will disable the heartbeat mechanism.
+**Send Heartbeat**: Activating this option (set to true) enables the application to communicate periodic heartbeat signals to Knack through the iFrameWnd. This functionality is crucial for maintaining a record of the account's active status and tracking the most recent heartbeat timestamp. Opting to set this feature to false deactivates the heartbeat communication, thus discontinuing the monitoring of the account's active engagement. This setting provides critical insights into application usage and can be pivotal for system health monitoring and user activity tracking.
 
 ## Logging
 
