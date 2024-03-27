@@ -159,11 +159,19 @@ As you dive into configuring your app, you'll adjust various fields to tailor th
 
 To safeguard your work, simply enter a unique App name at the top of the page and press the Enter key. By default, this action triggers a Save operation, storing your settings locally in your browser. This means you can pick up right where you left off, continuing to adjust settings and hitting Enter to save as you go.
 
-Once you're satisfied with the configuration, it's time to implement your settings. Click on "Generate Configuration" followed by "Copy to Clipboard." Now, you can paste this configuration directly into your Builder, replacing any previous setup.
+Once you're satisfied with the configuration, it's time to implement and test your settings. Click on "Generate Configuration" followed by "Copy to Clipboard." Now, you can paste this configuration directly into your Builder just below the Loader, replacing any existing setup.
+
+Note that while we casually refer to it as "the configuration," it technically constitutes a JavaScript code snippet that enacts your settings.
+
+**IMPORTANT**: For those incorporating custom code, it's advisable to position it just beneath the "//Your App-specific code goes here..." comment, and before the closing curly brace.
+
+This specific placement is crucial, not only for organizational clarity but also to guarantee the correct execution sequence of your custom code, i.e., after KTL has completed its internal initialization.
+
+This step is mandatory; attempting to access KTL functions before the framework is fully initialized will result in errors. By arranging your code in the correct sequence, you gain access to all KTL features and functionalities, facilitating a seamless integration of your custom logic with KTL's robust capabilities.
 
 ### Iterate and Perfect
 
-This process is iterative. Feel free to adjust and re-save your settings multiple times until everything aligns perfectly with your vision.
+This process is iterative. Feel free to adjust, re-save, copy/paste and test your settings multiple times until everything aligns perfectly with your vision.
 
 ### Backing Up Your Work
 
@@ -175,9 +183,11 @@ The "Import" function serves as the gateway to bring in a previously saved .ktlc
 
 ### Starting Fresh
 
-If you're embarking on a new project, you might begin by loading an existing configuration as a template. From there, make your modifications to tailor the settings to your new App. Remember to rename your App at the top to avoid overwriting your original configuration. Then, hit Save, and you're all set to develop another great App experience.
+When embarking on a new project, a practical approach is to load an existing configuration as a starting point. This method allows you to utilize a familiar setup, which you can then customize according to the needs of your new App.
 
-Remember, these tools are designed to make your workflow smoother and more efficient, ensuring that your creative process is only limited by your imagination.
+It's important to rename your App at the top of the form to prevent accidental overwriting of the original configuration. Once renamed, simply save your work, and you're well-prepared to tackle another unique App development project.
+
+This tool is designed to streamline your workflow and enhance efficiency, ensuring that technical setup and configuration adjustments are straightforward and not a barrier to progress.
 
 # List of Customizable Features
 
