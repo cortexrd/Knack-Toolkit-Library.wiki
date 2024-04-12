@@ -259,6 +259,26 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
+## \_asf=delaySeconds
+
+**Auto Submit Form**
+
+**Used in**: Views
+
+**Supported options**: None
+
+When used in a form view, will automatically be submitted. An optional parameter can be supplied that is a delay in seconds to wait before submitting.
+
+No parameter is zero or instant submit.
+
+Example:
+
+\_asf=5
+
+Will wait 5 seconds before submitting the form.
+
+Video tutorial: none
+
 ## \_bcg=size, field, h
 
 **Barcode Generator**
@@ -481,6 +501,12 @@ The destination grid must have **Inline Edit enabled** as well as for each field
 
 Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets. The order is important.
 
+**API** is used to fetch data from a remote view that is not necessarily on the same page as the keyword’s view. Once the data is fetched, it can be used to update any other record/field on the page.
+
+This has been used to fill-in the gaps between unrelated tables, where connections or text data had to be copied.
+
+This feature is still under development, but we’re interested in hearing about any potential use cases on your behalf.
+
 Parameters:
 
 **First Group:**
@@ -488,7 +514,7 @@ Parameters:
 -   **srcView:** Mandatory, specifies the view ID or title of the source grid.
 -   **auto** (optional): When added, will trigger the copy operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
 -   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the copy operation. Once clicked, the **auto** parameter above will also be applied if present.
--   **mode** (optional): Can be Add or Edit. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
+-   **mode** (optional): Can be Add, Edit or API. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
 
 **Second Group**
 
