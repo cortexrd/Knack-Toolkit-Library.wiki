@@ -324,6 +324,7 @@ Can be used with grids, lists and details views. Used to compare the content of 
 -   Propagate the style across the whole row
 -   Flash the cell with On/Off or Fade In/Out modes, and an adjustable rate
 -   Hide or remove the cell's text
+-   Suppress (delete) a grid or search view’s row
 
 The color formats supported are:
 
@@ -374,6 +375,8 @@ h - hide text
 f - flash with On/Off mode
 
 ff - flash with fade In/Out mode
+
+s – suppress (delete) the grid or search view’s row
 
 Example: \_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
