@@ -376,7 +376,7 @@ f - flash with On/Off mode
 
 ff - flash with fade In/Out mode
 
-s – suppress (delete) the grid or search view’s row
+s - suppress (delete) the grid or search view’s row
 
 Example: \_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
 
