@@ -460,8 +460,9 @@ Parameters:
 
 Can be the following:
 
--   A list of views to refresh in the parent page. Can be view IDs or title.
--   No parameter: to refresh **all views** in parent page.
+-   A list of views to refresh in the parent page. Can be view IDs or title. This will update the views’ data but will NOT apply the Builder’s Page rules.
+-   No parameter: to refresh **all views** in parent page. This will update the views’ data but will NOT apply the Builder’s Page rules.
+-   ktlPageRefresh: to refresh the whole page but also apply any page’s display rules that exist.
 
 Example: `_cmr=view_123, My View Title`
 
