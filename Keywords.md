@@ -211,7 +211,7 @@ You can enable this feature for both Short Text and Paragraph Text field types, 
 
 Usage:
 
-When typing in a field with this feature enabled and where previous text entries exist, a drop-down menu will appear, displaying those past entries. As you continue typing, the filtering becomes more precise. You can select an entry either by clicking on it or by using the keyboard, utilizing the up and down arrows, followed by the Tab key to make your selection.
+When typing in a field with this feature enabled and where previous text entries exist, a dropdown menu will appear, displaying those past entries. As you continue typing, the filtering becomes more precise. You can select an entry either by clicking on it or by using the keyboard, utilizing the up and down arrows, followed by the Tab key to make your selection.
 
 You may also click the X to delete an unwanted entry.
 
@@ -1369,6 +1369,34 @@ The grid only needs to contain a single field: the Record ID field.
 
 Video tutorial: none
 
+## \_req=field1, field2…
+
+**Required Fields**
+
+**Used in**: Views and Fields
+
+**Supported options**: Multiple Instances, ktlRoles, ktlCond
+
+This is used in form views to set the fields to be required dynamically, based on specific conditions.
+
+Applicable field types include:
+
+-   All text-based input fields
+-   Single and Multiple Selection dropdowns
+-   Date/Time fields
+
+On the specified fields, the required value will be enforced by applying a pink background color to each field where the value is empty, and also by disabling the form’s Submit button when at least one field is empty.
+
+The ktlCond option supports Details views.
+
+Example:
+
+`_req=[Regular Price, Sale Price, Item Desc], [ktlRoles, Sales Clerk], [ktlCond, gt, 0, Quantity, Inventory]`
+
+Will prevent submitting when one of the 3 fields is empty, but only if the user roles include Sales Clerk and the value in the field Quantity of details view Inventory is greater than zero.
+
+Video tutorial: none
+
 ## \_rlv=field1, field2…
 
 **Reload Last Values**
@@ -1393,11 +1421,11 @@ Video tutorial: none
 
 This is used in form views to limit the choices available to a user by excluding specified options for a given field.
 
-Applicable fields include:
+Applicable field types include:
 
 -   Multiple Choices
 -   Booleans (such as Checkboxes, Radio Buttons, and Yes/No selections)
--   Single or Multiple Selection Drop-downs with fewer than 500 entries.
+-   Single and Multiple Selection dropdowns with fewer than 500 entries.
 
 To the specified field, it will remove the listed options.
 
@@ -1489,13 +1517,13 @@ Video tutorial: none
 
 ## \_sddt=delay, minNumChars
 
-**Searchable Drop-Down Thresholds**
+**Searchable DropDown Thresholds**
 
 **Used in**: Fields
 
 **Supported options**: None
 
-When added to a connected field, this keyword will fix the issue where some characters disappear while typing in the search input of the drop-down, rendering the usage of this object quite frustrating.
+When added to a connected field, this keyword will fix the issue where some characters disappear while typing in the search input of the dropdown, rendering the usage of this object quite frustrating.
 
 Note that this issue will manifest itself only when…
 
@@ -1510,7 +1538,7 @@ Parameters:
 1.  a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
 2.  the minimum number of character that need to be typed-in before the search is triggered.
 
-Both must be supplied and there are no default values. These are set internally by the drop-down object.
+Both must be supplied and there are no default values. These are set internally by the dropdown object.
 
 The fix will be applied to the field across all views.
 
@@ -1855,7 +1883,7 @@ Note: for the optional groups 2, 3 and 4, the order is not strict.
 
 Real-time QR Code update:
 
-When you refresh the page with the Add form view, you will see a QR Code that has already been generated. If you have input fields, you will notice that the QR Code is updated in real-time, as you type text or when you select an entry from a drop-down selector.
+When you refresh the page with the Add form view, you will see a QR Code that has already been generated. If you have input fields, you will notice that the QR Code is updated in real-time, as you type text or when you select an entry from a dropdown selector.
 
 ### Scan and Process the QR Codes: \_afs
 
