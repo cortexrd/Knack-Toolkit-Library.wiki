@@ -1379,11 +1379,14 @@ Video tutorial: none
 
 This is used in form views to set the fields to be required dynamically, based on specific conditions.
 
+The global flag **Form Pre Validation** (formPreValidation) must be enabled for this feature to work.
+
 Applicable field types include:
 
--   All text-based input fields
+-   All text-based inputs
 -   Single and Multiple Selection dropdowns
--   Date/Time fields
+-   Date/Time
+-   Signature
 
 On the specified fields, the required value will be enforced by applying a pink background color to each field where the value is empty, and also by disabling the form’s Submit button when at least one field is empty.
 
