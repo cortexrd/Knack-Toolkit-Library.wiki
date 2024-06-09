@@ -279,20 +279,41 @@ Will wait 5 seconds before submitting the form.
 
 Video tutorial: none
 
-## \_bcg=size, field, h
+## \_bcg=[size, field, h], [format, width, height], [style, styleString], [text, staticText]
 
 **Barcode Generator**
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: Parameter Groups, ktlRoles
 
-Used to generate a QR Code containing the text of the specified field. It can be used with Details, List and Form views. When used in a Form view, the QR code will be generated in real-time, as the user types characters in the input field.
+Used to generate a QR Code or a 1D Barcode containing the text of the specified field or static text.
 
--   The size parameter defines the dimension in pixels. If omitted, 200 is used by default. Minimum is 30 pixels.
--   The field parameter defines which field to use, by its ID or label. If omitted and in a Details view, the first one is used.
--   adding the "h" parameter will remove the text.
--   if the text is visible, the QR code will be placed above if in a Details or List view, and below if in a Form view.
+It can be used with Details, List, Rich Text and Form views. When used in a Form view, the QR code will be generated in real-time, as the user types characters in the input field.
+
+The first group of parameters must exist and the following are optional.
+
+Group 1
+
+**size (optional)**: The first parameter is optional and is the QR Code size. It’s a single numeric value that defines both the width and eight dimensions in pixels. If omitted, 200 is used by default. Minimum is 30 pixels.
+
+**field**: The field parameter defines which field to use, by its ID or label. If omitted and in a Details or List view, the first one is used.
+
+**h**: adding the "h" letter (hide) will remove the text. If the text is visible, the QR/barcode will be placed above if in a Details or List view, and below if in a Form view.
+
+Group 2 (optional)
+
+**format (optional)**: The first parameter is optional and is the barcode format. If empty, QR Code will be used by default. The following are supported: QR, CODE128, EAN/UPC, CODE39, ITF-14, MSI, Pharmacode and Codabar
+
+**width, height**: This defined the width and height in pixels of the 1D barcode. Ignored for QRs.
+
+Group 3 (optional)
+
+**style (optional)**: This is a style string that allows aligning, centering, positioning the codes. The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
+
+Group 4 (optional)
+
+**text**: This allows using static text instead of text extracted from a field in the view.
 
 Examples:
 
@@ -304,9 +325,63 @@ Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
 Will create a QR code of 200x200 pixels for the first field found in a Details view, without the text.
 
+\_bcg=[, Web], [format, CODE128, 100, 70]
+
+Will create a 1D barcode using format CODE128, 100 pixels wide by 70 pixels high, using the text found in field labeled Web.
+
+\_bcg=[, My Barcode], [format, CODE128, 90, 45], [style, text-align: center]
+
+Will create a 1D barcode using format CODE128, 90 pixels wide by 45 pixels high, using the text found in field labeled My Barcode, and with centered text style. Note that in this case, the text is actually the barcode.
+
 Video tutorial: none
 
-Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/qr-codes/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/qr-codes/)
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/barcodes/)
+
+## \_bcr= [field, numChars, numDecimals], [prefix, prefixChars], [auto, submit, delay]
+
+**Barcode Generator**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups, ktlRoles
+
+Used for reading QR Codes or 1D Barcodes containing text data.
+
+It can automate the extraction and populate all fields in a form. Additionally, auto-submit can be enabled with a pre-delay.
+
+Applicable to both Add and Edit Form views.
+
+The first group of parameters is mandatory, while the following are optional.
+
+Group 1
+
+**field**: Specifies the field to extract from the barcode and populate in the form. It can be identified by field label or field ID.
+
+**numChars**: The number of characters to extract and paste into the specified field.
+
+**numDecimals (optional)**: The number of decimal places to insert a period among digits. This can only be used with numeric values. The sum of numChars and numDecimals must equal the actual length of that barcode segment, excluding the period.
+
+Group 2 (optional)
+
+**prefix (optional)**: The initial characters expected at the start of all barcodes. This indicates the use of a barcode device and serves as a format validation. Typically, a non-alphanumeric symbol or an unlikely character combination is used.
+
+**prefixChars**: The actual prefix characters.
+
+Example:
+
+\_bcr=[prefix, ::], [Lot, 6], [Item, 8], [Price, 4, 2], [auto, submit, 2]
+
+Will read a QR/Barcode when prefix **::** is encountered.
+
+The next 6 characters will populate the Lot field that is a dropdown single select connection.
+
+The next 6 characters will populate the Price field with the insertion of a period between the 4th and 5th characters.
+
+Once the dropdown search has completed successfully, the submit button will be clicked after 2 seconds.
+
+Video tutorial: none
+
+Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/barcode-reading-automation/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/barcodes/barcode-reading-automation/)
 
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
@@ -1592,6 +1667,8 @@ Video tutorial: none
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget
 
 To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
+
+The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
 
 Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
 
