@@ -303,7 +303,9 @@ Group 1
 
 Group 2 (optional)
 
-**format (optional)**: The first parameter is optional and is the barcode format. If empty, QR Code will be used by default. The following are supported: QR, CODE128, EAN/UPC, CODE39, ITF-14, MSI, Pharmacode and Codabar
+**format (optional)**: The first parameter is optional and is the barcode format. If empty, QR Code will be used by default. The following are supported: QR, CODE128, EAN/UPC, CODE39, ITF-14, MSI, Pharmacode and Codabar.
+
+If omitted, the width and height values will be 100 by default.
 
 **width, height**: This defined the width and height in pixels of the 1D barcode. Ignored for QRs.
 
@@ -1141,6 +1143,42 @@ Video Tutorial: none
 Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
 
 [Video tutorial](https://www.youtube.com/watch?v=sLsXNszD15M)
+
+## \_loh
+
+**Log Out Here**
+
+**Used in**: Views
+
+**Supported options**: none.
+
+When used in any view of a target scene, the user will be redirected here upon clicking the Log Out link.
+
+Only one instance can be used per application. Any view will do.
+
+Video tutorial: none.
+
+## \_nbo=[edit, copy, delete]
+
+**No Bulk Operations**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Disables the bulk operations for this view. Applies to Grid and Search views.
+
+Parameters:
+
+Can be any combination of these:
+
+-   edit
+-   copy
+-   delete
+
+No parameter means all.
+
+Video tutorial: none
 
 ## \_mc=colHeader
 
