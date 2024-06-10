@@ -2268,10 +2268,10 @@ Typically a value of 6 will show everything (same as 10) since the ktlKeywords o
 
 Note that this function uses the **ktl.core.objectToString** function, which can be used to inspect any other object for debugging.
 
-**kwcount()**
+## kwcount()
 
 Will display a count by keyword type, in decreasing order, and a grand total at the bottom.
 
-**ktlpause()**
+## ktlpause()
 
 Will pause all auto-refresh in the page, for all views. The pause checkbox, if displayed, will become checked and its text in red color.
