@@ -24,7 +24,9 @@ Some keywords support multiple instances of that same keyword in a given view or
 
 Some keywords require one or more parameters, and some are optional. When using parameters, the equal sign “=”operator is added after the keyword, followed by the parameter(s). If multiple parameters are used, the comma is the separator and spaces are allowed.
 
-Ex: \_rvs=vTitle1, vTitle2
+Example:
+
+`_rvs=vTitle1, vTitle2`
 
 The keywords are not case-sensitive, but the parameters are and must always be an **exact match** to take effect. There are a few exceptions, and they will be clearly documented.
 
@@ -1049,7 +1051,9 @@ Only effective in kiosk mode. Provides control over the default buttons style.
 
 The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
 
-Ex: `_kbs=height:50px;font-weight:700;min-width:150px;background-color:green!important;`
+Example:
+
+`_kbs=height:50px;font-weight:700;min-width:150px;background-color:green!important;`
 
 Video tutorial: none
 
@@ -1269,7 +1273,7 @@ Disables inline editing on columns with specified headers. If no parameter is su
 
 Notes:
 
--   It is possible to allow inline editing for a specific field by adding an exclamation mark as the first character. Ex: **\_ni=!Phone Number, !Address** will disable inline editing for the whole grid, except for the columns with headers Phone Number and Address.
+-   It is possible to allow inline editing for a specific field by adding an exclamation mark as the first character. Ex: `_ni=!Phone Number, !Address` will disable inline editing for the whole grid, except for the columns with headers Phone Number and Address.
 -   About \_ni security: use this keyword with caution as it only disables the user interface. Someone with coding skills and bad intentions could still modify the data using commands in the console.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=311s)
@@ -1367,7 +1371,9 @@ If using the **ktlTarget** option, then the only supported parameter is **page**
 
 After any text you intend to keep visible, add the keyword **\_oln=** as plain text, followed by a **link** to the website and a descriptive text (or same URL).
 
-Ex: \_oln=[Support](https://ctrnd.com)
+Example:
+
+`_oln=`[Support](https://ctrnd.com)
 
 When clicked on the Support top menu, a new tab will be opened to the Cortex R&D Inc. website.
 
@@ -1640,7 +1646,9 @@ Same syntax as \_rvs. Used to trigger a refresh to other views. Care must be tak
 
 Add this to a form’s title and when it is submitted successfully, will refresh any other views specified. Use the exact full title text, separated by commas, spaces are allowed.
 
-Ex: **Customer Sale \_rvs=Client Sales, Store Sales**
+Example:
+
+`_rvs=Client Sales, Store Sales`
 
 Here, the form’s visible title will be “Customer Sales”, and when submitted successfully, the two views with the title “Client Sales” and “Store Sales” will be refreshed.
 
@@ -1739,7 +1747,9 @@ To add a style to a view, page or a jQuery selector. This will **merge** your ne
 
 The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
 
-Ex: `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
+Example:
+
+`_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
 
@@ -1958,7 +1968,9 @@ The options are:
 -   **page**: to apply to whole page
 -   **sel,selectorString**: to apply to a specific valid jQuery selector
 
-Ex: **\_zoom=120,sel,.myClass**
+Example:
+
+`_zoom=120,sel,.myClass`
 
 Will zoom in at 120% all elements having the class myClass.
 
