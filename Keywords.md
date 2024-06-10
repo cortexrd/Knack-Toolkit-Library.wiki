@@ -116,6 +116,7 @@ These values can be used to trigger special behavior:
 
 -   **ktlMobile**: can be used with **is** and **not** operators. It will enable the keyword based on the device type – being mobile or not. The other parameters are ignored.
 -   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
+-   **ktlLoggedInAccount**:
 
 ## ktlMsg
 
@@ -146,6 +147,10 @@ Will hide the view if the device is mobile.
 
 Will add the ktlLinkDisabled class to disable the Survey link, if the Survey (name) has a match in the Completed Surveys grid (a utility grid hidden with \_hv). This is to prevent clicking in the link that would enter an already completed survey.
 
+`_cls=[success-bkgd], [ktlCond, has, Craig, field_6960, ktlLoggedInAccount], [ktlTarget,  $('#${viewId} th.field_3304, #${viewId} td.field_3304')]`
+
+The success-bkgd class will be added to the grid column (header and cells) with field_3304 in the current view, but only if the logged-in account's name contains Craig.
+
 ### Keyword Options Examples
 
 For more examples, see in next section below. There’s also a discussion on this topic here, where you can also post questions if you need assistance: [Examples on using the KTL - keywords and code](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/50)
@@ -159,7 +164,7 @@ The syntax can be one of the following:
 -   **view_id, field_ids**: When providing both, in the ID form, the order is not important. Multiple fields are supported, but only one view.
 -   **field_ids** or **fields label** only: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. Multiple fields are supported.
 -   **Fields label, view title**: When providing both but using their textual format, then the order is important. The field(s) must be first, followed by the view. Multiple fields are supported, but only one view.
--   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`.
+-   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`. As a special token, you can use \${viewId} to blindly reference the current view’s ID without having to explicitly specify it.
 
 ### Universal Selectors examples
 
@@ -169,7 +174,11 @@ This keyword command is added to the description of a list view. It will compare
 
 **\_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]**
 
-This keyword command is added to the description of a grid view. It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales. If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue and the cell will have a pale green background. But this will only take effect if the logged-in account has the Manager role.
+This keyword command is added to the description of a grid view. It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales. If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue, and the cell will have a pale green background. But this will only take effect if the logged-in account has the Manager role.
+
+`_cls=[ktlDisplayNone], [ktlTarget, $('#${viewId} .kn-export-button')], [ktlCond, is, No, Can Export, Account Permissions]`
+
+Will hide the Export button in the current view (regardless of its ID) if the Can Export field is set to No in the Account Permissions details view.
 
 ## Keyword examples
 
@@ -287,11 +296,11 @@ Video tutorial: none
 
 **Supported options**: Parameter Groups, ktlRoles
 
-Used to generate a QR Code or a 1D Barcode containing the text of the specified field or static text.
+Used to generate QR Codes or 1D Barcodes containing the text of a specified field or static text.
 
-It can be used with Details, List, Rich Text and Form views. When used in a Form view, the QR code will be generated in real-time, as the user types characters in the input field.
+It can be used with Details, List, Rich Text and Form views. When used in a Form view, the QR code will be generated in real-time, as the user types characters in the input field. Note that the image itself is not stored, only its text.
 
-The first group of parameters must exist and the following are optional.
+The first group of parameters must exist, and the following are optional.
 
 Group 1
 
@@ -333,7 +342,7 @@ Will create a 1D barcode using format CODE128, 100 pixels wide by 70 pixels high
 
 \_bcg=[, My Barcode], [format, CODE128, 90, 45], [style, text-align: center]
 
-Will create a 1D barcode using format CODE128, 90 pixels wide by 45 pixels high, using the text found in field labeled My Barcode, and with centered text style. Note that in this case, the text is actually the barcode.
+Will create a 1D barcode using format CODE128, 90 pixels wide by 45 pixels high, using the text found in field labeled My Barcode, and with centered text style.
 
 Video tutorial: none
 
@@ -347,17 +356,17 @@ Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/](https://c
 
 **Supported options**: Parameter Groups, ktlRoles
 
-Used for reading QR Codes or 1D Barcodes containing text data.
+Used for reading QR Codes or 1D Barcodes containing text data. For short, we’ll simply refer to both as “barcodes”.
 
-It can automate the extraction and populate all fields in a form. Additionally, auto-submit can be enabled with a pre-delay.
+It can automate the extraction and populate some fields in a form. Additionally, auto-submit can be enabled with a pre-delay.
 
 Applicable to both Add and Edit Form views.
 
-The first group of parameters is mandatory, while the following are optional.
+The parameters Group 1 is mandatory, while the others are optional. Note that in this keyword, the group order is not important. The first parameter of a group defines its functionality.
 
 Group 1
 
-**field**: Specifies the field to extract from the barcode and populate in the form. It can be identified by field label or field ID.
+**field**: Specifies the field to extract from the barcode and populate in the form. It can be identified by field label or field ID. Supported field types are all text fields and connected fields.
 
 **numChars**: The number of characters to extract and paste into the specified field.
 
@@ -369,15 +378,23 @@ Group 2 (optional)
 
 **prefixChars**: The actual prefix characters.
 
-Example:
+Examples:
+
+\_bcr=Lot
+
+Will read the whole barcode and populate the Lot field with its value. Lot can be a text or a dropdown field. Barcode length can be variable.
 
 \_bcr=[prefix, ::], [Lot, 6], [Item, 8], [Price, 4, 2], [auto, submit, 2]
 
-Will read a QR/Barcode when prefix **::** is encountered.
+Will read a QR/Barcode when the prefix **::** is encountered, like this one:
 
-The next 6 characters will populate the Lot field that is a dropdown single select connection.
+**::123456ToolBelt003199**
 
-The next 6 characters will populate the Price field with the insertion of a period between the 4th and 5th characters.
+The next 6 characters will populate the Lot field that is a dropdown single select connection, in this case, Lot is 123456.
+
+The next 8 characters will populate the Item field that is a short text, in this case, Item is ToolBelt.
+
+The next 6 characters will populate the Price field with the insertion of a period between the 4th and 5th characters. In this case the Price is 0031.99. The Currency or Number field will remove the leading zeros.
 
 Once the dropdown search has completed successfully, the submit button will be clicked after 2 seconds.
 
@@ -810,7 +827,7 @@ Setup instructions:
 
 Video tutorial: none
 
-## \_ebo=[edit, copy, delete]
+## \_ebo=[edit, copy, delete, action]
 
 **Enable Bulk Operations**
 
@@ -833,6 +850,7 @@ Can be any combination of these:
 -   edit
 -   copy
 -   delete
+-   action
 
 No parameter means all.
 
@@ -848,7 +866,7 @@ If you combine this with a new User Role, you can then enable per user and per v
 
 `_ebo=[edit, delete], [ktlRoles, Bulk Ops Per View]`
 
-Aassign the role "Bulk Ops Per View" to those users only. The role name can be anything, not being dictated by the KTL.
+Assign the role "Bulk Ops Per View" to those users only. The role name can be any User Role found in the Builder, not being dictated by the KTL.
 
 Video tutorial: none
 
@@ -1152,9 +1170,9 @@ Both must be used together. \_lud is a date/time field and \_lub is a connection
 
 **Supported options**: none.
 
-When used in any view of a target scene, the user will be redirected here upon clicking the Log Out link.
+When used in any view of a given page, the user will be redirected to that page upon clicking the Log Out link.
 
-Only one instance can be used per application. Any view will do.
+Note: This is an **app-wide** keyword, meaning that it is not related to the view in which it is placed, but to the whole app. Also, only one instance can be used per application. Any view will do. A typical example would be your Home page, or a “Thank you, see you soon” page.
 
 Video tutorial: none.
 
@@ -1168,6 +1186,10 @@ Video tutorial: none.
 
 Disables the bulk operations for this view. Applies to Grid and Search views.
 
+Refer to this section about Bulk Operations:
+
+[https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview\#bulk-operations](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#bulk-operations)
+
 Parameters:
 
 Can be any combination of these:
@@ -1175,6 +1197,7 @@ Can be any combination of these:
 -   edit
 -   copy
 -   delete
+-   action
 
 No parameter means all.
 
@@ -1631,7 +1654,7 @@ Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
 
 Video tutorial: none
 
-## \_sddt=delay, minNumChars
+## \_sddt=minNumChars, delay
 
 **Searchable DropDown Thresholds**
 
@@ -1651,8 +1674,8 @@ To address this issue, you need to provide two parameters.
 
 Parameters:
 
-1.  a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
-2.  the minimum number of character that need to be typed-in before the search is triggered.
+1.  the minimum number of characters that need to be typed-in before the search is triggered.
+2.  a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
 
 Both must be supplied and there are no default values. These are set internally by the dropdown object.
 
@@ -2224,3 +2247,11 @@ A value of 2 will show the views, fields and all keywords therein, but not the k
 Typically a value of 6 will show everything (same as 10) since the ktlKeywords object is only 6 levels deep.
 
 Note that this function uses the **ktl.core.objectToString** function, which can be used to inspect any other object for debugging.
+
+**kwcount()**
+
+Will display a count by keyword type, in decreasing order, and a grand total at the bottom.
+
+**ktlpause()**
+
+Will pause all auto-refresh in the page, for all views. The pause checkbox, if displayed, will become checked and its text in red color.
