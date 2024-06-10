@@ -34,7 +34,7 @@ Some keywords can accept many groups of parameters in a chain. In those cases, t
 
 Example of a keywords using two groups:
 
-\_cfv=[Column1,neq,,,red,,iu], [Column2,gte,100, yellow,\#00F9]
+`_cfv=[Column1,neq,,,red,,iu], [Column2,gte,100, yellow,#00F9]`
 
 # Keyword Options
 
@@ -164,15 +164,15 @@ The syntax can be one of the following:
 -   **view_id, field_ids**: When providing both, in the ID form, the order is not important. Multiple fields are supported, but only one view.
 -   **field_ids** or **fields label** only: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. Multiple fields are supported.
 -   **Fields label, view title**: When providing both but using their textual format, then the order is important. The field(s) must be first, followed by the view. Multiple fields are supported, but only one view.
--   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`. As a special token, you can use \${viewId} to blindly reference the current view’s ID without having to explicitly specify it.
+-   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`. As a special token, you can use `${viewId}` to blindly reference the current view’s ID without having to explicitly specify it.
 
 ### Universal Selectors examples
 
-**\_cfv=[Price, lt, ktlRefVal, red, yellow, ,i], [ktlRefVal, Reg Price], [ktlTarget, Price, Item Desc], [ktlRoles, !Manager, !Supervisor]**
+`_cfv=[Price, lt, ktlRefVal, red, yellow, ,i], [ktlRefVal, Reg Price], [ktlTarget, Price, Item Desc], [ktlRoles, !Manager, !Supervisor]`
 
 This keyword command is added to the description of a list view. It will compare each record’s Price field against a reference value: the field named Reg Price of the same view, same record. If Price is less than Reg Price, the Price and Item Desc fields will be colorized with red italics text on a yellow background. But this will not take effect if the logged-in account has either the role Manager or Supervisor.
 
-**\_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]**
+`_cfv=[Price, gte, ktlRefVal, blue, palegreen, bold], [ktlRefVal, Average Sales, Store Details], [ktlTarget, Item Desc], [ktlRoles, Manager]`
 
 This keyword command is added to the description of a grid view. It will compare each row's Price field against a reference value found another view: a details view entitled Store Details, and its field Average Sales. If the value is greater than or equal, then the Item Desc field's value of this grid's row will be colorized blue, and the cell will have a pale green background. But this will only take effect if the logged-in account has the Manager role.
 
@@ -182,19 +182,19 @@ Will hide the Export button in the current view (regardless of its ID) if the Ca
 
 ## Keyword examples
 
-**\_ni= [Amount, Phone], [ktlRoles, !Developer]**
+`_ni= [Amount, Phone], [ktlRoles, !Developer]`
 
 Will disable Inline Editing of two columns of a grid having headers Amount and Phone, for all roles except Developer.
 
-**\_hc= [Address, Name], [ktlRoles, Sales, Supervisor]**
+`_hc= [Address, Name], [ktlRoles, Sales, Supervisor]`
 
 Will hide columns Address and Name in a grid, for roles Sales and Supervisor.
 
-**\_zoom=[120], [ktlTarget, \$('\#view_123 .kn-table')], [ktlRoles, Senior, Visually Impaired]**
+`_zoom=[120], [ktlTarget, $('#view_123 .kn-table')], [ktlRoles, Senior, Visually Impaired]`
 
 Will zoom view_123’s table by 20% for seniors and users with low vision.
 
-**\_cfv=[Sales, gt,ktlRefVal,yellow,darkgreen], [ktlRefVal, \$('\#view_219 .kn-table-totals:last-of-type td:nth-child(2)')]**
+`_cfv=[Sales, gt,ktlRefVal,yellow,darkgreen], [ktlRefVal, $('#view_219 .kn-table-totals:last-of-type td:nth-child(2)')]`
 
 Will colorize the column having the title “Sales” with yellow text on dark green background, if the value of the cells are greater than the last summary found in the grid in view_219.
 
@@ -282,7 +282,7 @@ No parameter is zero or instant submit.
 
 Example:
 
-\_asf=5
+`_asf=5`
 
 Will wait 5 seconds before submitting the form.
 
@@ -328,19 +328,19 @@ Group 4 (optional)
 
 Examples:
 
-\_bcg=75, field_123, h
+`_bcg=75, field_123, h`
 
 Will create a QR code of 75x75 pixels for field_123, and no text below it.
 
-\_bcg=,,h
+`_bcg=,,h`
 
 Will create a QR code of 200x200 pixels for the first field found in a Details view, without the text.
 
-\_bcg=[, Web], [format, CODE128, 100, 70]
+`_bcg=[, Web], [format, CODE128, 100, 70]`
 
 Will create a 1D barcode using format CODE128, 100 pixels wide by 70 pixels high, using the text found in field labeled Web.
 
-\_bcg=[, My Barcode], [format, CODE128, 90, 45], [style, text-align: center]
+`_bcg=[, My Barcode], [format, CODE128, 90, 45], [style, text-align: center]`
 
 Will create a 1D barcode using format CODE128, 90 pixels wide by 45 pixels high, using the text found in field labeled My Barcode, and with centered text style.
 
@@ -380,15 +380,15 @@ Group 2 (optional)
 
 Examples:
 
-\_bcr=Lot
+`_bcr=Lot`
 
 Will read the whole barcode and populate the Lot field with its value. Lot can be a text or a dropdown field. Barcode length can be variable.
 
-\_bcr=[prefix, ::], [Lot, 6], [Item, 8], [Price, 4, 2], [auto, submit, 2]
+`_bcr=[prefix, ::], [Lot, 6], [Item, 8], [Price, 4, 2], [auto, submit, 2]`
 
 Will read a QR/Barcode when the prefix **::** is encountered, like this one:
 
-**::123456ToolBelt003199**
+`::123456ToolBelt003199`
 
 The next 6 characters will populate the Lot field that is a dropdown single select connection, in this case, Lot is 123456.
 
@@ -472,7 +472,9 @@ ff - flash with fade In/Out mode
 
 s - suppress (delete) the grid or search view’s row
 
-Example: \_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,\#00F9,,ff]
+Example:
+
+`_cfv=[Discount,not,,,red,bold,iu], [Reg Price,gte,50, yellow,#00F9,,ff]`
 
 The first group between square brackets will set the background in red and text in bold when the Discount value is not blank and set the text style to bold, italics and underlined. The second group will "smooth flash" the text color to yellow and the background in blue at 56.3 % transparency, when the Reg Price value is greater than or equal to 50.
 
@@ -526,11 +528,11 @@ The KTL has several built-in classes that you can use with this keyword and in y
 
 Examples:
 
-\_cls=[ktlFlashingOnOff], [ktlTarget, \$('.kn-view thead')]
+`_cls=[ktlFlashingOnOff], [ktlTarget, $('.kn-view thead')]`
 
 Will flash the headers of all tables on the page.
 
-\_cls=[!is-small], [ktlTarget, \$('\#view_206 .is-small')], [ktlRoles, Sales]
+`_cls=[!is-small], [ktlTarget, $('#view_206 .is-small')], [ktlRoles, Sales]`
 
 Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
 
@@ -561,7 +563,9 @@ Can be the following:
 -   No parameter: to refresh **all views** in parent page. This will update the views’ data but will NOT apply the Builder’s Page rules.
 -   ktlPageRefresh: to refresh the whole page but also apply any page’s display rules that exist.
 
-Example: `_cmr=view_123, My View Title`
+Example:
+
+`_cmr=view_123, My View Title`
 
 Video tutorial: none
 
@@ -1568,7 +1572,9 @@ Applicable field types include:
 
 To the specified field, it will remove the listed options.
 
-Example: `_ro=Sale, 50%, 75%`
+Example:
+
+`_ro=Sale, 50%, 75%`
 
 Will modify the Sales field by removing the 50% and 75% options, leaving others like 15% and 25% still available.
 
@@ -1650,7 +1656,9 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 
 When added to a Grid or Search view, will apply the desired style to the sorted column. The style parameter syntax is exactly as in a CSS attribute.
 
-Example: `_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
+Example:
+
+`_scs=background-color: burlywood; color: #8f1c1c; font-weight: 700;`
 
 Video tutorial: none
 
@@ -2226,13 +2234,13 @@ If a parameter is specified, it must be a string in quotes. It can be a keyword,
 
 Examples:
 
-ktlkw() will show everything.
+`ktlkw()` will show everything.
 
-ktlkw(‘_ar’) will show all instances of the auto refresh keyword.
+`ktlkw(‘_ar’)` will show all instances of the auto refresh keyword.
 
-ktlkw(‘ktlCond’) will show all instances of the ktlCond keyword option.
+`ktlkw(‘ktlCond’)` will show all instances of the ktlCond keyword option.
 
-ktlkw(‘view_123’) will show all keywords and parameters in the view_123.
+`ktlkw(‘view_123’)` will show all keywords and parameters in the view_123.
 
 ## kw2str(depth)
 
