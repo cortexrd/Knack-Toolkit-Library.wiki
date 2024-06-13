@@ -274,13 +274,15 @@ These are the “top-level” switches and are used to quickly turn on or off an
 
 ### Bulk Operations
 
-To perform actions on multiple records at once. See this page for more details: [Bulk Operations](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#bulk-operations)
+These are the flags that can be enabled to perform actions on multiple records at once. See this page for more details: [Bulk Operations](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#bulk-operations)
 
-**Bulk Edit**: Enables Bulk Edit operations for all users having the Bulk Edit role.
+**Bulk Edit**: Main flag that enables the Bulk Edit operations for all users having the Bulk Edit role.
 
-**Bulk Copy**: Enables Bulk Copy operations for all users having the Bulk Copy role. Note: this feature is referred to as **Duplicate** in the user interface.
+**Bulk Copy**: Main flag that enables the Bulk Copy operations for all users having the Bulk Copy role. Note: this feature is referred to as **Duplicate** in the user interface.
 
-**Bulk Delete**: Enables Bulk Delete operations for all users having the Bulk Delete role.
+**Bulk Delete**: Main flag that enables the Bulk Delete operations for all users having the Bulk Delete role.
+
+**Bulk Action**: Main flag that enables the Bulk Action operations for all users having the Bulk Action role.
 
 ### Popup Style
 
