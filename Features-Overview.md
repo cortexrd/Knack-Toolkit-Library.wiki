@@ -249,9 +249,13 @@ Then, create a **Public Filters** role and assign it to the privileged users of 
 
 ### Usage
 
-There are four types of bulk operations: Bulk Edit, Copy, Delete and Action. As their names imply, they provide the ability to perform multiple record modifications, duplications, delete or action link clicking operations in batches. They can be used in grid and search views, and have a global flag to enable each of them separately.
+There are four types of bulk operations: Bulk Edit, Copy, Delete, and Action. These operations allow you to perform batch modifications, duplications, deletions, or action link clicks on multiple records simultaneously.
 
-Tip: When selecting rows and headers, it is possible to Ctrl+Click on checkboxes to toggle them all Off or On at once.
+Bulk operations can be used in both grid and search views.
+
+Each operation can be enabled individually using a global flag.
+
+**Tip**: You can Ctrl+Click on checkboxes when selecting rows and headers to toggle them all On or Off at once.
 
 **NOTE: The next section is due for an update (June 12, 2024)***. The methods have been streamlined using Copy/Paste and Duplicate buttons that are not yet documented.*
 
