@@ -83,7 +83,7 @@ This contains generic utility functions, used by most other features internally,
 
 ### A note about knAPI
 
-While Inline editing is mandatory for PUT (edit) operations on a table, sometimes it may not be desirable to let users modify data manually. You can disable these inline edits by adding the view title keyword **\_ni**. This allows the API calls to work properly, while disabling the mouse actions.
+While Inline editing is mandatory for PUT (edit) operations on a grid or search, sometimes it may not be desirable to let users modify data manually. You can disable these inline edits by adding the view title keyword **\_ni**. This allows the API calls to work properly, while disabling the mouse actions.
 
 \* Note about security: use this keyword with caution as it only disables the user interface. Someone with coding skills and bad intentions could still modify the data using commands in the console.
 
@@ -134,7 +134,7 @@ Provides field-related features like auto-select all text on focus, convert from
 
 In the Builder, when you edit a field in the schema view, there’s a Description text box, where you can put your own notes, as a developer. Now, this can also be used by the KTL to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
-The complete keyword list can be found here:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
+The complete keyword list can be found here: https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
 
 ## Views
 
@@ -145,33 +145,33 @@ Provides view-related features.
 ### Functions
 
 -   **setCfg**: To setup your parameters and callbacks to your app. Callback processViewKeywords allows you to process your own special title keywords.
--   **refreshView**: Robust view refresh function with retries and error handling. Supports most types of views including tables, details, searches, forms, rich text, and menus.
+-   **refreshView**: Robust view refresh function with retries and error handling. Supports most types of views including grid, details, searches, forms, rich text, and menus.
 -   **refreshViewArray**: Calls refreshView for each view in the array of view IDs as parameter, and returns (resolve from promise) only when all are done refreshing.
 -   **autoRefresh**: You can now add auto refresh to any view without a single line of code. It is done from the Builder, by simply adding **\_ar=30** at the end of your view's title and it will refresh itself every 30 seconds. Values from 5 (seconds) to 86500 (24 hours) are accepted. Of course, the keyword is truncated so only your title remains visible. Also, you can start and stop the process at will by setting the run parameter to true/false. Note that this will apply to all views in scene.
 -   **addViewId**: Convenient for developers who want to see the view id next to or near the title.
--   **addCheckboxesToTable**: Will add checkboxes to a table, including the top one in the header to check all at once. Used by bulk operations.
+-   **addCheckboxesToTable**: Will add checkboxes to a grid or search views, including the top one in the header to check all at once. Used by bulk operations.
 -   **addTimeStampToHeader**: Useful to see when the last refresh date/time occurred and assess that your app is running smoothly.
 -   **hideField**: Moves a field away from the screen to hide it or save space.
 -   **searchDropdown**: Searches text in a dropdown or a multiple choices object, with these options: exact match, show popup for outcome. Currently supports 3 different states of the dropdown: single selection, less than 500 and more than 500 entries. Will auto select the found result it it is an exact match. Otherwise returns all found items and lets you manually choose from the results list. Multiple selections are more complex and will be supported eventually.
 -   **findInSearchView**: Uses a Search view to find text, with exact match. Very useful to prevent duplicate entries on a connected field, for example, by doing a hidden search on that view before submitting a new connected record.
--   **removeTableColumns**: Will hide or remove columns from a table. Pass it an array of field ids, and/or array of columns indexes to remove. Also works with action links, which is useful to remove a Delete action if the logged-in role should not be allowed for example.
+-   **removeTableColumns**: Will hide or remove columns from a grid or search view. Pass it an array of field ids, and/or array of columns indexes to remove. Also works with action links, which is useful to remove a Delete action if the logged-in role should not be allowed for example.
 -   **findFirstExistingField**: Pass a list of field IDs and returns the first found in scene.
--   **findRecord**: When a table is rendered, pass its data to this function along with the field and a value to search. It returns the record found, or undefined if nothing is found.
+-   **findRecord**: When a grid or search view is rendered, pass its data to this function along with the field and a value to search. It returns the record found, or undefined if nothing is found.
 -   **searchRecordByValue**: This is used in a Search view, where you pass the view ID and value to be searched. The field ID is used to set the value in the proper input field, when more than one. Resolves with an array of data records found.
 -   **handleClickSort**: Inverts the sort order if the data type is Date/Time. In several apps, we’ve been told that too often users need to click the header twice because they want to see the most recent entries. You can also do a Ctrl+Click to sort it ascending like Knack’s default behavior.
 -   **submitAndWait**: Pass a form’s view ID and an object containing pairs of field IDs and values. It will fill in the form and submit automatically, then return with a success or failure outcome. If successful, the resulting record is also returned and can be used for further processing.
 -   **waitSubmitOutcome**: After submitting a form programmatically, this Promise function will wait for the outcome and resolve with the success message and reject with the failure reason.
 -   **updateSubmitButtonState**: Used to perform real-time form validation, i.e. before Submit is clicked, by enabling or disabling the button based on your criteria. Pass the form’s view ID and it will enable or disable the Submit button. This status extends the existing **validity** property of the button, by adding the **invalidItemObj** object to it. When this object is empty, Submit is enabled, if it contains any key, it will be disabled.
 -   **ktlProcessKeywords**: This is an internal function that is not exposed. But worth some additional explaining, nonetheless. It parses the view's title for keywords that trigger special behavior. See the list and details below.
--   **handleCalendarEventDrop**: Provides notification that a drag’n drop operation has been done on a calendar event. This can be used to sync a table to a calendar.
--   **getDataFromRecId**: returns the data record for a given view and record ID. Works with Tables and Search views.
+-   **handleCalendarEventDrop**: Provides notification that a drag’n drop operation has been done on a calendar event. This can be used to sync a grid to a calendar.
+-   **getDataFromRecId**: returns the data record for a given view and record ID. Works with Grid and Search views.
 -   **getViewSourceName**: Returns the object’s name for the given view ID.
 
 ### Adding keywords to a view’s title or description to trigger features
 
 You can add reserved keywords **at the end of your view’s title** **or description** to trigger special behavior. See [What are Keywords?](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) For more details.
 
-The complete keyword list can be found here:  https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
+The complete keyword list can be found here: https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords
 
 ## Scenes
 
@@ -186,7 +186,7 @@ Provides scene-related features.
 -   **autoFocus**: Callback to your app's handler of autoFocus. By default, Knack does not set the focus to a field. But this enables you to choose when and how to do it – your way. For your convenience, a sample snippet is included, but feel free to adapt it to your needs.
 -   **renderViews**: Renders all views in the current scene.
 -   **addKioskButtons**: In kiosk mode, most of the time there is no mouse or keyboard. This enables adding specific buttons, typically for navigation: Back, Done, Refresh. We've also added support for Work Shift and Messaging buttons, but they are currently disabled by default. If ever you need them, more information will be provided upon request.
--   **spinnerWatchdog**: This is a timer that checks if the app is in a waiting state. If the spinner takes more than a specified amount of time (default is 60s), you can gain back control, typically by reloading the page. When the timer waits more than 10 seconds, a countdown is displayed, providing users with a sense of duration, fostering patience.  Most of the time, this solves the "infinite waiting" problem after a Submit or any page load/refresh, especially for kiosks without a keyboard, where users would otherwise have to reboot the device. After quite a bit of experimentation, we were surprised to observe that a submitted form was indeed sent successfully, but it was the screen refresh that never came back. This forced refresh solved the problem at least 90% of the time.
+-   **spinnerWatchdog**: This is a timer that checks if the app is in a waiting state. If the spinner takes more than a specified amount of time (default is 60s), you can gain back control, typically by reloading the page. When the timer waits more than 10 seconds, a countdown is displayed, providing users with a sense of duration, fostering patience. Most of the time, this solves the "infinite waiting" problem after a Submit or any page load/refresh, especially for kiosks without a keyboard, where users would otherwise have to reboot the device. After quite a bit of experimentation, we were surprised to observe that a submitted form was indeed sent successfully, but it was the screen refresh that never came back. This forced refresh solved the problem at least 90% of the time.
 -   **isSpinnerWdRunning**: Returns true if page is busy and spinner is shown.
 -   **flashBackground**: Simple attention getter, useful on small devices monitored from a distant area, to show status like success or failure.
 -   **resetIdleWatchdog**: The idle watchdog is an “inactivity timer”. Each time a mouse click/move, or a key press is detected, this is called. After a given amount of time without activity, the idleWatchDogTimeout callback (below) in your app allows a specific action to take place.
@@ -227,7 +227,7 @@ The Edit form is not supported as it would cause confusion as for distinguishing
 
 ### Usage
 
-When "Add filters" is used in tables and reports, it is possible to save each one you create to a named button by clicking on the yellow diskette save icon. The [X] icon with a pink color is to remove the active filter and see all records. Your filters are saved in localStorage but can be saved/restored to/from Knack for backup or migration to other devices, provided some additional setup. See the [User Filters setup procedure](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-filters).
+When "Add filters" is used in grids and reports, it is possible to save each one you create to a named button by clicking on the yellow diskette save icon. The [X] icon with a pink color is to remove the active filter and see all records. Your filters are saved in localStorage but can be saved/restored to/from Knack for backup or migration to other devices, provided some additional setup. See the [User Filters setup procedure](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-filters).
 
 Each active filter will not only remember its filter parameters, but also the column selected for sorting, the sort order, and the searched text. You can rename and delete buttons at will, and you can also drag and drop the buttons to re-order them at your convenience. The button colors will have matching variations based on the app's header color. Each view remembers the last active filter when you go back to its page.
 
@@ -249,9 +249,11 @@ Then, create a **Public Filters** role and assign it to the privileged users of 
 
 ### Usage
 
-There are three types of bulk operations: Bulk Edit, Copy and Delete. As their names imply, they provide the ability to perform multiple record modifications, duplications or delete operations in batches. They work with table views and have a global flag to enable each of them separately.
+There are four types of bulk operations: Bulk Edit, Copy, Delete and Action. As their names imply, they provide the ability to perform multiple record modifications, duplications, delete or action link clicking operations in batches. They can be used in grid and search views, and have a global flag to enable each of them separately.
 
 Tip: When selecting rows and headers, it is possible to Ctrl+Click on checkboxes to toggle them all Off or On at once.
+
+**NOTE: The next section is due for an update (June 12, 2024)***. The methods have been streamlined using Copy/Paste and Duplicate buttons that are not yet documented.*
 
 ### Bulk Edit
 
@@ -259,11 +261,11 @@ This allows copying one or many fields from one record to many other records. To
 
 1.  Make sure that the bulkEdit flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
 2.  Create an account role named "Bulk Edit" and assign it diligently to very trusty and liable users.
-3.  For each applicable table, enable Inline editing and be sure to disable all the fields that should be protected against unintended modifications.
+3.  For each applicable view, enable Inline editing and be sure to disable all the fields that should be protected against unintended modifications.
 
 **Setting up the source record**
 
-Make sure that your desired data is visible in one of the records in the table. This will be the **source record**, i.e. the one being copied from. If all the source row fields are not exactly as you wish, you would typically choose another record, or do a few inline edits until they match your requirements.
+Make sure that your desired data is visible in one of the records in the view. This will be the **source record**, i.e. the one being copied from. If all the source row fields are not exactly as you wish, you would typically choose another record, or do a few inline edits until they match your requirements.
 
 **Selecting records to be modified**
 
@@ -273,19 +275,19 @@ The mouse cursor will change to a **target**, indicating that you can now select
 
 **Single Field**
 
-If you only want to modify one field, click on any field in the table and its content will be applied to all selected rows, same field. A pop-up message will ask for confirmation before proceeding.
+If you only want to modify one field, click on any field in the view and its content will be applied to all selected rows, same field. A pop-up message will ask for confirmation before proceeding.
 
 **Multiple Fields**
 
-If you want to modify several fields at once, click on the desired checkboxes in the headers of those fields, at the top of the table. All cells to be affected by the operation will be highlighted at the intersection of the selected rows and columns.
+If you want to modify several fields at once, click on the desired checkboxes in the headers of those fields, at the top of the grid. All cells that will be affected by the operation are highlighted at the intersection of the selected rows and columns.
 
-You can click anywhere in the table and this cell’s row will determine the source record whose data will be applied to the selected rows. A pop-up message will ask for confirmation before proceeding.
+You can click anywhere in the grid and this cell’s row will determine the source record whose data will be applied to the selected rows. A pop-up message will ask for confirmation before proceeding.
 
 **Progress and completion**
 
 A progress indicator will show up and a confirmation message will pop up after completion.
 
-\*\* Important note\*\* the table's sort+filter combination may cause your changes to disappear due to becoming out of scope. This is normal. You can prevent this by first choosing a sort+filter combination that will not cause this. Ideally set the filtering to show only a very restricted number of records, but still include the ones you need. Experimenting with only a few records at a time (less than 10) or even better “test records” is recommended as a starting point.
+\*\* Important note\*\* the grid's sort+filter combination may cause your changes to disappear due to becoming out of scope. This is normal. You can prevent this by first choosing a sort+filter combination that will not cause this. Ideally set the filtering to show only a very restricted number of records, but still include the ones you need. Experimenting with only a few records at a time (less than 10) or even better “test records” is recommended as a starting point.
 
 **Interrupting the process**
 
@@ -301,11 +303,11 @@ This allows the creation of a desired number of records based on a source record
 
 1.  Make sure that the bulkCopy flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
 2.  Create an account role named "Bulk Copy" and assign it diligently to very trusty and liable users.
-3.  For each applicable table, enable Inline editing and be sure to disable all the fields that should be protected against unintended copying.
+3.  For each applicable view, enable Inline editing and be sure to disable all the fields that should be protected against unintended copying.
 
 **Setting up the source record**
 
-Make sure that your desired data is visible in one of the records in the table. This will be the **source record**, i.e. the one being copied from. For a Bulk Copy to be possible, you must select **only one row** and **at least one header**. If all the source row fields are not exactly as you wish, you would typically choose another record, or do a few inline edits until they match your requirements.
+Make sure that your desired data is visible in one of the records in the view. This will be the **source record**, i.e. the one being copied from. For a Bulk Copy to be possible, you must select **only one row** and **at least one header**. If all the source row fields are not exactly as you wish, you would typically choose another record, or do a few inline edits until they match your requirements.
 
 You can click on the Bulk Copy button and enter the desired number of copies. A pop-up message will ask for confirmation before proceeding.
 
@@ -313,7 +315,7 @@ Progress will be displayed, and it is possible to interrupt the process just lik
 
 **Finding the new records**
 
-It is strongly recommended that an Auto Increment field is added to the table, in order to be able to find the newly created records by sorting them on this field in decrementing order. This will conveniently place all new records at the top of the table and ready for a session of manual fine-tuning.
+It is strongly recommended that an Auto Increment field is added to the view, in order to be able to find the newly created records by sorting them on this field in decrementing order. This will conveniently place all new records at the top of the view and ready for a session of manual fine-tuning.
 
 ### Bulk Delete
 
@@ -321,7 +323,7 @@ This allows deleting records based on manual selection or on all records resulti
 
 1.  Make sure that the bulkDelete flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
 2.  Create an account role named "Bulk Delete" and assign it diligently to very trusty and liable users.
-3.  For each applicable table, a Delete action link must be added.
+3.  For each applicable view, a Delete action link must be added.
 
 You will see two buttons appear:
 
@@ -330,9 +332,18 @@ You will see two buttons appear:
 
 If you realize you’ve made an error, the process can be interrupted (but not undone) at any time by pressing F5 to reload the page.
 
-### Functions
+### Bulk Action
 
--   **deleteRecords**: Used internally by bulk delete to delete an array of records but may be used elsewhere by your app if ever needed.
+This allows automated clicking on any given action link, for all the selected rows in the view. To use this feature, you must:
+
+1.  Make sure that the bulkAction flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
+2.  Create an account role named "Bulk Action" and assign it diligently to very trusty and liable users – of course, all depending on the content of your actions.
+3.  For each applicable view, add the desired action action links.
+4.  Select the rows to be processed
+5.  Click on an action link to trigger the process
+6.  All others will also be clicked one by one until all are done. The checkboxes will uncheck themselves along the way.
+
+If you realize you’ve made an error, the process can be interrupted (but not undone) at any time by pressing F5 to reload the page.
 
 ## Account
 
@@ -364,7 +375,7 @@ Referred to as the **iFrameWnd**, it's a hidden utility page that is dynamically
 
 -   It is used to monitor the current SW version on all devices, perform remote SW updates, send UTC timestamps called *heartbeats* from devices to the system to assess sanity/presence.
 -   The user preferences are also read/modified here, including various debug flags and the work shift.
--   A logging table is used to send all logs to Knack via an API call. It contains the 5 most recent logs with a unique identifier (Log ID) to confirm the transaction.
+-   A logging grid is used to send all logs to Knack via an API call. It contains the 5 most recent logs with a unique identifier (Log ID) to confirm the transaction.
 -   To enable and configure the iFrameWnd feature, see the [iFrameWnd setup procedure](#iframewnd).
 
 ### Functions
@@ -449,6 +460,6 @@ Retrieves information about Knack's colors and generates a few variations for KT
 -   **setCfg**: To define your own parameters for highlighting…
     -   **inlineEditBkgColor**: the color of inline-editable cells
     -   **inlineEditFontWeight**: the font weight of inline-editable cells
-    -   **tableRowHoverBkgColor**: the table’s row hover color if you want to override Knack’s default
+    -   **tableRowHoverBkgColor**: the grid’s row hover color if you want to override Knack’s default
 -   **getSystemColors**: Get the sysColors object.
 -   **rgbToHsl**, **hslToRgb**, **rgbToHsv**, **hsvToRgb**, **hexToRgb**: Various color conversion utilities.
