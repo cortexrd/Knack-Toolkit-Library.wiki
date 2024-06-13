@@ -260,7 +260,7 @@ Tip: When selecting rows and headers, it is possible to Ctrl+Click on checkboxes
 This allows copying one or many fields from one record to many other records. To use this feature, you must:
 
 1.  Make sure that the bulkEdit flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
-2.  Create an account role named "Bulk Edit" and assign it diligently to very trusty and liable users.
+2.  Create an account role named "Bulk Edit" and assign it diligently to very trustworthy and liable users.
 3.  For each applicable view, enable Inline editing and be sure to disable all the fields that should be protected against unintended modifications.
 
 **Setting up the source record**
@@ -302,7 +302,7 @@ Once you’ve completed the first Bulk Edit operation, a new button will show up
 This allows the creation of a desired number of records based on a source record and specified fields. To use this feature, you must:
 
 1.  Make sure that the bulkCopy flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
-2.  Create an account role named "Bulk Copy" and assign it diligently to very trusty and liable users.
+2.  Create an account role named "Bulk Copy" and assign it diligently to very trustworthy and liable users.
 3.  For each applicable view, enable Inline editing and be sure to disable all the fields that should be protected against unintended copying.
 
 **Setting up the source record**
@@ -322,7 +322,7 @@ It is strongly recommended that an Auto Increment field is added to the view, in
 This allows deleting records based on manual selection or on all records resulting from a filter being applied. To use this feature, you must:
 
 1.  Make sure that the bulkDelete flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
-2.  Create an account role named "Bulk Delete" and assign it diligently to very trusty and liable users.
+2.  Create an account role named "Bulk Delete" and assign it diligently to very trustworthy and liable users.
 3.  For each applicable view, a Delete action link must be added.
 
 You will see two buttons appear:
@@ -337,8 +337,8 @@ If you realize you’ve made an error, the process can be interrupted (but not u
 This allows automated clicking on any given action link, for all the selected rows in the view. To use this feature, you must:
 
 1.  Make sure that the bulkAction flag is enabled in the ktl.core.setCfg function. This is already done in the default basic setup.
-2.  Create an account role named "Bulk Action" and assign it diligently to very trusty and liable users – of course, all depending on the content of your actions.
-3.  For each applicable view, add the desired action action links.
+2.  Create an account role named "Bulk Action" and assign it diligently to very trustworthy and liable users – of course, all depending on the content of your actions.
+3.  For each applicable view, add the desired action links.
 4.  Select the rows to be processed
 5.  Click on an action link to trigger the process
 6.  All others will also be clicked one by one until all are done. The checkboxes will uncheck themselves along the way.
