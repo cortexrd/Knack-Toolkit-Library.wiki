@@ -1483,6 +1483,28 @@ Zero means instant suppression of the message, i.e. never visible.
 
 Video tutorial: none
 
+## \_rdclk=srcColumn, dstColumn
+
+**Redirect Click**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups, ktlRoles
+
+This can be used in grid and search views to redirect a cell click from one column to another. This is particularly useful when Knack doesn’t provide the option to display both the field data and the associated link. Often, you can display either the field data or the link, but not both simultaneously. This feature resolves that issue.
+
+Typically, you will want to hide the destination column using \_hc, as only the source column is necessary for displaying its cell data. The destination cell contains a link to a page where you can edit the data, or perform any other desired action.
+
+About the source column:
+
+Typically, the source column will contain simple passive text data. In this case, the keyword automatically adds an anchor, making it behave as a clickable simulated link when hovered. If the column already contains a link to a page or other destination (which would defeat the purpose), it will be ignored but will still jump to the destination link as expected.
+
+Parameters:
+
+The parameters must be provided in groups of pairs: source and destination column labels. Multiple groups are supported, but only a single keyword instance.
+
+Video tutorial: none
+
 ## \_recid=recIdField
 
 **Auto-Populate Record IDs**
