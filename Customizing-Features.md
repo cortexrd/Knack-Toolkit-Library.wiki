@@ -191,6 +191,10 @@ This tool is designed to streamline your workflow and enhance efficiency, ensuri
 
 # List of Customizable Features
 
+## KTL Loader
+
+The KTL Loader section is not part of the KTL settings per se, but it’s rather a flag that indicates whether to include the KTL Loader at the top of the generated configuration. Enabling this flag saves you a step when pasting the clipboard contents into the JavaScript editor.
+
 ## Core Settings
 
 These settings control advanced and developer-oriented features.
