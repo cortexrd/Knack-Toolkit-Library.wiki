@@ -352,7 +352,7 @@ Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/](https://c
 
 ## \_bcr= [field, numChars, numDecimals], [prefix, prefixChars], [auto, submit, delay]
 
-**Barcode Generator**
+**Barcode Reader**
 
 **Used in**: Views
 
@@ -646,6 +646,26 @@ The ktlMsg option can be used in another group to define the text to be displaye
 Example:
 
 `_cpyfrom=[Survey Questions, auto], [ktlMsg, static, Copying records, please wait…]`
+
+Video tutorial: none
+
+## \_cpytxt=[srcColumn, dstColumn]
+
+**Copy Text**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups, ktlRoles
+
+Can be used in grid and search views to copy the cells’ text from a source column to a destination column, for all rows, while preserving the destination links, if any.
+
+This is typically used when it’s not possible to view a field’s data when you need a link at same time. Usually a two-column solution is needed, one for each. With this keyword, you can hide the source column containing the data of interest, but copy its text to the destination column, which has the link to another page.
+
+Example:
+
+\_cpytxt=[Lot, Edit Lot], [Customer, Edit Customer]
+
+Will copy the text from all cell in the column Lot and Customer to their respective destination columns Edit Lot and Edit Customer.
 
 Video tutorial: none
 
@@ -1789,15 +1809,27 @@ When used with a grid, any “long” cell text will be truncated and ended with
 
 Video tutorial: none
 
-## \_ts
+## \_ts=[date], [prefix, prefixString]
 
-**TimeStamp**
+**Timestamp**
 
-Add Timestamp to view header.
+Adds a timestamp to the view header that indicates its last render.
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: Parameter Groups, ktlRoles
+
+**Parameters:**
+
+The parameters for this keyword are optional, and there is no specific order required.
+
+Group1:
+
+Add a group that contains “date” to include the date in the timestamp.
+
+Group2:
+
+Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
 
