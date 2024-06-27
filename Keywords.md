@@ -1473,7 +1473,7 @@ To override the app-wide default colors and behavior, see quickToggleParams for 
 
 **Used in**: Views
 
-**Supported options**: Multiple instances, Parameter Groups, ktlRoles
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
 To delete de columns based on the header’s exact text. This will delete them from the table **and** the DOM. Like \_hc, removing a column will maintain API calls capability and allow filtering on its field.
 
