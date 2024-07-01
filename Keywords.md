@@ -2120,7 +2120,7 @@ Video tutorial: none
 
 Some keywords require additional setup, and this section provides the step-by-step procedure that applies to each.
 
-## \_arh – Add Record History
+## \_arh - Add Record History
 
 To use the Add Record History Feature, follow this procedure:
 
