@@ -2156,7 +2156,7 @@ To use the Add Record History Feature, follow this procedure:
 4.  Add a Text Formula field named Log ID: HIST_{Auto Increment}. Make this field the table’s Display Field.
 5.  Add a Date/Time field, default name, chose your preferred formats, set to current date and time.
 6.  Add a Multiple Choices field, custom sort, radio buttons, with these entries:
-    -   Inserted
+    -   Added
     -   Updated
     -   Expired
     -   Archived
