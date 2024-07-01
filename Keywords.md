@@ -2104,10 +2104,6 @@ Notes:
 
 Only changes made manually in forms will be tracked by the record history feature. Those executed by record rules will not be captured.
 
-Setup Instructions:
-
-See the Advanced Keywords Setup page: [\_vrd - View Record Details](#_vrd---view-record-details).
-
 Video tutorial: none
 
 ## \_yourOwnKeywords
