@@ -1909,13 +1909,13 @@ Will show: Jun 30, 2024 4:20:45 PM
 
 Will show: 2024-06-30 16:20:45.123
 
-\_ts=[format, YYYY-MM-DD HH:mm:ss, useUTC, true]
+\_ts=[format, YYYY-MM-DD HH:mm:ss]
 
 Will show: 2024-06-30 20:20:45
 
-\_ts=[format, YYYY-MM-DD HH:mm]
+\_ts=[format, MM/DD/YYYY HH:mm]
 
-Will show: 2024-06-30 16:20
+Will show: 06/30/2024 16:20
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
 
