@@ -286,7 +286,7 @@ Only the changes will be logged, with both the before and after values being sho
 
 Notes:
 
-Currently, only Edit Forms are supported.
+Edit Forms are supported.
 
 Setup Instructions:
 
@@ -2082,6 +2082,34 @@ Video tutorial: none
 
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/view-records-details-vrd/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/view-records-details-vrd/)
 
+## \_vrh
+
+**View Record History**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+The \_vrh keyword provides an easy way to track and view the history of changes made to individual records within a grid or search view. It allows users to quickly access the record history and see the before and after values of modified fields.
+
+The keyword can be used with grid or search views.
+
+It will automatically add a new column at the far-right of the view, with a header labeled "History" and a clock icon on each row.
+
+Clicking on the clock icon will open a modal popup that will display a grid showing all the Record History fields related to the clicked record.
+
+For each changed value, the "Before: before value" will be shown, followed by the "After: after value" on the next line.
+
+Notes:
+
+Only changes made manually in forms will be tracked by the record history feature. Those executed by record rules will not be captured.
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [\_vrd - View Record Details](#_vrd---view-record-details).
+
+Video tutorial: none
+
 ## \_yourOwnKeywords
 
 **Used in**: Your implementation
@@ -2440,7 +2468,7 @@ A value of 2 will show the views, fields and all keywords therein, but not the k
 
 Typically a value of 6 will show everything (same as 10) since the ktlKeywords object is only 6 levels deep.
 
-Note that this function uses the **ktl.core.objectToString** function, which can be used to inspect any other object for debugging.
+Note that this function uses the **ktl.core.objectToString** **(obj, depth)** function, which can be used to inspect any other object for debugging.
 
 ## kwcount()
 
