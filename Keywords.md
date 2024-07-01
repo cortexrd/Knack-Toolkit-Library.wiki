@@ -290,7 +290,7 @@ Currently, only Edit Forms are supported.
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Advanced Keywords Setup / Add Record History \_arh](#_arh---add-record-history).
+See the Advanced Keywords Setup page: [\_arh - Add Record History](#_arh---add-record-history).
 
 Video tutorial: none
 
@@ -2030,7 +2030,7 @@ Used when it is not possible to use the Builder’s **Must be unique** option du
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Unique Value Check \_uvc](#_uvc---unique-value-check).
+See the Advanced Keywords Setup page: [\_uvc - Unique Value Check](#_uvc---unique-value-check).
 
 [Video tutorial](https://www.youtube.com/watch?v=vmiN8aM-bOY)
 
@@ -2046,7 +2046,7 @@ Used when we need unique values, but with a few specific exceptions.
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Unique Values Exceptions \_uvx](#_uvx---unique-values-exceptions).
+See the Advanced Keywords Setup page: [\_uvx - Unique Values Exceptions](#_uvx---unique-values-exceptions).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=153s)
 
@@ -2076,7 +2076,7 @@ Used to quickly see a Grid or Search view’s record details, upon clicking on i
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [Advanced Keywords Setup / View Record Details \_vrd](#_vrd---view-record-details).
+See the Advanced Keywords Setup page: [\_vrd - View Record Details](#_vrd---view-record-details).
 
 Video tutorial: none
 
@@ -2120,7 +2120,7 @@ Video tutorial: none
 
 Some keywords require additional setup, and this section provides the step-by-step procedure that applies to each.
 
-## \_arh
+## \_arh – Add Record History
 
 To use the Add Record History Feature, follow this procedure:
 
