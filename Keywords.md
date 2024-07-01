@@ -270,6 +270,30 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
+## \_arh
+
+**Add Record History**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
+
+When used in a form view, will compare the values of each field, before and after the submit and will create a record containing all the changes. Those records are stored in a table called Record History, where they can be searched, filtered and exported at will.
+
+Only the changes will be logged, with both the before and after values being shown next to each other.
+
+Notes:
+
+Currently, only Edit Forms are supported.
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [Advanced Keywords Setup / Add Record History \_arh](#_arh---add-record-history).
+
+Video tutorial: none
+
 ## \_asf=delaySeconds
 
 **Auto Submit Form**
@@ -591,7 +615,7 @@ Video tutorial: none
 
 **Supported options**: Parameter Groups , ktlRoles, ktlMsg
 
-**Uses API calls**
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
 Allows copying all visible records from a source grid to this grid - called the destination grid, where the keyword is used. Will work even when both views have different data sources, but compatible field types with matching header text.
 
@@ -747,7 +771,7 @@ Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/date-time-picker-dtp
 
 **Supported options**: ktlRoles
 
-**Uses API calls**
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
 Parameters:
 
@@ -1712,6 +1736,22 @@ Example:
 
 Video tutorial: none
 
+## \_scv
+
+**Show Changed Values**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+The \_scv keyword provides a visual indication of changed values in grid or search views, making it easier for users to identify and track changes over time.
+
+When added to a grid or search view, it will highlight the changed values between refreshes. Typically, this is used in conjunction with the auto refresh keyword (_ar).
+
+When a value has changed, a blue rectangle will flash for 5 seconds to highlight the cell.
+
+Video tutorial: none
+
 ## \_sddt=minNumChars, delay
 
 **Searchable DropDown Thresholds**
@@ -1809,7 +1849,7 @@ When used with a grid, any “long” cell text will be truncated and ended with
 
 Video tutorial: none
 
-## \_ts=[date], [prefix, prefixString]
+## \_ts=[prefix, prefixString], [format, formatString]
 
 **Timestamp**
 
@@ -1825,11 +1865,57 @@ The parameters for this keyword are optional, and there is no specific order req
 
 Group1:
 
-Add a group that contains “date” to include the date in the timestamp.
+Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
 
 Group2:
 
-Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
+Add a group that contains “format” parameter. The text that follows specifies the desired format of the date and time.
+
+It supports the following **case sensitive** placeholders:
+
+YYYY: Four-digit year (e.g., 2024)
+
+MM: Two-digit month (e.g., 01, 02, ..., 12)
+
+MMM: Short month name (e.g., Jan, Feb, ..., Dec)
+
+DD: Two-digit day of the month (e.g., 01, 02, ..., 31)
+
+HH: Two-digit hour in 24-hour format (e.g., 00, 01, ..., 23)
+
+hh: Two-digit hour in 12-hour format (e.g., 01, 02, ..., 12)
+
+mm: Two-digit minutes (e.g., 00, 01, ..., 59)
+
+ss: Two-digit seconds (e.g., 00, 01, ..., 59)
+
+SSS: Three-digit milliseconds (e.g., 000, 001, ..., 999)
+
+A: AM/PM indicator (e.g., AM, PM)
+
+The default is HH:mm:ss
+
+Examples:
+
+\_ts
+
+Will show: 16:20:45
+
+\_ts=[format, MMM DD, YYYY hh:mm:ss A]
+
+Will show: Jun 30, 2024 4:20:45 PM
+
+\_ts=[format, YYYY-MM-DD HH:mm:ss.SSS]
+
+Will show: 2024-06-30 16:20:45.123
+
+\_ts=[format, YYYY-MM-DD HH:mm:ss, useUTC, true]
+
+Will show: 2024-06-30 20:20:45
+
+\_ts=[format, YYYY-MM-DD HH:mm]
+
+Will show: 2024-06-30 16:20
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
 
@@ -2033,6 +2119,40 @@ Video tutorial: none
 # Advanced Keywords Setup
 
 Some keywords require additional setup, and this section provides the step-by-step procedure that applies to each.
+
+## \_arh
+
+To use the Add Record History Feature, follow this procedure:
+
+### Create the table to store all records history
+
+1.  Create a table named Record History
+2.  Rename the first short text field to Context
+3.  Add an Auto Increment field, leave default name
+4.  Add a Text Formula field named Log ID: HIST_{Auto Increment}. Make this field the table’s Display Field.
+5.  Add a Date/Time field, default name, chose your preferred formats, set to current date and time.
+6.  Add a Multiple Choices field, custom sort, radio buttons, with these entries:
+    -   Inserted
+    -   Updated
+    -   Expired
+    -   Archived
+    -   Deleted
+7.  Add a Paragraph Text named Changes
+8.  Create a connection to Accounts named Logged By
+9.  Add a Short Text named Object Name
+10. Add a Short Text named Record ID
+11. Add a Short Text named View ID
+12. Add a Date/Time named Expiry, with preferred format and default date and time to None.
+13. Add a Link named App URL with format: Use the same text for all links and Link Text: Open App URL
+14. Add a Link named Builder URL
+
+### Activating the feature per view
+
+In all forms where you want to save record change activity, add the \_arh keyword in the title or description.
+
+Currently, only the Edit Forms are supported.
+
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
 ## \_afs/g - Auto-Fill and Submit / Generate QR
 
