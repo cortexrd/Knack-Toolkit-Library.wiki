@@ -96,7 +96,7 @@ The following parameters must be supplied:
     -   Field and View: both must be supplied. Can be by label/title or by ID. Supported in **Details** and **Form** views only.
     -   jQuery selector (see Universal Selectors)
 
-### The supported Operators that are these:
+### The supported Operators are these:
 
 -   **is** (exact match - text or numeric)
 -   **not** (not equals - text or numeric)
@@ -161,9 +161,11 @@ For more examples, see in next section below. There’s also a discussion on thi
 
 The Universal Selectors is a concept that provides a simplified and flexible method of specifying elements for processing. If the user prefers using the **field_id** and **view_id** syntax, it will work. Using the **View Title** and **Field Label** will also work, as well as a mixed combination.
 
+**Note:** View Titles and View Names are not the same thing and are not interchangeable. View Names are not used in the KTL. Be careful when referencing a view by its title to choose the right label.
+
 The syntax can be one of the following:
 
--   **view_id, field_ids**: When providing both, in the ID form, the order is not important. Multiple fields are supported, but only one view.
+-   **view_id, field_ids**: When providing both, in the ID form, the order is not strict. Multiple fields are supported, but only one view.
 -   **field_ids** or **fields label** only: When providing only the field ID or label, then the view is assumed to be the same as the keyword’s container. Multiple fields are supported.
 -   **Fields label, view title**: When providing both but using their textual format, then the order is important. The field(s) must be first, followed by the view. Multiple fields are supported, but only one view.
 -   **jQuery selectors** that points to an element containing text or value. This allows selecting more complex or custom text elements, including multiple elements. The KTL automatically detects a jQuery selector string. The syntax must include the dollar sign, parentheses and quotes (or double quotes), as follows: `$('selectorString')`. As a special token, you can use `${viewId}` to blindly reference the current view’s ID without having to explicitly specify it.
@@ -270,7 +272,7 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
-## \_arh
+## \_arh=[context, contextString], [include, field1, field2, etc], [exclude, field3, field4, etc], [expiry, delay]
 
 **Add Record History**
 
@@ -280,13 +282,43 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 **Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
-When used in a form view, will compare the values of each field, before and after the submit and will create a record containing all the changes. Those records are stored in a table called Record History, where they can be searched, filtered and exported at will.
+This keyword can be used in a add and edit forms, as well as with grid and search views with inline editing enabled.
 
-Only the changes will be logged, with both the before and after values being shown next to each other.
+When a form or inline edit is submitted, it will compare the “before and after” values of each field and will create a record containing all the changes. Those records are stored in a table called Record History, where they can be searched, filtered and exported at will.
+
+Only the changes will be logged, with both the before and after values being shown on top of each other for an easy visual comparison.
+
+Parameters:
+
+The parameters must be separated into up to 4 groups. All are optional and their order is not strict.
+
+Group 1:
+
+**context**: This field is a freeform text field that sets the context of the record being created or updated. Its main goal is to facilitate the eventual search and filtering process when it’s time to browse through the records history. It can be seen as a placeholder for commonly used “tags”. It’s up to you to decide what it should contain and how you want to use it.
+
+Group 2:
+
+**include**: When this list is used, only those fields will trigger the process if changed. Others will always be ignored.
+
+**exclude**: When this list is used, those fields will be ignored and not trigger the process, even if changed.
+
+**expiry**: A delay that will be added to the current date/time used to set the Expiry field. This can be used to pre-emptively clean-up the history records and avoid overflowing your subscription plan. Currently, the cleanup must be done manually. The format is a numeric value immediately followed a the letter d, h or m (days, hours or minutes). A Task can be set to run daily and check if the Expiry date is today, then set the Status to Expired. Then, an administration-level page can be created with a grid that filters on those expired records only and allows deleting them with the Bulk Delete feature.
 
 Notes:
 
-Edit Forms are supported.
+-   Each submit uses one API call, regardless of how many fields have changed.
+-   By default, all fields in the form will trigger the record history recording, if changed.
+-   Using both the include and exclude parameter groups is not recommended as they can lead to conflicting and unpredictable results.
+
+Examples:
+
+`_arh`
+
+Will create a record history entry without context and expiry, when any field is changed.
+
+`_arh=[context, Specs Change Approval Signature], [include, Signature, Reason, SKU], [expiry, 90d]`
+
+Will create a record history entry with the stated context, when the Signature, Reason and/or SKU is changed. The expiry date/time will be set to 90 days from now.
 
 Setup Instructions:
 
@@ -388,7 +420,7 @@ It can automate the extraction and populate some fields in a form. Additionally,
 
 Applicable to both Add and Edit Form views.
 
-The parameters Group 1 is mandatory, while the others are optional. Note that in this keyword, the group order is not important. The first parameter of a group defines its functionality.
+The parameters Group 1 is mandatory, while the others are optional. Note that in this keyword, the group order is not strict. The first parameter of a group defines its functionality.
 
 Group 1
 
@@ -637,20 +669,23 @@ This feature is still under development, but we’re interested in hearing about
 
 Parameters:
 
-**First Group:**
+Group 1**:**
 
--   **srcView:** Mandatory, specifies the view ID or title of the source grid.
--   **auto** (optional): When added, will trigger the copy operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
--   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the copy operation. Once clicked, the **auto** parameter above will also be applied if present.
--   **mode** (optional): Can be Add, Edit or API. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
+**srcView:** Mandatory, specifies the view ID or title of the source grid.
 
-**Second Group**
+**auto** (optional): When added, will trigger the copy operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
+
+**buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the copy operation. Once clicked, the **auto** parameter above will also be applied if present.
+
+**mode** (optional): Can be Add, Edit or API. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
+
+Group 2**:**
 
 This group is optional and is an enumeration of the fields to be copied for each record. They must be in text format, **never the field ID** since this label is used to find the matching headers in both grids. This also means that, to do the mapping properly, the headers must not only match, but also have the **same field type**.
 
 To copy all fields, leave empty like this: **[]** or omit group. Note that if you omit this second group, you can’t use any additional groups.
 
-**Third Group+**
+Group 3+**:**
 
 The following groups are optional and can be used to perform special mapping. Again, the `destGridViewHeader` parameter must be the textual header of the destination grid, not the field ID.
 
@@ -1015,7 +1050,7 @@ Group 3:
 
 If flashing is desired, these classes are available, built-in the KTL: **ktlFlashingOnOff** and **ktlFlashingFadeInOut**. In such cases, the rate parameter will also be applied.
 
-Group4:
+Group 4:
 
 **style:** Will apply the desired style, like colors, font size, weight, etc.
 
@@ -1151,9 +1186,13 @@ Parameters:
 
 This keyword’s parameters must always come in **pairs of groups**.
 
-**The first group** is the text to be used for the field’s label of header.
+Group 1:
 
-**The second group** contains any combination of the following parameters that will define in which view types it will take effect:
+**Label:** The text to be used for the field’s label of header.
+
+Group 2:
+
+**View Types:** Contains any combination of the following parameters that will define in which view types it will take effect:
 
 -   t = grid/table
 -   d = details
@@ -1863,13 +1902,13 @@ Adds a timestamp to the view header that indicates its last render.
 
 The parameters for this keyword are optional, and there is no specific order required.
 
-Group1:
+Group 1:
 
-Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
+**Prefix:** Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
 
-Group2:
+Group 2:
 
-Add a group that contains “format” parameter. The text that follows specifies the desired format of the date and time.
+**Format:** Add a group that contains “format” parameter. The text that follows specifies the desired format of the date and time.
 
 It supports the following **case sensitive** placeholders:
 
@@ -1919,7 +1958,7 @@ Will show: 06/30/2024 16:20
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
 
-## \_ttip
+## \_ttip=parameters depend on context
 
 **Tooltip**
 
@@ -1932,7 +1971,7 @@ Used to provide additional information on the field being hovered over by the mo
 Tooltips can be added to…
 
 -   Fields: In such case, it will be applied across the board, in all views.
--   Views: for more localized instances, overriding the field’s text. The supported view types are the Grids, Details, Lists and Forms.
+-   Views: for more localized instances, overriding the field’s text. The supported view types are the grids, details, lists and forms.
 -   Action Links: to explain the intention and outcome of a click.
 
 For each tooltip added, a question mark icon will show up on the associated label or header, and when the mouse hovers over the icon, the tooltip’s text will appear.
@@ -1943,13 +1982,13 @@ This keyword’s parameters must always come in pairs of groups and will depend 
 
 **Used in a Field:**
 
-Group1:
+Group 1:
 
-The tooltip text.
+**Tooltip Text:** The helpful hint that will show upon hover.
 
-Group2:
+Group 2:
 
-Contains any combination of the following letters that define in which view types it will take effect:
+**View Types:** Contains any combination of the following letters that define in which view types it will take effect:
 
 -   t = grid/table
 -   d = details
@@ -1972,13 +2011,13 @@ Will show the tooltip in grid, details, forms, and list views.
 
 **Used in a View:**
 
-Group1:
+Group 1:
 
-The tooltip text.
+**Tooltip Text:** The helpful hint that will show upon hover.
 
-Group2:
+Group 2:
 
-Defines which label or header it will be apply to.
+**Label/Header:** Defines which label or header it will apply to.
 
 Example:
 
@@ -2082,7 +2121,7 @@ Video tutorial: none
 
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/view-records-details-vrd/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/view-records-details-vrd/)
 
-## \_vrh
+## \_vrh=[headerLabel, fa-icon], [filters, roles], [align, mode]
 
 **View Record History**
 
@@ -2090,19 +2129,43 @@ Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/view-records-details
 
 **Supported options**: ktlRoles
 
-The \_vrh keyword provides an easy way to track and view the history of changes made to individual records within a grid or search view. It allows users to quickly access the record history and see the before and after values of modified fields.
+The \_vrh keyword can be used with grid or search views and provides an easy way to track and view the history of changes made to individual records within the view, in a modal popup. It allows users to quickly access the record history and see the “before and after” values of modified fields.
 
-The keyword can be used with grid or search views.
+It will automatically add a new column at the far-right of the view, with a header labeled "History" and a clickable icon on each row. Both the header text and the icon can be customized.
 
-It will automatically add a new column at the far-right of the view, with a header labeled "History" and a clock icon on each row.
+Clicking on the icon will open a modal popup with a pre-filtered grid showing all the record histories related to the clicked record.
 
-Clicking on the clock icon will open a modal popup that will display a grid showing all the Record History fields related to the clicked record.
-
-For each changed value, the "Before: before value" will be shown, followed by the "After: after value" on the next line.
+For each changed field, the "Before: …" value will be shown, followed by the "After: …" value on the next line.
 
 Notes:
 
-Only changes made manually in forms will be tracked by the record history feature. Those executed by record rules will not be captured.
+Only changes made manually in forms and inline editing will be tracked by the record history feature. All changes done by record rules will not be captured.
+
+Parameters:
+
+All groups are optional, and their order is not strict.
+
+Group 1:
+
+**Header Label** (optional): Specifies the header label that is added by the KTL as the last column. Default: History.
+
+**fa-icon** (optional): Specifies the font-awesome icon to use. Format must be fa-iconname. Default is fa-history.
+
+Group 2:
+
+**filters** (optional): Specifies which account roles can see the filtering controls (Add filters button). Default: all.
+
+Group 3:
+
+**align** (optional): To modify the alignment of both the header and the icon in the added column. Accepted values are left, center and right. Default: left.
+
+Example:
+
+`_vrh=[Hist, fa-clock-o], [filters, Developer, Administrator], [align, center]`
+
+Setup Instructions:
+
+See the Advanced Keywords Setup page: [\_vrd - View Record Details](#_vrd---view-record-details).
 
 Video tutorial: none
 
@@ -2150,33 +2213,41 @@ To use the Add Record History Feature, follow this procedure:
 
 ### Create the table to store all records history
 
+Note: you can follow the step-by-step instructions below, but you can also import the following template file while creating the table: [Record History.csv](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/Templates/Record%20History.csv)
+
+This will save some time and reduce the chances of typographic errors. Then you can go through the steps to address the few remaining modifications to do.
+
 1.  Create a table named Record History
 2.  Rename the first short text field to Context
 3.  Add an Auto Increment field, leave default name
-4.  Add a Text Formula field named Log ID: HIST_{Auto Increment}. Make this field the table’s Display Field.
+4.  Add a Text Formula field named Log ID: HIST_{Auto Increment}. Make this field the table’s Display Field. Note that you can choose your own prefix as this is not strict.
 5.  Add a Date/Time field, default name, chose your preferred formats, set to current date and time.
-6.  Add a Multiple Choices field, custom sort, radio buttons, with these entries:
-    -   Added
-    -   Updated
-    -   Expired
-    -   Archived
-    -   Deleted
-7.  Add a Paragraph Text named Changes
-8.  Create a connection to Accounts named Logged By
-9.  Add a Short Text named Object Name
-10. Add a Short Text named Record ID
+6.  Add a Multiple Choices field named Status, custom sort, radio buttons, with these entries:
+    1.  Added
+    2.  Updated
+    3.  Expired
+    4.  Archived
+    5.  Deleted
+7.  Add a Short Text named Object Name
+8.  Add a Short Text named Identifier
+9.  Add a Paragraph Text named Changes
+10. Create a connection to Accounts named Logged By
 11. Add a Short Text named View ID
-12. Add a Date/Time named Expiry, with preferred format and default date and time to None.
-13. Add a Link named App URL with format: Use the same text for all links and Link Text: Open App URL
-14. Add a Link named Builder URL
+12. Add a Short Text named Record ID
+13. Add a Link named App URL with format: Use the same text for all links and Link Text: Open App URL. Open in new window = yes
+14. Add a Link named Builder URL. Open in new window = yes
+15. Add a Link named History URL with format: Use the same text for all links and Link Text: Open History URL. Open in new window = yes
+16. Add a Date/Time named Expiry, with preferred format and default date and time to None.
 
 ### Activating the feature per view
 
-In all forms where you want to save record change activity, add the \_arh keyword in the title or description.
+In all views where you want to save record change activity, add the \_arh keyword in the title or description.
 
-Currently, only the Edit Forms are supported.
+Add/edit forms are supported, as well as grid and search views with inline editing enabled.
 
-**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One call per submit.
+
+To view the records’ history, you need to set-up the \_vrh keyword.
 
 ## \_afs/g - Auto-Fill and Submit / Generate QR
 
@@ -2238,7 +2309,7 @@ Group 4: (optional)
 1.  **disable**: will disable all fields specified. This is useful to display information to the user but as read-only.
 2.  **field 1, field 2, …** : the list of fields to be disabled and grayed-out.
 
-Note: for the optional groups 2, 3 and 4, the order is not strict.
+Note: for the optional groups 2, 3 and 4, their order is not strict.
 
 Real-time QR Code update:
 
@@ -2313,6 +2384,26 @@ Furthermore, the \_uvc and \_uvx are inter-compatible, i.e. they can be used tog
 8.  The Search field and operators are automatically hidden, mimicking the appearance of a Details view.
 9.  Typically, you may want to position the Search view at the right for the Grid view, to conveniently display details of the row clicked in the grid. And keep the Grid’s record low otherwise, the details (Search view) may become out of scope, forcing the user to scroll up and down repeatedly.
 10. Note that if the results contain multiple records, the record ID will be used to filter out unwanted records by removing them from the DOM, leaving only the one of interest. This can happen if the reference field value is not unique, like a person’s name.
+
+## \_vrh - View Record History
+
+In this section, we will create a generic page that will be re-used automatically every places you set-up the \_vrh keyword in a grid or search view. This page will be the modal popup that displays the histories.
+
+This page can also be used as a standalone page by administrators to browse through all records. In this case, it will not be modal.
+
+To create the Record History viewer, follow this procedure:
+
+1.  Create a login page, give permission to all users.
+2.  Set name and title to: View Record History.
+3.  Add a grid view: select all Record Histories as data source, sort order by Auto Increment, high to low.
+4.  Add all fields in the same order as the table.
+5.  Settings: Search=on, Filtering=on, 25 records (user can change)
+6.  You can set the page to be visible in menus if you want, but it’s not required.
+7.  Do not set the page as modal. The KTL handles this automatically.
+
+Note:
+
+Feel free to create your own additional version of the Record History browser page. It may have different columns and roles access, depending on your needs. Just ensure that the original version above, dedicated primarily to record-specific browsing, remains unchanged.
 
 # Need more keywords?
 
