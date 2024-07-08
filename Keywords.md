@@ -528,6 +528,8 @@ f - flash with On/Off mode
 
 ff - flash with fade In/Out mode
 
+l – line-through text (aka strike-through)
+
 s - suppress (delete) the grid or search view’s row
 
 Example:
@@ -669,7 +671,7 @@ This feature is still under development, but we’re interested in hearing about
 
 Parameters:
 
-Group 1**:**
+Group 1\*\*:\*\*
 
 **srcView:** Mandatory, specifies the view ID or title of the source grid.
 
@@ -679,13 +681,13 @@ Group 1**:**
 
 **mode** (optional): Can be Add, Edit or API. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
 
-Group 2**:**
+Group 2\*\*:\*\*
 
 This group is optional and is an enumeration of the fields to be copied for each record. They must be in text format, **never the field ID** since this label is used to find the matching headers in both grids. This also means that, to do the mapping properly, the headers must not only match, but also have the **same field type**.
 
 To copy all fields, leave empty like this: **[]** or omit group. Note that if you omit this second group, you can’t use any additional groups.
 
-Group 3+**:**
+Group 3+\*\*:\*\*
 
 The following groups are optional and can be used to perform special mapping. Again, the `destGridViewHeader` parameter must be the textual header of the destination grid, not the field ID.
 
