@@ -272,7 +272,7 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
-## \_arh=[context, contextString], [include, field1, field2, etc], [exclude, field3, field4, etc], [expiry, delay]
+## \_arh=[context, string], [include, fields], [exclude, fields], [expiry, delay]
 
 **Add Record History**
 
@@ -1775,7 +1775,7 @@ Example:
 
 Video tutorial: none
 
-## \_scv
+## \_scv=[duration, color, style, mode, flashRate]
 
 **Show Changed Values**
 
@@ -1785,9 +1785,29 @@ Video tutorial: none
 
 The \_scv keyword provides a visual indication of changed values in grid or search views, making it easier for users to identify and track changes over time.
 
-When added to a grid or search view, it will highlight the changed values between refreshes. Typically, this is used in conjunction with the auto refresh keyword (_ar).
+When added to a grid or search view, it will highlight the changed values for a given amount of time. Typically, this is used in conjunction with the auto refresh keyword (_ar).
 
-When a value has changed, a blue rectangle will flash for 5 seconds to highlight the cell.
+Parameters:
+
+**duration:** A numeric value in seconds that will define the duration of the highlight. A value of zero will reset the highlight at the next view render. Values higher than zero can maintain the highlight across subsequent renders. Default: 5 seconds. Max is one hour: 3600.
+
+**color:** The color of the highlight. Can be any web-compatible color naming.
+
+**style:** The accepted styles are border and fill.
+
+**mode:** The accepted modes are flash or fade. Omitting this value will give a steady highlight.
+
+**flashRate:** If the mode is flash, this value will determine the flash rate, in cycles per second. Lower values will flash faster. Default: 1.
+
+Examples:
+
+`_scv=[60, green, fill]`
+
+Will highlight the cell with a solid green color for one minute. If the view has an auto-refresh every 10 seconds, the highlight will persist and not be interrupted.
+
+`_scv=[0, #ff0000, border, fade, 0.5]`
+
+Will highlight the cell with a red border color with a smooth fade-in fade-out twice per second, and last until the next view refresh.
 
 Video tutorial: none
 
@@ -1811,8 +1831,9 @@ To address this issue, you need to provide two parameters.
 
 Parameters:
 
-1.  the minimum number of characters that need to be typed-in before the search is triggered.
-2.  a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
+**minNumChars:** the minimum number of characters that need to be typed-in before the search is triggered.
+
+**delay:** a delay in milliseconds, that must elapse after the last character typed, before the search is triggered.
 
 Both must be supplied and there are no default values. These are set internally by the dropdown object.
 
