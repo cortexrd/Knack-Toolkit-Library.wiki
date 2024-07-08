@@ -2184,9 +2184,11 @@ Example:
 
 `_vrh=[Hist, fa-clock-o], [filters, Developer, Administrator], [align, center]`
 
+Will enable viewing record histories in this view, and add an extra column at right with header Hist and a clock icon, both centered. Only developers and administrators will have the filter visible and enabled.
+
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [\_vrd - View Record Details](#_vrd---view-record-details).
+See the Advanced Keywords Setup page: [\_vrh - View Record History](#_vrh---view-record-history).
 
 Video tutorial: none
 
