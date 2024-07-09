@@ -2281,7 +2281,7 @@ This will save some time and reduce the chances of typographic errors. Then you 
 5.  Remove all fields and add these: Status, Object Name, Identifier, Changes, Context, View ID, Record ID, App URL, Builder URL, History URL and Expiry.
 6.  No need to arrange the layout nicely since no one will ever see it, being solely used in the background by API calls.
 7.  Create an Invisible Menu, where you can assign various utility views like this one. Follow the procedure as described in the Advanced Features page, in the “Creating an Invisible Menu” section (only): [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features\#creating-an-invisible-menu](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#creating-an-invisible-menu)
-8.  select the Invisible Menu and assign the Add Record History page.
+8.  Select the Invisible Menu and assign it the Add Record History page.
 
 The rest will be automated by the KTL.
 
