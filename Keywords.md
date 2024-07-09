@@ -280,7 +280,7 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 **Supported options**: ktlRoles
 
-**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One per call.
 
 This keyword can be used in a add and edit forms, as well as with grid and search views with inline editing enabled.
 
@@ -302,7 +302,7 @@ Group 2:
 
 **exclude**: When this list is used, those fields will be ignored and not trigger the process, even if changed.
 
-**expiry**: A delay that will be added to the current date/time used to set the Expiry field. This can be used to pre-emptively clean-up the history records and avoid overflowing your subscription plan. Currently, the cleanup must be done manually. The format is a numeric value immediately followed the letter d, h or m (days, hours or minutes). A Task can be set to run daily and check if the Expiry date is today, then set the Status to Expired. Then, an administration-level page can be created with a grid that filters on those expired records only and allows deleting them with the Bulk Delete feature.
+**expiry**: A delay that will be added to the current date/time used to set the Expiry field. This can be used to pre-emptively clean-up the history records and avoid overflowing your subscription plan. Currently, the cleanup must be done manually. The format is a numeric value immediately followed by the letter d, h or m (days, hours or minutes). A Task can be set to run daily and check if the Expiry date is today, then set the Status to Expired. Then, an administration-level page can be created with a grid that filters on those expired records only and allows deleting them with the Bulk Delete feature.
 
 Notes:
 
@@ -1251,6 +1251,8 @@ Video Tutorial: none
 
 **Supported options**: None
 
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One call per submits.
+
 Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
 
 [Video tutorial](https://www.youtube.com/watch?v=sLsXNszD15M)
@@ -1354,7 +1356,7 @@ Supported view types are grids and lists.
 
 **Supported options**: ktlRoles
 
-Disables inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing is required for API calls in tables, but not always desirable at the user interface. This provides a solution.
+Disables inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing in grids or search views is not always desirable at the user interface. This provides a solution.
 
 Notes:
 
@@ -1598,6 +1600,8 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
+
 When used in a grid view, it will fetch each row’s record ID and use an API call to set its value in a background task. This is useful for external connectivity via WebHooks for example.
 
 Add a **Short Text** field to any table and label it **Record ID**. If you prefer another label, you can use the parameter to specify its value. The default label doesn’t require any parameter.
@@ -1701,7 +1705,7 @@ Video tutorial: none
 
 **Supported options**: Multiple Instances, ktlRoles, ktlCond
 
-Removes the view from the screen but also from the DOM. Used to save real-estate. Note that API calls and accessing this view's elements is not possible when using this keyword.
+Removes the view from the screen but also from the DOM. Used to save real estate. Note that it won’t be possible to access the HTML elements of this view when using this keyword. This may affect other keywords so it’s important to take this into account.
 
 Video tutorial: see \_hv
 
@@ -1712,6 +1716,8 @@ Video tutorial: see \_hv
 **Used in**: Views
 
 **Supported options**: ktlRoles
+
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
 Used in a Calendar view to confirm that a drag’n drop operation has completed successfully after an event has been moved or resized. Once confirmed, the specified views in parameters will be refreshed to reflect the change.
 
@@ -2238,7 +2244,7 @@ To use the Add Record History Feature, follow this procedure:
 
 ### Create the table to store all records history
 
-Note: you can follow the step-by-step instructions below, but you can also import the following template file while creating the table: [Record History.csv](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/Templates/Record%20History.csv)
+Note: you can follow the step-by-step instructions below, but you can also import the following template file to create the table and all its fields: [Record History.csv](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/Templates/Record%20History.csv)
 
 This will save some time and reduce the chances of typographic errors. Then you can go through the steps to address the few remaining modifications to do.
 
@@ -2264,13 +2270,28 @@ This will save some time and reduce the chances of typographic errors. Then you 
 15. Add a Link named History URL with format: Use the same text for all links and Link Text: Open History URL. Open in new window = yes
 16. Add a Date/Time named Expiry, with preferred format and default date and time to None.
 
+### Creating the Add Record History Form
+
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One call per submits.
+
+1.  Create a new login page
+2.  Give permission to all users
+3.  Name it Add Record History
+4.  Add a form view that add a new record history, connected to the logged-in account
+5.  Remove all fields and add these: Status, Object Name, Identifier, Changes, Context, View ID, Record ID, App URL, Builder URL, History URL and Expiry.
+6.  No need to arrange the layout nicely since no one will ever see it, being solely used in the background by API calls.
+7.  Create an Invisible Menu, where you can assign various utility views like this one. Follow the procedure as described in the Advanced Features page here: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features\#creating-an-invisible-menu](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#creating-an-invisible-menu)
+8.  select the Invisible Menu and assign the Add Record History page.
+
+The rest will be automated by the KTL.
+
 ### Activating the feature per view
 
 In all views where you want to save record change activity, add the \_arh keyword in the title or description.
 
 Add/edit forms are supported, as well as grid and search views with inline editing enabled.
 
-**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One call per submit.
+**Note**: this feature **uses API calls**. Keep an eye on your daily usage. One call per submits.
 
 To view the records’ history, you need to set-up the \_vrh keyword.
 
