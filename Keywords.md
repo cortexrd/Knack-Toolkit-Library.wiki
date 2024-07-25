@@ -784,6 +784,8 @@ Video tutorial: none
 
 Sets the initial number of rows in a Grid or Search view, allowing to go beyond the maximum value of 100 in the Builder.
 
+Can also be used to specify any arbitrary (non-standard) number or records, like 30 or 200 for example. Note that in such cases, the Records per Page dropdown will still show the standard value as set in the Builder, causing a visual discrepancy.
+
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1327s)
 
 ## \_dtp
@@ -965,7 +967,7 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-When used with a grid or a pivot table, the headers will match the alignment of the columns’ data.
+When used with grids, search or pivot tables, the headers will match the alignment of each column’s data.
 
 [Video tutorial](https://youtu.be/OoYoPEMKF-c?t=924)
 
@@ -981,28 +983,6 @@ To hide a grid’s columns, based on the header’s exact text. The columns are 
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
 
-## \_hsc
-
-**Hide/Show Columns**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles
-
-When added to a Grid or Search view, it will add a small arrow to each column’s header. When clicked, it will compress the column to a narrow, hatched vertical zone to save space. Clicking anywhere in the that zone will expand the column back to its normal size.
-
-The User Filters and Public Filters are the placeholders to save your collapsed columns settings and make them persistent.
-
-If saved in a Public Filter, you can also use the [\_dpf keyword](#__dpf=publicFilterName,_h) in conjunction to set the default button to activate when none is active.
-
-Additionally, you can customize the behavior of the \_hsc keyword using the `ktl.views.setCfg` function:
-
--   Set the collapsed columns width in pixels. See **hscCollapsedColumnsWidth** variable.
--   Enable globally in all grids and search views, so you won’t have to do it for each views. See the **hscGlobal** variable.
--   Add a callback in your code to a function called **hscAllowed** that determines if that view can have collapsible columns, based on your own conditions. Ex: do not apply \_hsc if the device is in kiosk mode. Or only if the code runs on a mobile device.
-
-Video tutorial: none
-
 ## \_hf=field1, field2…
 
 **Hide Fields**
@@ -1014,6 +994,32 @@ Video tutorial: none
 To hide fields in forms, details or list views, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 When used in a field, parameters are ignored.
+
+Video tutorial: none
+
+## \_hsc
+
+**Hide/Show Columns**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+When added to a Grid or Search view, it will add a small arrow to each column’s header.
+
+-   When clicked, it will compress the column to a narrow, hatched vertical zone to save space.
+-   Clicking anywhere in the that zone will expand the column back to its normal size.
+-   Hovering over the arrow of a collapsed column will display its header title in a small popup.
+
+The User Filters and Public Filters are the placeholders to save your collapsed columns settings and make them persistent.
+
+If saved in a Public Filter, you can also use the [\_dpf keyword](#__dpf=publicFilterName,_h) in conjunction to set the default button to activate when none is active.
+
+Additionally, you can customize the behavior of the \_hsc keyword using the `ktl.views.setCfg` function:
+
+-   Set the collapsed columns width in pixels. See **hscCollapsedColumnsWidth** variable.
+-   Enable globally in all grids and search views, so you won’t have to do it for each views. See the **hscGlobal** variable.
+-   Add a callback in your code to a function called **hscAllowed** that determines if that view can have collapsible columns, based on your own conditions. Ex: do not apply \_hsc if the device is in kiosk mode. Or only if the code runs on a mobile device.
 
 Video tutorial: none
 
@@ -1063,6 +1069,40 @@ Example:
 `_hsr=[dr, 2000, 500], [clr, purple], [cls, ktlFlashingOnOff, ktlOutline], [style, background-color: indianred; font-weight: bold; color: yellow;]`
 
 Will flash the record for 2 seconds at 500ms rate, with a purple outline, an indianared background color, and bold/yellow text.
+
+Video tutorial: none
+
+## \_hsv=openClosedelay, defaultOpened
+
+**Hide/Show View**
+
+**Used in**: Views
+
+**Supported options**: none.
+
+When added to any view, will make the view vertically collapsible.
+
+The view’s header will be converted to a tab with an arrow. The tab can be clicked to hide or show that view using a smooth up/down scroll.
+
+Parameters:
+
+**openClosedelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
+
+**defaultOpened: Defines the initial opened or closed view state.** Opened: true, closed: false.
+
+Examples:
+
+`_hsv`
+
+Will open the page with the view expanded by default and a scroll delay of half a second.
+
+`_hsv=1500, true`
+
+Will open the page with the view expanded by default and a scroll delay of 1.5 seconds.
+
+`_hsv=, false`
+
+Will open the page with the view collapsed by default and a scroll delay of half a second.
 
 Video tutorial: none
 
@@ -1271,7 +1311,7 @@ Note: This is an **app-wide** keyword, meaning that it is not related to the vie
 
 Video tutorial: none.
 
-## \_nbo=[edit, copy, delete]
+## \_nbo=edit, copy, delete, action
 
 **No Bulk Operations**
 
@@ -1306,31 +1346,11 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Match Color of the whole row to the cell at a specific column in a table. Can be used in conjunction with the \_qt feature to use its colors.
+Will colorize the whole row’ background color of a grid or search view by matching the cell’s color at the specified column. The parameter can be the header’s title or the field ID. Also works with action links columns.
+
+Can be used in conjunction with the \_qt feature to use its colors.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1353s)
-
-## \_nbo=[edit, copy, delete]
-
-**No Bulk Operations**
-
-**Used in**: Views
-
-**Supported options**: ktlRoles
-
-Disables the bulk operations for this view. Applies to Grid and Search views.
-
-Parameters:
-
-Can be any combination of these:
-
--   edit
--   copy
--   delete
-
-No parameter means all.
-
-Video tutorial: none
 
 ## \_nf=field_x, field_y, field_z
 
@@ -1436,7 +1456,7 @@ Video tutorial: none
 
 ## \_oln=url
 
-**Open Link in New page**
+**Open Links in a New page**
 
 **Used in**: Views
 
@@ -1450,9 +1470,13 @@ Can be used in a Grid, Search, Details and Rich Text views.
 
 The parameter is optional.
 
-If none are supplied, the keyword will be applied to the current view only.
+If no parameter is supplied, the keyword will be applied to the current view only, for all fields that are links, **excluding** action links.
 
-If using the **ktlTarget** option, then the only supported parameter is **page**, the keyword will be applied to all views. Ex: `_oln=ktlTarget, page`
+If using the **ktlTarget** option, then the only supported parameter is **page**, the keyword will be applied to all views in the page.
+
+Example:
+
+`_oln=ktlTarget, page`
 
 ### When used in a Rich Text view
 
@@ -1466,9 +1490,11 @@ When clicked on the Support top menu, a new tab will be opened to the Cortex R&D
 
 Video tutorial: none
 
+Demo: <https://ctrnd.knack.com/ktl-tutorials> (click on the **Support** menu)
+
 ## \_ols=url
 
-**Open Link in Same page**
+**Open Links in the Same page**
 
 **Used in**: Views (Rich Text only)
 
@@ -1518,11 +1544,15 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Quick Toggle of Boolean fields in a Table or Search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop.
+Quick Toggle of boolean fields in a grid or search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop.
+
+The view must have Inline Editing enabled to handle the clicks. If not enabled, the \_qt specified colors will still be applied, but the clicks will be ignored.
 
 Parameters:
 
-Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen). The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired.
+Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen).
+
+The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired.
 
 It is possible to make the operation more silent with these app-wide flags in the quickToggleParams object:
 
@@ -1666,6 +1696,10 @@ Video tutorial: none
 **Supported options**: None
 
 Used in Add or Edit Form views to minimize redundant data entry, thus saving time and reducing errors. This is achieved by reloading the last form data submitted for each specified field.
+
+Parameters:
+
+At least one field MUST be specified. Contrary to many other keywords, no parameter does not mean all fields. If you want to recall all fields, just omit the whole keyword.
 
 Note that this keyword leverages the existing feature **persistenForm**, so it must also be enabled using the **ktl.core.setCfg** function.
 
