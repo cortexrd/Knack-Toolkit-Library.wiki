@@ -1072,7 +1072,7 @@ Will flash the record for 2 seconds at 500ms rate, with a purple outline, an ind
 
 Video tutorial: none
 
-## \_hsv=openClosedelay, defaultOpened
+## \_hsv=openCloseDelay, defaultOpened
 
 **Hide/Show View**
 
@@ -1086,7 +1086,7 @@ The view’s header will be converted to a tab with an arrow. The tab can be cli
 
 Parameters:
 
-**openClosedelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
+**openCloseDelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
 
 **defaultOpened: Defines the initial opened or closed view state.** Opened: true, closed: false.
 
