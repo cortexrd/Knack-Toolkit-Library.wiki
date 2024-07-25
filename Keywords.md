@@ -406,7 +406,7 @@ Video tutorial: none
 
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/barcodes/)
 
-## \_bcr= [field, numChars, numDecimals], [prefix, prefixChars], [auto, submit, delay]
+## \_bcr= [field, numChars, numDecimals], [prefix, prefixChars], [auto, command, delay], [match, matchMode]
 
 **Barcode Reader**
 
@@ -435,6 +435,24 @@ Group 2 (optional)
 **prefix (optional)**: The initial characters expected at the start of all barcodes. This indicates the use of a barcode device and serves as a format validation. Typically, a non-alphanumeric symbol or an unlikely character combination is used.
 
 **prefixChars**: The actual prefix characters.
+
+Group 3 (optional)
+
+**auto (optional)**: Defines if automation is processed once the form is populated.
+
+**command**: currently, the only command supported is **submit** and must be supplied.
+
+**delay**: defines how long to wait before executing the command, in milliseconds. Default: zero for an instantaneous execution.
+
+Group 4 (optional)
+
+**match (optional)**: Used only for dropdown field types. Defines the behavior of the search match mode when searching the list. Note that all dropdown searches are **not** case sensitive.
+
+**matchMode**: options are
+
+-   **exact**: the text must be an exact match. When not specified, this is the **default**.
+-   **partial**: when there is more than one entry found, the first one will be automatically selected by default, and close the dropdown.
+-   **select**: when there is more than one entry found, the dropdown will be left opened and the user will have the opportunity to inspect the results and choose the desired one.
 
 Examples:
 
