@@ -208,7 +208,7 @@ Delete the first default field created: User Filters Name.
 2.  On a second row, add a Details view:
     1.  For Logged-in Account
     2.  Fields: **User Prefs**
-    3.  Title: **Current User Prefs \_ar=10**
+    3.  Title: **Current User Prefs \_ar=60**
 3.  Still on second row, at right, add a Form view:
     1.  Updates the currently logged-in account
     2.  Fields: **User Prefs**
@@ -216,7 +216,7 @@ Delete the first default field created: User Filters Name.
     4.  Submit rule: auto-reload
 4.  On a third row, add a Grid view:
     1.  Displays **App Settings**
-    2.  Title: **App Settings \_ar=20**
+    2.  Title: **App Settings \_ar=60**
     3.  No Search
     4.  Inline editing: On
     5.  10 records at a time
@@ -226,7 +226,7 @@ Delete the first default field created: User Filters Name.
     9.  Source filter: **Item starts with APP**
 5.  On fourth row, add a Grid view:
     1.  Displays **User Filters** connected to the logged-in account
-    2.  Title: **User Filters \_ar=30**
+    2.  Title: **User Filters \_ar=60**
     3.  Remove the Account column and leave only **Date/Time** and **Filters Code**
     4.  Set Filters Code’s Truncate Text to 75 characters
     5.  Limit number of records to 1
@@ -238,7 +238,7 @@ Delete the first default field created: User Filters Name.
     1.  Once the view is added, remove all fields, then add Date/Time, Log Type, Details, Log ID, Email To and an Custom Email action with these settings, as from the screen capture [**KTL Account Logs Email Settings.jpg**](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/Docs/KTL%20Account%20Logs%20Email%20Settings.jpg).
     2.  The blank value to Email To in Action \#2 is intended. This field also acts as a flag and resetting it to blank prevents sending the email more than once.
     3.  The Outcome phrase “Account Logs - Email sent successfully” is used in the code to confirm completion, so it must be exactly the same.
-    4.  Set the view title to **Account Logs \_ar=30**, disable search, enable Inline editing, 10 records at a time, no filter.
+    4.  Set the view title to **Account Logs \_ar=60**, disable search, enable Inline editing, 10 records at a time, no filter.
 7.  Sort by Log Nb: high to low, limit to 5 records.
 
 ## User Preferences Page
@@ -333,6 +333,8 @@ There are various reasons why you might want to broadcast a manual software upda
         4.  Confirmation msg: **SW Update in progress...**
         5.  Text style: bold red with the display rule: when Item is not blank
 8.  Assign the page to the **Sysop Dashboards** menu
+9.  Click on the **BROADCAST NOW** action. This will set the version number for the first time.
+10. Validate that this worked by reading the value in the grid. It should match the numbers in the Version Info Bar at top-right of the page.
 
 ### Account Logging
 
@@ -348,11 +350,10 @@ There are various reasons why you might want to broadcast a manual software upda
         1.  **Log Nb**: Type: Auto-Increment
         2.  **Account**: Type: Connection to Accounts
         3.  **Date/Time**:
-            1.  **Type: Date/Time @@@ delete?**
-            2.  Date Format: mm/dd/yyyy
-            3.  Default Date: Current Date
-            4.  Time Format: military
-            5.  Default Time: Current Time
+            1.  Date Format: mm/dd/yyyy
+            2.  Default Date: Current Date
+            3.  Time Format: military
+            4.  Default Time: Current Time
         4.  **Log Type**: Type: Short Text
         5.  **Details**: Type: Paragraph Text
         6.  **Log Id**: Type: Short Text (see note below for details)
@@ -362,7 +363,7 @@ There are various reasons why you might want to broadcast a manual software upda
 **In the iFrameWnd**
 
 1.  Add a Grid view that displays the **Account Logs** connected to the logged-in Account
-2.  Title: **Account Logs \_ar=30**
+2.  Title: **Account Logs \_ar=60**
 3.  Settings:
     1.  No search
     2.  Inline editing: On
@@ -415,7 +416,7 @@ Refresh your app to see all changes take effect.
 2.  Log-in with your own account in both
 3.  On both browsers go to the same page, where there’s a Grid with filtering enabled
 4.  In a given view, create a couple of filters in the first browser
-5.  Wait about 30 seconds and in the second browser, you will see those filters appear for that same view.
+5.  Wait about 60 seconds and in the second browser, you will see those filters appear for that same view.
 
 ## Broadcasting the SW Update
 
@@ -456,11 +457,11 @@ Those who are not online will simply get the latest code when they launch the ap
 5.  Create two User Filters with your account
 6.  Set them to Public
 7.  You can drag’n drop them left and right and can rename them
-8.  On the second browser, those two filters will appear about 30 seconds later
+8.  On the second browser, those two filters will appear about 60 seconds later
 9.  The other user can’t move them, rename them nor delete them
 10. In your page, click on the padlock icon to unlock Public Filters. See notes below about the [padlock](#_About_the_padlock) icon
 11. Make changes to the filter and re-order them
-12. All changes will be reflected in the other browser a few seconds later
+12. All changes will be reflected in the other browser about 60 seconds later
 
 ### About the padlock icon
 
