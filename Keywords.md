@@ -256,7 +256,19 @@ Demo: [https://ctrnd.knack.com/ktl-tutorials\#auto-fill-and-submit-qr-generator/
 
 **Supported options**: None
 
-Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering an encryption key then the email/pw information. This is done for each new device and can be bypassed if desired. Uses AES encrypted email/pw stored in localStorage. This must be in the view title of the **login page**.
+Used to automate boot-up of Kiosks, Dashboards or any unattended devices. A first-time setup procedure must be done manually, by entering the email and password information. This is done for each new device and can be bypassed if desired. The auto-login process uses AES encryption, and the KTL automatically generates the 32-byte private key. Then, the login credentials are stored in localStorage as cyphertext for retrieval on each reboot.
+
+This keyword must be used in the view title of the **login page**.
+
+When asked **“Do you want to logout?”**, click **Ok**.
+
+**Resetting the Auto-Login**
+
+To reset the auto-login, you must click on the Version Info Bar, then on the Reset Auto-Login button.
+
+**Bypassing Auto-Login**
+
+If you wish to use that page but don’t want to use the auto-login process, you need to click **Cancel** when asked **“Do you need Auto-Login on this page?”** This will set a flag in localStorage and you won’t be asked again.
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=152s)
 
@@ -580,15 +592,23 @@ Will sequentially click on all Action Links with the specified text. Can be used
 
 Parameters:
 
--   **actionLinkText**: the text that is shown in the action link. Must be exclusive in that view.
--   **auto** (optional): When added, will trigger the clicking operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
+-   **actionLinkText**: the text that is shown in the action link (not the header). Must be exclusive in that view.
+-   **auto** (optional): When added, it will trigger the clicking operation without user intervention. If you want a confirmation prompt first, add **confirm** or leave blank
 -   **buttonLabel** (optional): When added, will create a button with this label, that needs to be clicked to trigger the clicking operation. Once clicked, the **auto** parameter above will also be applied if present.
 
-**Important**: It is crucial to properly filter your view to exclude any records that should not be clicked. Additionally, configure your Action to reset a value in a manner that prevents triggering an endless clicking loop.
+**Important**:
+
+1.  It is crucial to properly filter your view to exclude any records that should not be clicked.
+2.  In the source table of your grid, you must add a flag that will have a default value: **false**. Name it something like actionIsClicked.
+3.  Configure your action to do whatever it needs to do, but to also **set** the actionIsClicked flag to **true**.
+4.  Configure the display rule for that action so that it **hides** the action link text when the flag is false.
+5.  The two steps above will prevent entering in an endless clicking loop, or getting stuck after the first action.
 
 Example:
 
 `_click=Reset, auto, Reset Assigned`
+
+Will add a **Reset Assigned** button to the view and once clicked, will start clicking on all **Reset** action links, without confirmation.
 
 Video tutorial: none
 
@@ -1214,7 +1234,7 @@ Video tutorial: none
 
 **Supported options**: None
 
-Triggers the Kiosk mode for that page. This only applies for any role other than Developer. For the accounts having the Developer role, it is possible to switch back and forth between the Normal and Kiosk modes by clicking on the version info bar, provided that it is accessible.
+Triggers the Kiosk mode for that page. This only applies for any role other than Developer. For the accounts having the Developer role, it is possible to switch back and forth between the Normal and Kiosk modes by clicking on the Version Info Bar, provided that it is accessible.
 
 Video tutorial: none
 
@@ -1717,9 +1737,11 @@ Used in Add or Edit Form views to minimize redundant data entry, thus saving tim
 
 Parameters:
 
-At least one field MUST be specified. Contrary to many other keywords, no parameter does not mean all fields. If you want to recall all fields, just omit the whole keyword.
+Will reload the last values for each field specified in the list.
 
-Note that this keyword leverages the existing feature **persistenForm**, so it must also be enabled using the **ktl.core.setCfg** function.
+When used without parameters, all fields will be reloaded.
+
+Note that this keyword leverages the existing feature **persistentForm**, so it must also be enabled using the **ktl.core.setCfg** function.
 
 Video tutorial: none
 
@@ -2662,3 +2684,9 @@ Will display a count by keyword type, in decreasing order, and a grand total at 
 ## ktlpause()
 
 Will pause all auto-refresh in the page, for all views. The pause checkbox, if displayed, will become checked and its text in red color.
+
+# Glossary
+
+## Version Info Bar
+
+This is the colored rectangle that is shown at the top-right of your app. It contains the App Name, App version and KTL version. By default, the Version Info Bar is visible when using the KTL, unless you explicitly modify the configuration to remove or hide it. This bar is also a button that can be clicked to open the KTL Develop Tools popup, where several powerful utilities are accessible when you have the Developer role, or have the proper PIN characters. See this page for additional details: <https://github.com/cortexrd/Knack-Toolkit-Library/discussions/186>
