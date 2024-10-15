@@ -561,7 +561,7 @@ The first group between square brackets will set the background in red and text 
 -   The square brackets are optional if you have only one group of parameters.
 -   Be careful to avoid conflicting conditions since they will yield unpredictable results.
 -   The group of parameters are applied from left to right, so that if you have overlapping conditions, the last one will have precedence.
--   Transparency is useful to combine the visual effects of various colors
+-   Transparency can’t be used to combine various colors. Only the last setting will have precedence.
 -   This keyword can be used in a view’s title or description.
 -   This keyword can be used in a field’s description (table view). In such cases, it will take effect in all grids and lists across the app.
 -   Using \_cfv in both the view and the field simultaneously is supported but the views will supersede the fields colorization if both are competing. Care should be taken to avoid conflicting conditions and confusion. Using transparency helps combining colors while maintaining the desired visual cue.
