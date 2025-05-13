@@ -1841,6 +1841,14 @@ Here, the form’s visible title will be “Customer Sales”, and when submitte
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=74s)
 
+## \_sa
+
+**Add "Select All" Option in Dropdowns**
+
+**Used in**: Fields
+
+The keyword adds a "Select All" option to form dropdown fields. This feature lets users quickly select or clear all options in a dropdown field.
+
 ## \_scs=style
 
 **Sorted Column Style**
