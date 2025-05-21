@@ -490,6 +490,38 @@ Video tutorial: none
 
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/barcodes/barcode-reading-automation/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/barcodes/barcode-reading-automation/)
 
+## \_bm
+
+**Add Bookmarks**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Enables page bookmarking functionality throughout your application. Users can bookmark their frequently visited pages by clicking the bookmark icon at the top-right corner of any page.
+
+When this keyword is added to any view of a page, a collection of bookmark buttons will appear at the bottom of that page, providing quick navigation to previously bookmarked pages.
+
+This keyword is disabled when the device is used in kiosk mode.
+
+Parameters:
+
+**all** (optional): if included, the bookmark buttons will be consistently displayed across all pages of the application.
+
+**top** (optional): if included, the bookmark buttons will be added at the top of the page, instead of the bottom as per default.
+
+Examples:
+
+`_bm`
+
+`_bm=all`
+
+`_bm=top`
+
+`_bm=[all, top], [ktlRoles, !Customer] `*(to be shown on all pages, at top, but not for customers)*
+
+Video tutorial: none
+
 ## \_cfv=colHeader, operator, refValue, textColor, backgroundColor, fontWeight, options
 
 **Colorize Field by Value**
@@ -1297,7 +1329,7 @@ Video Tutorial: none
 
 **Supported options**: None
 
-Add this to the main “controlling” view, and all other linked views will apply the same filtering pattern. The number of records per page, sort column+order and searched text will also apply, if the view allows it.
+Add this to the main “controlling” view, and all other linked views will apply the same filtering pattern. The number of records per page, sort column/order and searched text will also apply, if the view allows it.
 
 Note that the linked views don’t require their Filter feature to be enabled for this to work. This is useful if you want to save real-estate or prevent filtering on these views.
 
