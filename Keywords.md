@@ -14,7 +14,7 @@
 
 # About Keywords
 
-For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main of this GitHub project.
+For an introduction on what are KTL keywords, [see this section](https://github.com/cortexrd/Knack-Toolkit-Library#what-are-keywords) on the main page of this GitHub project.
 
 # Multiple Instances
 
@@ -282,6 +282,8 @@ If you wish to use that page but don’t want to use the auto-login process, you
 
 The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
+The accepted range is 5 to 86400 (24h).
+
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
 ## \_arh=[context, string], [include, fields], [exclude, fields], [expiry, delay]
@@ -294,7 +296,9 @@ The view will be refreshed periodically every “*n*” seconds. If omitted or i
 
 **Note**: this feature **uses API calls**. Keep an eye on your daily usage. One per call.
 
-This keyword can be used in a add and edit forms, as well as with grid and search views with inline editing enabled.
+This feature is used to keep track of specific record **creations**, **edits** and **deletions**.
+
+This keyword can be used in a add and edit forms, as well as with grid and search views with inline editing enabled. For deletions, a delete action must be added to the view as usual.
 
 When a form or inline edit is submitted, it will compare the “before and after” values of each field and will create a record containing all the changes. Those records are stored in a table called Record History, where they can be searched, filtered and exported at will.
 
@@ -355,6 +359,40 @@ Example:
 `_asf=5`
 
 Will wait 5 seconds before submitting the form.
+
+Video tutorial: none
+
+## \_ask=actionLinkText, questionText, yesOption, noOption
+
+**Ask for Confirmation**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, Parameter Groups
+
+When used in a grid or search view, will create a confirmation popup when an action link is clicked. Used to prevent undesirable accidental clicking.
+
+Multiple action links can be supported for a given view. For example, a grid could have two columns with action links: Disable and Delete, and both would have their own specific processing.
+
+Parameters:
+
+**actionLinkText** (optional): The action link text to be processed. It must be the cell text, not the header.
+
+**questionText** (optional): Default value is “Are you sure?”.
+
+**yesOption** and **noOption** (optional): The text to be shown on the confirmation buttons. By default, it will be Yes and No. The yesOption is always at left and the noOption at right in the popup.
+
+Example:
+
+`_ask`
+
+Will provide the default confirmation popup.
+
+`_ask=[Disable, Disable this item?, Confirm, Cancel], [Delete Record, Delete this record?, Sure, Geez... NO!]`
+
+Will provide two different implementation, one for each action link.
+
+**Testing Tip**: It is recommended that a dummy action link be created for testing this keyword’s setup. One of the simplest ways to do this is to create an action that sets a field to its own value, so it has no real effect.
 
 Video tutorial: none
 
@@ -518,7 +556,7 @@ Examples:
 
 `_bm=top`
 
-`_bm=[all, top], [ktlRoles, !Customer] `*(to be shown on all pages, at top, but not for customers)*
+`_bm=[all, top], [ktlRoles, !Customer] `\*(to be shown on all pages, at top, but not for customers)\*
 
 Video tutorial: none
 
@@ -854,7 +892,11 @@ Video tutorial: none
 
 Sets the initial number of rows in a Grid or Search view, allowing to go beyond the maximum value of 100 in the Builder.
 
-Can also be used to specify any arbitrary (non-standard) number or records, like 30 or 200 for example. Note that in such cases, the Records per Page dropdown will still show the standard value as set in the Builder, causing a visual discrepancy.
+Can also be used to specify any arbitrary (non-standard) number or records, like 30 or 200 for example.
+
+The accepted range is 1 to 2000.
+
+**Notes**: When displaying more than 1000 records, Knack will only consider the first 1000 records to calculate the summary.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1327s)
 
@@ -866,7 +908,9 @@ Can also be used to specify any arbitrary (non-standard) number or records, like
 
 **Supported options**: ktlRoles
 
-The table **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
+This feature works with grids and pivot tables.
+
+The view **must have a Date/Time field**, and the first one found from the left will be used. Six new fields will appear at the top of your table view: **From**, **To** and periods as **Monthly**, **Weekly**, and **Daily**. Depending on the active period, when you change From, the To field will automatically update itself accordingly, and the view will be filtered in real-time. On the other hand, if you change the To date, the From will not be affected, leaving you more flexibility. The focus is conveniently placed on the last field used so you can use the up/down arrows to scroll quickly through months and visualize data. This is also compatible with additional filter fields, provided that the AND operator is used. Once you have a filter that you like, it is also possible to save it as a [User Filter](#user-filters).
 
 [Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=717s)
 
@@ -1178,7 +1222,7 @@ Video tutorial: none
 
 ## \_ht
 
-**Hide view Title**
+**Hide View Title**
 
 **Used in**: Views
 
@@ -1202,7 +1246,7 @@ Moves the view away from screen but kept in DOM. Used to save real-estate, while
 
 ## \_int
 
-**Integer characters only**
+**Integer Characters Only**
 
 **Used in**: Fields
 
@@ -1214,7 +1258,7 @@ Will only allow entering numeric characters 0 to 9, even if the field type is sh
 
 ## \_ip
 
-**Enforce IP format**
+**Enforce IP Format**
 
 With automatic colons and hex char real-time validation (not yet implemented).
 
@@ -1222,7 +1266,7 @@ Video tutorial: none
 
 ## \_kb
 
-**Kiosk add Back button**
+**Kiosk add Back Button**
 
 **Used in**: Views
 
@@ -1250,7 +1294,7 @@ Video tutorial: none
 
 ## \_kd
 
-**Kiosk add Done button**
+**Kiosk add Done Button**
 
 **Used in**: Views
 
@@ -1270,9 +1314,21 @@ Triggers the Kiosk mode for that page. This only applies for any role other than
 
 Video tutorial: none
 
+## \_kn
+
+**Kiosk No Buttons**
+
+**Used in**: Views
+
+**Supported options**: None
+
+When Kiosk mode is enabled programmatically and we don’t want to see any buttons.
+
+Video tutorial: none
+
 ## \_kr
 
-**Kiosk add Refresh button**
+**Kiosk add Refresh Button**
 
 **Used in**: Views
 
