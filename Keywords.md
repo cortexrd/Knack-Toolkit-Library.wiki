@@ -370,13 +370,15 @@ Video tutorial: none
 
 **Supported options**: ktlRoles, Parameter Groups
 
-When used in a grid or search view, will create a confirmation popup when an action link is clicked. Used to prevent undesirable accidental clicking.
+When used in table or search views, creates confirmation popups before action links execute, preventing accidental clicks.
 
-Multiple action links can be supported for a given view. For example, a grid could have two columns with action links: Disable and Delete, and both would have their own specific processing.
+Supports multiple action links per view with individual customization. For example, a table with "Disable" and "Delete" action links can have unique confirmation messages and buttons for each.
+
+Using the keyword without parameters applies a default "Are you sure?" with Yes/No buttons confirmation to all action links in the view.
 
 Parameters:
 
-**actionLinkText**: The action link text to be processed. It must be the cell text, not the header.
+**actionLinkText** (optional): The action link text to be processed. It must be the cell text, not the header.
 
 **questionText** (optional): Default value is “Are you sure?”.
 
@@ -386,11 +388,11 @@ Example:
 
 `_ask`
 
-Will provide the default confirmation popup.
+Will apply the default confirmation popup, for all action links in the view.
 
 `_ask=[Disable, Disable this item?, Confirm, Cancel], [Delete Record, Delete this record?, Sure, Geez... NO!]`
 
-Will provide two different implementation, one for each action link.
+Will apply two different implementation, one for each action link.
 
 **Testing Tip**: It is recommended that a dummy action link be created for testing this keyword’s setup. One of the simplest ways to do this is to create an action that sets a field to its own value, so it has no real effect.
 
