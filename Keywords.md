@@ -376,7 +376,7 @@ Multiple action links can be supported for a given view. For example, a grid cou
 
 Parameters:
 
-**actionLinkText** (optional): The action link text to be processed. It must be the cell text, not the header.
+**actionLinkText**: The action link text to be processed. It must be the cell text, not the header.
 
 **questionText** (optional): Default value is “Are you sure?”.
 
