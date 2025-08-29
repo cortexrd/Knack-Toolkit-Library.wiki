@@ -282,7 +282,11 @@ If you wish to use that page but don’t want to use the auto-login process, you
 
 The view will be refreshed periodically every “*n*” seconds. If omitted or invalid parameter is given, the default is 60 seconds. It is possible to programmatically start/stop the process using the autoRefresh function.
 
-The accepted range is 5 to 86400 (24h).
+The accepted range is 60 seconds to 86400 seconds (24h).
+
+**Note:** Any value below 60 seconds will be capped at 60 to prevent excessive server load.
+
+Always try to choose the highest value possible that would be acceptable. In most cases, 60, 90 or 120+ second intervals provide perfectly adequate user experience while being much more server friendly.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
 
