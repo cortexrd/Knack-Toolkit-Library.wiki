@@ -2025,6 +2025,65 @@ The fix will be applied to the field across all views.
 
 Video tutorial: none
 
+## \_sfv=[field1, value1, value2...], [field2, value1, value2...]
+
+**Set Field Value**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, Parameter Groups, ktlRoles, ktlRefVal, ktlSummary
+
+When used in a form view, this keyword will automatically set values in specified fields. The values can be hard coded with explicit text but can also be fetched from another field/view in the page using the **ktlRefVal** universal selector. This can be useful to populate a dropdown connection from a text field.
+
+Parameters:
+
+**field** (required): The field name or ID to populate.
+
+**value1, value2...** (required): The values to set in the field.
+
+**ktlAll**: This special token can be used as a value with multiple choice field types (dropdowns and checkboxes) to select all available elements.
+
+**ktlRefVal**: This special token can be used as a value to fetch a field value from a details view elsewhere in the page. For examples, see the ktlRefVal section.
+
+Supported field types:
+
+-   All text and number fields
+-   Date/time fields
+-   Dropdowns (single and multi-selection)
+-   Checkboxes
+-   Radio buttons
+
+Notes:
+
+When setting up dropdown values, you have two options:
+
+1.  Use a label and its record ID using the syntax **label:recordId** for faster performance.
+2.  Use only the label, in which case it will trigger a slower sequential search for each value.
+
+Examples:
+
+\_sfv=Customer Name, John Doe
+
+Will set the short text field "Customer Name" field to "John Doe" when the form loads.
+
+\_sfv=[Status, Active], [Priority, High]
+
+Multiple groups example. Will set multiple choice fields - Status to "Active" and Priority to "High".
+
+\_sfv=[Invoice Status, Paid:666125f7b815e102cd67fbbc, Pending:666125f7b815e102cd67fc57, Late:666125f7b815e102cd67fc7a]
+
+Will set the Invoice Status dropdown to select the three specified options using their record IDs for faster performance. The record IDs can be found in the Builder and also in the app if a view allows it, by inspecting the HTML content.
+
+\_sfv=[Multi Choice Field], [ktlAll]
+
+Will select all available options in the Multi Choice Field dropdown or checkbox field.
+
+\_sfv=[Customer ID, ktlRefVal], [ktlRefVal, CID, Customer Details]
+
+Will copy the customer ID text from a details view to this form’s text input or dropdown.
+
+Video tutorial: none
+
 ## \_stc=numOfColumns, bgColor
 
 **Sticky Table Columns**
