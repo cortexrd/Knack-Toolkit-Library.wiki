@@ -25,7 +25,7 @@ This is the traditional mode that we're all used to, i.e. when all the code resi
 
 ### Pros
 
--   Easier and faster setup, no need to install anything to use the KTL, except the 5 lines of the [Loader](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL_Loader.js)
+-   Easier and faster setup, no need to install anything to use the KTL, except the 5 lines of the [Loader](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL_Loader.js) (BTW be sure you have the latest, since a fix has been added back in Nov 2024 and some of you still don’t have it)
 -   Other users can always see your changes
 -   You can evaluate your code on any device, not limited to your workstation
 
@@ -109,7 +109,7 @@ To download the KTL files from GitHub to your workstation, you will first need t
 
 “**Your root**” can be anything. For example, we use **C:\\code**.
 
-Next, you’ll need to go to [GitHub’s KTL repo](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/186) and download the 5 files that are in bold and followed by an asterisk.
+Next, you’ll need to go to [GitHub’s KTL repo](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/186) and download the 5 files that are followed by an asterisk.
 
 There are a few ways to achieve this, but the best way to do so is to install GitHub and “clone” the repository locally. You will find this under the green “\< \> Code” button at top right of this page.
 
