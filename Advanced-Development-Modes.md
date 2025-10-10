@@ -10,20 +10,30 @@ Traditionally, all your app code lives in the Builder's JavaScript and CSS panes
 
 ## Local
 
-In Local mode, it is now possible to load your JavaScript and CSS code at run-time directly from your hard drive instead of from the Builder.
+In Local mode, it is now possible to load your JavaScript and CSS code at run-time directly from your hard drive instead of from the Builder. This applies only to you, the developer, and no one else sees your changes. You can now relax and take your time to test anything new, without the fear of disrupting the system.
 
 This was initially created for coders. But with the advent of AI tools, if you don’t have coding experience but would like to give it a try, this is for you.
 
 ### Advantages
 
 1.  Instant changes: You can now edit your code with your favorite editor, save it and refresh the browser to see the changes immediately. Writing and testing code simply can’t get any faster
-2.  Teamwork: In Prod mode, only one developer at a time can edit the code. Local mode is designed to eliminate any potential conflicts because each developer works with his own local "sandbox" copy and only pulls external changes when desired
-3.  Simultaneous codebases: While you work on experimental code in Local mode, the Prod code from the Builder keeps running in the field. Yes, two different code revisions running at the same time without conflicting! Your users will not be affected and will not see your changes until you manually copy/paste/save your new code back to the Builder.
+2.  Simultaneous codebases: While you work on experimental code in Local mode, the Prod code from the Builder keeps running in the field. Yes, two different code revisions running at the same time without conflicting! Your users will not be affected and will not see your changes until you manually copy/paste/save your new code back to the Builder.
+3.  Teamwork: In Prod mode, only one developer at a time can edit the code. Local mode is designed to eliminate any potential conflicts because each developer works with his own local "sandbox" copy and only pulls external changes when desired
 4.  No more app copies: Creating copies of an app as a backup to develop and test new code is not required anymore. This can also cause your record limit to be exceeded.
 
 ### Requirements
 
-The Local mode requires the installation of free and open-source Node.JS runtime environment. It will be used to create a basic local file server that the Loader uses to fetch the KTL files and your app's code. The Builder's JavaScript pane only needs to contain the 5 lines of the Loader code. You can also leave the full Prod code there without conflict.
+The Local mode requires the installation of free, open-source Node.JS runtime environment. It’s used to create a basic local file server that the Loader uses to fetch the KTL files and your app's code.
+
+The Builder's JavaScript pane only needs to contain the 5 lines of the Loader code. You can also leave your existing code there without conflict.
+
+Be sure to place your code after the line:
+
+`//Your App-specific code goes here...`
+
+And before the last curly bracket.
+
+See this section for details: [Customizing Features · cortexrd/Knack-Toolkit-Library Wiki](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#the-ktl-configurator-app)
 
 ## Local Mode Setup
 
@@ -93,7 +103,7 @@ By default, the name of each folder and its 2 files are expected to match the **
 
 If ever you eventually need to modify that name, it is possible to do it by deleting this key in the local storage and hit refresh:
 
-xxxxxxx_yyyy**\_fileName**: current_name
+xxxxxxx_yyyy_fileName: current_name
 
 The x and y values will vary and are generated based on your app. It’s the **\_filename** token that should be searched for.
 
@@ -110,6 +120,8 @@ The x and y values will vary and are generated based on your app. It’s the **\
 Once you’ve mastered both modes, you’ll typically spend 95% of the time in Local Dev mode for its efficiency and speed, and 5% in Prod mode to show updates to your client.
 
 To switch modes, see this page: [Troubleshooting KTL and Switching Modes](https://github.com/cortexrd/Knack-Toolkit-Library/discussions/186)
+
+Ignore the **Dev** and **Beta** buttons, as these are only used by the maintainers to debug the KTL code.
 
 ## Customizing the KTL
 
