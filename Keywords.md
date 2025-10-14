@@ -288,7 +288,11 @@ The accepted range is 60 seconds to 86400 seconds (24h).
 
 Always try to choose the highest value possible that would be acceptable. In most cases, 60, 90 or 120+ second intervals provide perfectly adequate user experience while being much more server friendly.
 
-[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=258s)
+Video tutorials:
+
+<https://www.youtube.com/watch?v=uk6RZ1SJKEA>
+
+<https://www.youtube.com/watch?v=DSFx-HXMWRs>
 
 ## \_arh=[context, string], [include, fields], [exclude, fields], [expiry, delay]
 
@@ -344,7 +348,15 @@ Setup Instructions:
 
 See the Advanced Keywords Setup page: [\_arh - Add Record History](#_arh---add-record-history).
 
-Video tutorial: none
+Video tutorials:
+
+<https://www.youtube.com/watch?v=pVe66GOuPvA>
+
+<https://www.youtube.com/watch?v=VeNsKJKt3GM>
+
+<https://www.youtube.com/watch?v=jQqKRpKGXqo>
+
+<https://www.youtube.com/watch?v=EcDMEsCEYuo>
 
 ## \_asf=delaySeconds
 
@@ -710,7 +722,7 @@ Will flash the headers of all tables on the page.
 
 Will remove the *.is-small* class in view_206, if logged-in user has the Sales role.
 
-Video tutorial: none
+Video tutorial: <https://www.youtube.com/watch?v=1nsxr_HNZLw>
 
 ## \_cmr=viewsToRefresh
 
@@ -741,7 +753,7 @@ Example:
 
 `_cmr=view_123, My View Title`
 
-Video tutorial: none
+Video tutorial: <https://www.youtube.com/watch?v=FZ1Wk-UeY04>
 
 ## \_copy
 
@@ -1101,7 +1113,7 @@ When used with grids, search or pivot tables, the headers will match the alignme
 
 To hide a grid’s columns, based on the header’s exact text. The columns are only hidden but still exist in DOM. The visibility can be reversed on the fly with a bit of extra code. Hiding a column is useful to save real-estate or hide its data, while maintaining API calls capability or allow filtering on all fields.
 
-[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=289s)
+Video tutorial: <https://www.youtube.com/watch?v=QsA1sQIDksY&pp=0gcJCfwJAYcqIYzv>
 
 ## \_hf=field1, field2…
 
@@ -1224,7 +1236,11 @@ Will open the page with the view expanded by default and a scroll delay of 1.5 s
 
 Will open the page with the view collapsed by default and a scroll delay of half a second.
 
-Video tutorial: none
+Video tutorials:
+
+<https://www.youtube.com/watch?v=4Sx5CRcS5M0>
+
+<https://www.youtube.com/watch?v=fDOiPihGnnQ>
 
 ## \_ht
 
@@ -1395,9 +1411,9 @@ Add this to the main “controlling” view, and all other linked views will app
 
 Note that the linked views don’t require their Filter feature to be enabled for this to work. This is useful if you want to save real-estate or prevent filtering on these views.
 
-[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1093s)
-
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#ktl-demo-page/linked-filters3/](https://ctrnd.knack.com/ktl-tutorials#ktl-demo-page/linked-filters3/)
+
+Video tutorial: <https://www.youtube.com/watch?v=gJsJubP7Zfk>
 
 ## \_ls=view1, view2…
 
@@ -1413,7 +1429,7 @@ Note that the linked views don’t require their Search feature to be enabled fo
 
 Supported view type: Grid.
 
-Video Tutorial: none
+Video Tutorial: <https://www.youtube.com/watch?v=QuILfxpmNbs>
 
 ## \_lub and \_lud
 
@@ -1694,7 +1710,7 @@ showNotification: can set to false to hide the popup progress message.
 
 To override the app-wide default colors and behavior, see quickToggleParams for details in the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Defaults.js) file.
 
-[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1247s)
+Video tutorial: <https://www.youtube.com/watch?v=MOP5FTUV7ek>
 
 ## \_rc=colHeader1, colHeader2
 
@@ -1708,7 +1724,9 @@ To delete de columns based on the header’s exact text. This will delete them f
 
 This option is “somewhat” a bit more secure than \_hc since it’s not as easy to peek at data from the browser’s console. Though someone could intercept the data *before* it’s been removed, i.e. while it’s being sent by the server, so keep this in mind.
 
-[Video tutorial](https://www.youtube.com/watch?v=b3UbaOwRA80&t=433s)
+Video tutorial: <https://www.youtube.com/watch?v=QsA1sQIDksY&pp=0gcJCfwJAYcqIYzv>
+
+(same principle as \_hc)
 
 ## \_rcm=delayToRemove
 
@@ -1863,7 +1881,7 @@ Example:
 
 Will modify the Sales field by removing the 50% and 75% options, leaving others like 15% and 25% still available.
 
-Video tutorial: none
+Video tutorial: <https://www.youtube.com/watch?v=PbSzjldJYqc>
 
 ## \_rv
 
@@ -2100,7 +2118,7 @@ Examples:
 
 `_stc=3, // will stick the first 3 columns and apply the default background-color`
 
-Video tutorial: none
+Video tutorial: <https://www.youtube.com/watch?v=4Sx5CRcS5M0>
 
 ## \_sth=numOfRecords, viewHeight
 
@@ -2118,7 +2136,11 @@ Examples:
 
 `_sth=3, 300 // will stick the header if grid has more than 3 records and add a height of 300px`
 
-Video tutorial: none
+Video tutorials:
+
+<https://www.youtube.com/watch?v=4Sx5CRcS5M0>
+
+<https://www.youtube.com/watch?v=fDOiPihGnnQ>
 
 ## \_style
 
@@ -2220,7 +2242,11 @@ Will show: 2024-06-30 20:20:45
 
 Will show: 06/30/2024 16:20
 
-[Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=220s)
+Video tutorials:
+
+<https://www.youtube.com/watch?v=uk6RZ1SJKEA>
+
+<https://www.youtube.com/watch?v=DSFx-HXMWRs>
 
 ## \_ttip=parameters depend on context
 
@@ -2433,7 +2459,7 @@ Setup Instructions:
 
 See the Advanced Keywords Setup page: [\_vrh - View Record History](#_vrh---view-record-history).
 
-Video tutorial: none
+Video tutorial: see [\_arh](#_arhcontext-string-include-fields-exclude-fields-expiry-delay)
 
 ## \_yourOwnKeywords
 

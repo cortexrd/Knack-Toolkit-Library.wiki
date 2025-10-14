@@ -233,6 +233,8 @@ Each active filter will not only remember its filter parameters, but also the co
 
 The User Filters feature is enabled by default, but you can disable it by setting the userFilters flag to false in the ktl.core.setCfg function.
 
+Video tutorials: <https://www.youtube.com/watch?v=q68TCrgqx0E>
+
 ### Public Filters
 
 If you are annoyed by the limitations of **Filter menus** that only have one field and without AND/OR operators, then you will find Public Filters very useful. They are the same as User Filters but created by special users, yet visible to everyone.
@@ -301,6 +303,9 @@ If you realize you’ve made an error, the process can be interrupted (but not u
 
 Once you’ve completed the first Bulk Edit operation, a new button will show up labeled “Reuse Last Source”. As its name implies, it allows applying successive Bulk Edits with the same data, over and over. Just select a new set of records with the left checkboxes and click the button. Note that the header checkboxes are not relevant and will be ignored in this case. The last data source tied to the button will remain in memory as long as the page is not refreshed. You can navigate back and forth to any pages to see something, come back to the original page and reuse that same data again. Also, as a reminder of the last operation, it is possible to peek at the data source by doing Ctrl+Click on the button.
 
+Video tutorial:  
+<https://www.youtube.com/watch?v=bwMuOtBv6_E>
+
 ### Bulk Copy
 
 This allows the creation of a desired number of records based on a source record and specified fields. To use this feature, you must:
@@ -335,6 +340,10 @@ You will see two buttons appear:
 -   **Delete All**: Is enabled when "Add filters" is used. The checkboxes are ignored, and the process will keep deleting records until none is left, flipping through pages automatically.
 
 If you realize you’ve made an error, the process can be interrupted (but not undone) at any time by pressing F5 to reload the page.
+
+Video tutorial:
+
+<https://www.youtube.com/watch?v=gC0Nuoh4Dk4>
 
 ### Bulk Action
 

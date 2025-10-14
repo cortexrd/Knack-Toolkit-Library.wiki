@@ -2,6 +2,12 @@
 
 **Note**: For a quick start on customizing features, [see the KTL_Configurator section here](#the-ktl-configurator-app).
 
+Here are some great video tutorials from Carl Holmes showing how to get started:
+
+<https://www.youtube.com/watch?v=2_vVcIhdRlo>
+
+<https://www.youtube.com/watch?v=R50bsGDAeOQ>
+
 It is possible to control the KTL’s behavior to match your needs. For example, you may want to disable a feature, modify the default colors, or respond to an event that the KTL has generated for your App.
 
 The process is done using two mechanisms: **setups** and **callbacks**.
