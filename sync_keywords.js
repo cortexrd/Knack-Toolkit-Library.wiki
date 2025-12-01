@@ -116,6 +116,7 @@ function extractKeywords() {
                 let demoUrl = null;
                 let videoUrls = [];
 
+                let inVideoSection = false;
                 for (let j = i + 1; j < lines.length; j++) {
                     const nextLine = lines[j].trim();
 
@@ -127,14 +128,41 @@ function extractKeywords() {
                         demoUrl = extractUrl(nextLine);
                     }
 
-                    // Check for Video link
-                    if (nextLine.match(/^Video tutorial(s)?:/i) || nextLine.match(/^\[.*\]\(.*youtube\.com.*\)/)) {
+                    // Check if we're entering video section
+                    if (nextLine.match(/^Video tutorial(s)?:/i)) {
+                        inVideoSection = true;
+                        // Try to extract URL from same line (e.g., "Video tutorial: [link](url)")
                         const videoUrl = extractUrl(nextLine);
                         if (videoUrl && !nextLine.toLowerCase().includes('none')) {
                             videoUrls.push(videoUrl);
                         }
+                        continue;
+                    }
+
+                    // If in video section, collect video URLs until we hit a non-URL line
+                    if (inVideoSection) {
+                        // Check if line contains a URL
+                        const videoUrl = extractUrl(nextLine);
+                        if (videoUrl) {
+                            videoUrls.push(videoUrl);
+                        } else if (nextLine && !nextLine.match(/^$/)) {
+                            // Non-empty, non-URL line - exit video section
+                            inVideoSection = false;
+                        }
+                    }
+
+                    // Also check for standalone markdown video links
+                    if (!inVideoSection && nextLine.match(/^\[.*\]\(.*youtube\.com.*\)/)) {
+                        const videoUrl = extractUrl(nextLine);
+                        if (videoUrl) {
+                            videoUrls.push(videoUrl);
+                        }
                     }
                 }
+
+                // Split videos: first video goes to field_63, rest go to Other Info
+                const firstVideoUrl = videoUrls.length > 0 ? videoUrls[0] : null;
+                const extraVideoUrls = videoUrls.length > 1 ? videoUrls.slice(1) : null;
 
                 // Expand compound keywords (e.g., "_afs/g" -> ["_afs", "_afsg"])
                 const expandedKeywords = [];
@@ -164,7 +192,8 @@ function extractKeywords() {
                         url,
                         fullHeading: heading,
                         demoUrl,
-                        videoUrls: videoUrls.length > 0 ? videoUrls.join('\n') : null
+                        firstVideoUrl,
+                        extraVideoUrls
                     });
                 });
             }
@@ -304,7 +333,8 @@ async function syncKeywords() {
             keywordMap.set(kw.keyword, {
                 url: kw.url,
                 demoUrl: kw.demoUrl,
-                videoUrls: kw.videoUrls
+                firstVideoUrl: kw.firstVideoUrl,
+                extraVideoUrls: kw.extraVideoUrls
             });
         });
 
@@ -339,11 +369,21 @@ async function syncKeywords() {
             console.log(`Processing ${recordsToProcess.length} records that match test keywords\n`);
         }
 
+        // Helper function to extract URL from HTML link or return as-is
+        function extractUrlFromHtml(value) {
+            if (!value) return null;
+            // Check if value is HTML formatted: <a href="url">text</a>
+            const htmlMatch = value.match(/<a[^>]+href=["']([^"']+)["'][^>]*>/i);
+            if (htmlMatch) return htmlMatch[1];
+            return value;
+        }
+
         for (const record of recordsToProcess) {
             const keywordName = record[config.KNACK_FIELD_KEYWORD];
-            const currentDocUrl = record[config.KNACK_FIELD_DOC_URL];
-            const currentDemoUrl = record[config.KNACK_FIELD_DEMO_URL];
-            const currentVideoUrls = record[config.KNACK_FIELD_VIDEO_URL];
+            const currentDocUrl = extractUrlFromHtml(record[config.KNACK_FIELD_DOC_URL]);
+            const currentDemoUrl = extractUrlFromHtml(record[config.KNACK_FIELD_DEMO_URL]);
+            const currentVideoUrl = extractUrlFromHtml(record[config.KNACK_FIELD_VIDEO_URL]);
+            const currentOtherInfo = record[config.KNACK_FIELD_OTHER_INFO_URL] || '';
 
             if (!keywordName) {
                 console.log(`⚠ Skipping record ${record.id} - no keyword name`);
@@ -359,14 +399,46 @@ async function syncKeywords() {
                 continue;
             }
 
+            // Prepare Other Info update: preserve existing text and append/update extra videos
+            let newOtherInfo = currentOtherInfo;
+            if (keywordData.extraVideoUrls && keywordData.extraVideoUrls.length > 0) {
+                // Check if "Other videos:" section already exists
+                const otherVideosMatch = currentOtherInfo.match(/^([\s\S]*?)(?:Other videos:\n([\s\S]*?))?$/);
+
+                if (otherVideosMatch) {
+                    const textBeforeVideos = otherVideosMatch[1] ? otherVideosMatch[1].trimEnd() : '';
+                    const existingVideos = otherVideosMatch[2] ? otherVideosMatch[2].trim().split('\n').filter(line => line.trim()) : [];
+                    const newVideos = keywordData.extraVideoUrls;
+
+                    // Compare existing videos with new videos
+                    const videosChanged = existingVideos.length !== newVideos.length ||
+                                         !existingVideos.every((video, index) => video === newVideos[index]);
+
+                    if (videosChanged) {
+                        // Rebuild Other Info with updated video list
+                        const videoLinks = newVideos.join('\n');
+                        if (textBeforeVideos) {
+                            newOtherInfo = textBeforeVideos + '\n\nOther videos:\n' + videoLinks;
+                        } else {
+                            newOtherInfo = 'Other videos:\n' + videoLinks;
+                        }
+                    }
+                }
+            } else if (currentOtherInfo.includes('Other videos:')) {
+                // Remove "Other videos:" section if there are no extra videos
+                const textBeforeVideos = currentOtherInfo.split('Other videos:')[0].trimEnd();
+                newOtherInfo = textBeforeVideos;
+            }
+
             // Check what needs updating
             const needsUpdate = {
                 doc: currentDocUrl !== keywordData.url,
                 demo: currentDemoUrl !== keywordData.demoUrl,
-                video: currentVideoUrls !== keywordData.videoUrls
+                video: currentVideoUrl !== keywordData.firstVideoUrl,
+                otherInfo: newOtherInfo !== currentOtherInfo
             };
 
-            const anyNeedsUpdate = needsUpdate.doc || needsUpdate.demo || needsUpdate.video;
+            const anyNeedsUpdate = needsUpdate.doc || needsUpdate.demo || needsUpdate.video || needsUpdate.otherInfo;
 
             if (anyNeedsUpdate) {
                 console.log(`📝 Updating "${keywordName}":`);
@@ -386,8 +458,14 @@ async function syncKeywords() {
 
                 if (needsUpdate.video) {
                     console.log(`  Video:`);
-                    console.log(`    Old: ${currentVideoUrls || '(empty)'}`);
-                    console.log(`    New: ${keywordData.videoUrls || '(empty)'}`);
+                    console.log(`    Old: ${currentVideoUrl || '(empty)'}`);
+                    console.log(`    New: ${keywordData.firstVideoUrl || '(empty)'}`);
+                }
+
+                if (needsUpdate.otherInfo) {
+                    console.log(`  Other Info:`);
+                    console.log(`    Old: ${currentOtherInfo ? currentOtherInfo.substring(0, 60) + '...' : '(empty)'}`);
+                    console.log(`    New: ${newOtherInfo ? newOtherInfo.substring(0, 60) + '...' : '(empty)'}`);
                 }
 
                 if (TEST_MODE) {
@@ -397,7 +475,8 @@ async function syncKeywords() {
                 const updateData = {};
                 if (needsUpdate.doc) updateData[config.KNACK_FIELD_DOC_URL] = keywordData.url;
                 if (needsUpdate.demo) updateData[config.KNACK_FIELD_DEMO_URL] = keywordData.demoUrl || '';
-                if (needsUpdate.video) updateData[config.KNACK_FIELD_VIDEO_URL] = keywordData.videoUrls || '';
+                if (needsUpdate.video) updateData[config.KNACK_FIELD_VIDEO_URL] = keywordData.firstVideoUrl || '';
+                if (needsUpdate.otherInfo) updateData[config.KNACK_FIELD_OTHER_INFO_URL] = newOtherInfo;
 
                 try {
                     await updateRecord(token, record.id, updateData);
