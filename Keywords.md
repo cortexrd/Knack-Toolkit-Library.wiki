@@ -242,7 +242,7 @@ The "Auto-Fill and Submit" (_afs) and "AFS - Generate QR" (_afsg) feature introd
 
 Setup Instructions:
 
-See the Advanced Keywords Setup page: [\_afs/g - Auto-Fill and Submit / Generate QR](#_afsg---auto-fill-and-submit--generate-qr)
+See the Advanced Keywords Setup page: [\_afs and \_afsg - Auto-Fill and Submit / Generate QR](#_afs-and-_afsg---auto-fill-and-submit--generate-qr)
 
 Video tutorial: none
 
@@ -2564,7 +2564,7 @@ Add/edit forms are supported, as well as grid and search views with inline editi
 
 To view the records’ history, you need to set-up the \_vrh keyword.
 
-## \_afs/g - Auto-Fill and Submit / Generate QR
+## \_afs and \_afsg - Auto-Fill and Submit / Generate QR
 
 This feature is actually two-fold:
 
