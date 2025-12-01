@@ -230,9 +230,9 @@ You may also click the X to delete an unwanted entry.
 
 Video tutorial: none
 
-## \_afs/g
+## \_afs
 
-**Auto-Fill and Submit / Generate QR**
+**Auto-Fill and Submit**
 
 **Used in**: Views
 
@@ -247,6 +247,14 @@ See the Advanced Keywords Setup page: [\_afs/g - Auto-Fill and Submit / Generate
 Video tutorial: none
 
 Demo: [https://ctrnd.knack.com/ktl-tutorials\#auto-fill-and-submit-qr-generator/](https://ctrnd.knack.com/ktl-tutorials#auto-fill-and-submit-qr-generator/)
+
+## \_afsg
+
+**Auto-Fill and Submit / Generate QR**
+
+Complement feature to \_afs.
+
+See above for details and implementation.
 
 ## \_al
 
