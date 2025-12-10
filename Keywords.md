@@ -1758,6 +1758,28 @@ Zero means instant suppression of the message, i.e. never visible.
 
 Video tutorial: none
 
+## \_rcp
+
+**Remove Connection Picker**
+
+**Used in**: Fields
+
+**Supported options**: None
+
+Used in connection fields to remove the dropdown picker interface while still allowing the field to function. This prevents users from browsing through all available records in the connected table, enforcing data privacy while maintaining field functionality.
+
+When this keyword is applied, users must enter the exact value to populate the field, typically through barcode scanning or manual entry. The field still validates against the connection, but does not expose the list of available records through the dropdown.
+
+This is particularly useful in scenarios where:
+- Connection field records contain sensitive or private information
+- Users should only access specific records they already know about
+- Barcode scanning workflows are used to populate the field
+- You want to prevent users from browsing through all connected records
+
+The keyword completely disables the search functionality and removes the dropdown interface from the connection picker.
+
+Video tutorial: none
+
 ## \_rdclk=srcColumn, dstColumn
 
 **Redirect Click**
