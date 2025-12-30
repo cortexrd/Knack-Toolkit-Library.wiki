@@ -1212,7 +1212,7 @@ Will flash the record for 2 seconds at 500ms rate, with a purple outline, an ind
 
 Video tutorial: none
 
-## \_hsv=openCloseDelay, defaultOpened
+## \_hsv=[openCloseDelay, defaultOpened], [save, false]
 
 **Hide/Show View**
 
@@ -1222,27 +1222,42 @@ Video tutorial: none
 
 When added to any view, will make the view vertically collapsible.
 
-The view’s header will be converted to a tab with an arrow. The tab can be clicked to hide or show that view using a smooth up/down scroll.
+The view's header will be converted to a tab with an arrow. The tab can be clicked to hide or show that view using a smooth up/down scroll. A "Shrink" link is also added at the bottom of the content for convenience.
 
-Parameters:
+Parameters are organized in groups:
 
-**openCloseDelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
+**Group 1** (optional): `[openCloseDelay, defaultOpened]`
 
-**defaultOpened: Defines the initial opened or closed view state.** Opened: true, closed: false.
+- **openCloseDelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
+- **defaultOpened**: Defines the initial opened or closed view state. `true`=opened, `false`=collapsed. If omitted, the view is collapsed by default.
+
+**Group 2** (optional): `[save, false]`
+
+- By default, the view's open/closed state is remembered and persists across page navigations. Adding `[save, false]` disables this behavior, so the view always resets to its default state when the page loads.
+
+**Event:**
+
+When a view is expanded, the KTL triggers a custom event that you can listen for:
+
+```javascript
+$(document).on('KTL.hideShowView.Opened', function(e, data) {
+    console.log('View opened:', data.viewId);
+});
+```
 
 Examples:
 
 `_hsv`
 
-Will open the page with the view expanded by default and a scroll delay of half a second.
+Will open the page with the view collapsed by default and a scroll delay of half a second.
 
 `_hsv=1500, true`
 
 Will open the page with the view expanded by default and a scroll delay of 1.5 seconds.
 
-`_hsv=, false`
+`_hsv=[500, true], [save, false]`
 
-Will open the page with the view collapsed by default and a scroll delay of half a second.
+Will open the page with the view expanded by default, a scroll delay of half a second, and state persistence disabled (always opens expanded on page load).
 
 Video tutorials:
 
