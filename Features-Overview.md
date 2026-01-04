@@ -193,7 +193,7 @@ Provides scene-related features.
 -   **idleWatchDogTimeout**: The idle callback to your app, typically for reloading the page or logging out the user.
 -   **findViewWithTitle**: Searches through each view in the current scene and returns the first view ID containing specific text in its title, with optional exact match.
 -   **scrollToTop**: Scrolls the page all the way up.
--   **addVersionInfo**: Adds a version info bar that shows the app and the KTL version numbers on the page. It is possible to customize the position, visiblity and which roles can see it by copying the ktl.core.setCfg function in the KTL_Customization.js file, and setting the variables under versionInfo object. The version info bar is used to trigger a popup with useful Developer on-the-fly features. This popup can also be used by other roles, by entering the PIN setup by devOptionsPin.
+-   **addVersionInfo**: Adds a version info bar that shows the app and the KTL version numbers on the page. It is possible to customize the position, visiblity and which roles can see it using the **KTL Configurator** and setting the variables under versionInfo object. The version info bar is used to trigger a popup with useful Developer on-the-fly features. This popup can also be used by other roles, by entering the PIN setup by devOptionsPin.
 -   **isiFrameWnd**: returns whether the window is the top-level app, or the hidden child utility page called iFrameWnd.
 -   **onSceneRender**: Callback to your app's handler of a “knack-scene-render.any” event.
 
@@ -303,7 +303,7 @@ If you realize you’ve made an error, the process can be interrupted (but not u
 
 Once you’ve completed the first Bulk Edit operation, a new button will show up labeled “Reuse Last Source”. As its name implies, it allows applying successive Bulk Edits with the same data, over and over. Just select a new set of records with the left checkboxes and click the button. Note that the header checkboxes are not relevant and will be ignored in this case. The last data source tied to the button will remain in memory as long as the page is not refreshed. You can navigate back and forth to any pages to see something, come back to the original page and reuse that same data again. Also, as a reminder of the last operation, it is possible to peek at the data source by doing Ctrl+Click on the button.
 
-Video tutorial:  
+Video tutorial:
 <https://www.youtube.com/watch?v=bwMuOtBv6_E>
 
 ### Bulk Copy

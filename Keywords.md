@@ -1523,6 +1523,30 @@ Can be used in conjunction with the \_qt feature to use its colors.
 
 [Video tutorial](https://www.youtube.com/watch?v=fHZyqwJ7FPw&t=1353s)
 
+## \_mmb=destViewTitle, location, alignment
+
+**Move Menu Buttons**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles
+
+Moves the buttons from a menu view to another view's title bar or submit row. This is useful to integrate menu buttons seamlessly into an existing view layout instead of having them in a separate menu view.
+
+**Parameters:**
+
+1. **destViewTitle** (required): The title of the destination view where the buttons will be moved.
+2. **location** (optional): Where to place the buttons in the destination view. Options are `title` (default) or `submit`.
+3. **alignment** (optional): The alignment of the buttons. Options are `right` (default) or `left`.
+
+Examples:
+
+`_mmb=Customer Details` - Moves the menu buttons to the title bar of the "Customer Details" view, aligned right.
+
+`_mmb=Order Form, submit, left` - Moves the menu buttons to the submit row of the "Order Form" view, aligned left.
+
+Video tutorial: none
+
 ## \_nf=field_x, field_y, field_z
 
 **No Filtering**
@@ -1545,7 +1569,7 @@ Supported view types are grids and lists.
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: Multiple Instances, ktlRoles
 
 Disables inline editing on columns with specified headers. If no parameter is supplied, it will apply to the whole table. Disables inline editing for the user, even if enabled in the Builder. Enabling inline editing in grids or search views is not always desirable at the user interface. This provides a solution.
 
@@ -1869,8 +1893,12 @@ Applicable field types include:
 -   Single and Multiple Selection dropdowns
 -   Date/Time
 -   Signature
+-   Image
+-   File
 
-On the specified fields, the required value will be enforced by applying a pink background color to each field where the value is empty, and also by disabling the form’s Submit button when at least one field is empty.
+On the specified fields, the required value will be enforced by applying a pink background color to each field where the value is empty, and also by disabling the form's Submit button when at least one field is empty.
+
+The pink highlighting can be disabled globally using the **highlightEmptyFields** flag in the KTL configuration. When set to `false`, required fields will still be validated but without the pink visual feedback.
 
 The ktlCond option supports Details views.
 
@@ -1916,7 +1944,7 @@ Applicable field types include:
 
 -   Multiple Choices
 -   Booleans (such as Checkboxes, Radio Buttons, and Yes/No selections)
--   Single and Multiple Selection dropdowns with fewer than 500 entries.
+-   Single and Multiple Selection dropdowns.
 
 To the specified field, it will remove the listed options.
 
@@ -2193,9 +2221,11 @@ Video tutorials:
 
 **Used in**: Views
 
-**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget
+**Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlTarget, ktlCond
 
 To add a style to a view, page or a jQuery selector. This will **merge** your new style to any existing style. Can be used with the ktlTarget option.
+
+When using ktlCond, the style is only applied when the condition is satisfied.
 
 The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
 

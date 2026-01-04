@@ -51,13 +51,31 @@ These are the 5 lines from this file: [KTL_Loader.js](https://github.com/cortexr
 
 ### The KTL setups/callbacks
 
-You will copy the contents of the [KTL_Customization.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/KTL_Customization.js) file below the Loader.
+For plenty of examples of now to use setups and callbacks, you are invited to browse trough the [KTL_Defaults.js](https://github.com/cortexrd/Knack-Toolkit-Library/blob/dev/KTL_Defaults.js) file.
 
-This is a startup “template” with a few feature flags and the KTL’s entry point, the **ktlReady** function.
+See these functions for callbacks:
 
-The number of lines contained will grow over time as you need more customizations.
+**onSceneRender(event, scene, appInfo)** - Called on every scene render (equivalent to `knack-scene-render.any`). Use this to add custom logic that runs when any page loads, such as adding version info or calling autoFocus().
 
-This is where you can disable features, for example. More on this below.
+**autoFocus()** - Positions the cursor at a convenient input field for data entry. You can customize which fields get priority by adding field IDs to the `autoFocusFields` array.
+
+**processViewKeywords(view, keywords, data)** - Called for each view after KTL processes its built-in keywords. Use this to implement your own custom app-specific keywords (must start with underscore `_`).
+
+**idleWatchDogTimeout()** - Called when no user activity is detected for the configured delay. Use for auto-logout or session management.
+
+**spinnerWatchDogTimeout()** - Called when the spinner runs longer than expected. Default behavior reloads the page.
+
+**onKeyPressed(e)** - Called on keypress events. Use for custom keyboard shortcuts.
+
+**onInlineEditPopup(viewId, fieldId, e)** - Called when an inline edit popup opens. Use to customize the popup appearance.
+
+**onFieldValueChanged({viewId, fieldId, recId, text, e})** - Called when a field value changes. Use for dependent field logic.
+
+**isKiosk()** - Return true/false to indicate if the app is running in kiosk mode.
+
+**allowShowPrefs()** - Return an object with flags to control which developer preferences are visible.
+
+
 
 ### Your App-specific code
 
@@ -267,6 +285,8 @@ These are the “top-level” switches and are used to quickly turn on or off an
 **Remember Me**: When a login screen is displayed, will turn on the “Remember me” checkbox. This will allow your login to expire after 2 weeks instead of 2 days.
 
 **Form Pre-Validation**: Will enforce form pre-validation and pre-emptively disable the Submit button in real-time, indicating an issue that must be resolved before submitting. For each field not in compliance, their background color will become pink. This is notably used by the Enforce Numeric feature and other user-defined criteria.
+
+**Highlight Empty Fields**: When enabled (default), required fields that are empty will be highlighted with a pink background color. When disabled, required fields will still be validated and the Submit button will be disabled, but without the pink visual feedback. This is useful for users who prefer a traditional form appearance while still enforcing validation.
 
 **Spinner Watch Dog**: When enabled, a timeout will occur if the spinner is detected beyond a certain amount of time specified by “Spinner Watchdog Delay” (see below). After that delay expires, the default behavior is to reload the page. This can be overridden with your own code with the spinnerWatchDogTimeout function.
 
