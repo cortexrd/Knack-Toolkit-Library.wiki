@@ -886,6 +886,32 @@ Parameters:
 
 Video tutorial: none
 
+## \_df=field1, field2...
+
+**Disable Field**
+
+**Used in**: Fields, Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+Disables specific fields in a form, making them read-only. Can be used in the field's description or in the view's title/description.
+
+When used in a field's description, the keyword will disable that field across all views.
+
+When used in a view's title or description, specify the fields to disable as parameters. Fields can be referenced by field ID (e.g., `field_123`) or by field label.
+
+Examples:
+
+`_df` - (in field description) Disables the field where the keyword is placed.
+
+`_df=field_123, field_456` - Disables fields by ID.
+
+`_df=Email, Phone Number` - Disables fields by label.
+
+`_df=field_123[ktlRoles, Admin]` - Disables field only for Admin role.
+
+Video tutorial: none
+
 ## \_dl
 
 **Disable Links**
@@ -1418,7 +1444,27 @@ Example:
 
 `_lbl=[About you], [tdl]`
 
-Will display “Tell us more about you” in form views only, and display “About you” in grids, lists and details views.
+Will display "Tell us more about you" in form views only, and display "About you" in grids, lists and details views.
+
+### Text Markup Replacements
+
+The label text supports simple markup tokens that get converted to HTML:
+
+| Token | Converts to | Description |
+|-------|-------------|-------------|
+| `{br}` | `<br>` | Line break |
+| `{strong}` / `{/strong}` | `<strong>` | Bold text |
+| `{em}` / `{/em}` | `<em>` | Italic text |
+| `{hr}` | `<hr>` | Horizontal rule |
+| `{ul}` / `{/ul}` | `<ul>` | Unordered list |
+| `{ol}` / `{/ol}` | `<ol>` | Ordered list |
+| `{li}` / `{/li}` | `<li>` | List item |
+
+Example with markup:
+
+`_lbl=[Product{br}{strong}Details{/strong}], [f]`
+
+This renders as "Product" on one line, followed by "**Details**" in bold on the next line.
 
 Video Tutorial: none
 
@@ -2215,6 +2261,35 @@ Video tutorials:
 
 <https://www.youtube.com/watch?v=fDOiPihGnnQ>
 
+## \_string=[field1], [literal text], [field2], [ktlTarget, selector]
+
+**String Generator**
+
+**Used in**: Views
+
+**Supported options**: ktlRoles, ktlTarget (required)
+
+Generates a string by concatenating field values and literal text, then places the result in a target element. This is useful for creating dynamic titles or labels based on record data.
+
+Each parameter group (in square brackets) can be:
+- A field ID (e.g., `field_123`)
+- A field label (e.g., `Project Name`)
+- Literal text (e.g., ` - ` for a separator)
+
+The `ktlTarget` option is required and specifies where the generated string will be placed.
+
+Examples:
+
+`_string=[Project #], [ - ], [Project Name], [ktlTarget, $(\`#${viewId} .kn-title\`)]`
+
+This concatenates "Project #" field value, a dash separator, and "Project Name" field value, then places the result in the view's title.
+
+`_string=[First Name], [ ], [Last Name], [ktlTarget, $('.customer-name')]`
+
+Concatenates first and last name with a space, placing result in elements with class "customer-name".
+
+Video tutorial: none
+
 ## \_style
 
 **Apply Style to an element**
@@ -2227,7 +2302,7 @@ To add a style to a view, page or a jQuery selector. This will **merge** your ne
 
 When using ktlCond, the style is only applied when the condition is satisfied.
 
-The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
+The parameter's style syntax is exactly as typically viewed in style tab of the console's view, when looking at the HTML element.
 
 Example:
 
