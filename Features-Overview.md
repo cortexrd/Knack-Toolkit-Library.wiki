@@ -227,7 +227,7 @@ The Edit form is not supported as it would cause confusion as for distinguishing
 
 ### Usage
 
-When "Add filters" is used in grids and reports, it is possible to save each one you create to a named button by clicking on the yellow diskette save icon. The [X] icon with a pink color is to remove the active filter and see all records. Your filters are saved in localStorage but can be saved/restored to/from Knack for backup or migration to other devices, provided some additional setup. See the [User Filters setup procedure](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-filters).
+When "Add filters" is used in grids and reports, it is possible to save each one you create to a named button by clicking on the yellow diskette save icon. The [X] icon with a pink color is to remove the active filter and see all records. Your filters are saved in localStorage and automatically included in User Prefs sync for backup and cross-device/browser transfer. To sync filters to another device, simply refresh your browser to pull the latest User Prefs. **Note**: Cross-device sync requires the [User Preferences setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-preferences-page).
 
 Each active filter will not only remember its filter parameters, but also the column selected for sorting, the sort order, and the searched text. You can rename and delete buttons at will, and you can also drag and drop the buttons to re-order them at your convenience. The button colors will have matching variations based on the app's header color. Each view remembers the last active filter when you go back to its page.
 

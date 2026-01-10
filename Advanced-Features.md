@@ -38,9 +38,17 @@ Have you ever wished for the ability to prompt all users to refresh their pages 
 
 ## User Filters
 
-The User Filters feature not only allows you to create named buttons that are stored in localStorage, but also offers the capability to sync your settings with Knack. With some initial setup, you can effortlessly upload your settings to Knack and retrieve them as needed, regardless of location or device. This dual-functionality acts both as a backup mechanism and a means to transfer settings across different devices or browsers (refer to the note below).
+The User Filters feature allows you to create named buttons stored in localStorage. Your filters are automatically included in User Prefs sync, providing backup and cross-device/browser transfer when you sync preferences.
 
-However, be aware that migrating filters from one application to another, such as from a main application to a temporary development version, might lead to some filters becoming non-functional. This is typically due to changes in record IDs for connected fields in the new environment. This behavior is expected, and the solution is to reconfigure the settings and save them again using the same button name.
+**Prerequisite**: To enable cross-device/browser sync, you must have the [User Preferences](#user-preferences-page) setup completed, including:
+-   The **User Prefs** field in your Accounts table
+-   The **My Preferences** view under Account Settings
+
+Without this setup, filters will still work locally in localStorage but won't sync across devices.
+
+**Sync Behavior**: Filters sync as part of User Prefs. After making changes on one device, refresh your browser on other devices to pull the latest filters. This is a manual process (browser refresh) rather than automatic.
+
+Note: Migrating filters between different applications may cause some filters to become non-functional due to changed record IDs. Reconfigure and save them with the same button name to fix.
 
 ## Public Filters
 
@@ -158,23 +166,13 @@ Create a table named **App Settings** with these fields:
     2.  Date Format: mm/dd/yyyy
     3.  Time Format: military
 
-## User Filters Table
+## User Filters Table (DEPRECATED)
 
-Create a table named **User Filters** with these fields:
+**This section is deprecated.** User Filters are now stored in User Prefs and no longer require a dedicated database table.
 
-1.  **Account**: Connection to Accounts, all settings at default
-2.  **Date/Time**:
-    1.  Type: Date/Time
-    2.  Date Format: mm/dd/yyyy
-    3.  Default Date: Current Date
-    4.  Time Format: military
-    5.  Default Time: Current Time
-3.  **Filters Code**: Paragraph Text
-4.  **Table’s settings**:
-    1.  Display Field: Account
-    2.  Sort: Account, a to z
+Public Filters are stored in the App Settings table (not User Filters table).
 
-Delete the first default field created: User Filters Name.
+If you have an existing User Filters table, see the [Migration Procedure](#user-filters-migration) at the end of this document.
 
 ## Account Logs
 
@@ -224,16 +222,7 @@ Delete the first default field created: User Filters Name.
     7.  Add all fields
     8.  Set Value’s Shorten Text to 75 characters
     9.  Source filter: **Item starts with APP**
-5.  On fourth row, add a Grid view:
-    1.  Displays **User Filters** connected to the logged-in account
-    2.  Title: **User Filters \_ar=60**
-    3.  Remove the Account column and leave only **Date/Time** and **Filters Code**
-    4.  Set Filters Code’s Truncate Text to 75 characters
-    5.  Limit number of records to 1
-    6.  No search
-    7.  Inline Editing: On
-    8.  10 records at a time
-    9.  No filtering
+5.  *(DEPRECATED - Skip this step)* ~~On fourth row, add a Grid view for User Filters~~ - User Filters are now stored in User Prefs and no longer require a database view. See [Migration Procedure](#user-filters-migration).
 6.  On fifth row, add a grid view that display Account Logs for the currently logged-in account. @@@
     1.  Once the view is added, remove all fields, then add Date/Time, Log Type, Details, Log ID, Email To and an Custom Email action with these settings, as from the screen capture [**KTL Account Logs Email Settings.jpg**](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/Docs/KTL%20Account%20Logs%20Email%20Settings.jpg).
     2.  The blank value to Email To in Action \#2 is intended. This field also acts as a flag and resetting it to blank prevents sending the email more than once.
@@ -414,9 +403,10 @@ Refresh your app to see all changes take effect.
 
 1.  Open your app on two different devices (or browsers - ex: Chrome and Edge)
 2.  Log-in with your own account in both
-3.  On both browsers go to the same page, where there’s a Grid with filtering enabled
+3.  On both browsers go to the same page, where there's a Grid with filtering enabled
 4.  In a given view, create a couple of filters in the first browser
-5.  Wait about 60 seconds and in the second browser, you will see those filters appear for that same view.
+5.  In the second browser, refresh the page to pull the updated User Prefs
+6.  Your filters will appear after the refresh
 
 ## Broadcasting the SW Update
 
@@ -477,6 +467,52 @@ It’s important to understand that the localStorage (where the filters informat
 This means that without the automatic upload/download of filters, all users would have to re-create them when switching devices or browsers. But now, this takes care of the transfer in all cases.
 
 This particularity can be leveraged by allowing you to log-in to 4 different accounts and/or roles at the same time. This can be very useful during testing phases for example.
+
+# User Filters Migration
+
+## Overview
+
+User Filters are now stored in User Prefs (localStorage + prefs sync). The dedicated User Filters database table is no longer needed.
+
+**Public Filters** were never stored in the User Filters table - they use the App Settings table, which remains unchanged.
+
+## Pre-Migration Steps
+
+1.  **Add an Auto Increment field to User Filters table**
+    -   In the Builder, add a new **Auto-Increment** field to the User Filters table
+    -   This ensures records can be re-imported in the correct order if rollback is needed
+
+2.  **Export existing filters to CSV (backup)**
+    -   In the Builder, go to **Data > User Filters** (the Records page)
+    -   Export all records to CSV for archival
+
+## Migration Steps
+
+1.  **Verify User Prefs Contains Filters**
+    -   User Filters are automatically migrated to User Prefs on first sync
+    -   Check User Prefs field in Accounts table - should contain `userFilters` property
+
+2.  **Monitor Migration Progress**
+    -   Once the migration code is deployed, check the User Filters table periodically (every few days)
+    -   Each user's record will show **"migrated: success"** in the Filters Code field once their migration is complete
+    -   Wait until ALL active users have this status before proceeding
+
+3.  **Remove Database Components**
+    Only after confirming ALL users show "migrated: success":
+    -   Remove the User Filters grid view from iFrameWnd page
+    -   Delete or archive the User Filters table
+
+## Validation Checklist
+
+-   Filters appear in User Prefs JSON
+-   Filters sync across browsers after manual refresh
+-   Public Filters still work (stored in App Settings, unchanged)
+-   All users show "migrated: success" in User Filters table
+-   User Filters table safely archived/deleted
+
+## Rollback
+
+If issues arise, the CSV backup can be used to restore the User Filters table temporarily. Use the Auto-Increment field to ensure correct record ordering during re-import.
 
 # Conclusion
 
