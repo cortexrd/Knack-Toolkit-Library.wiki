@@ -168,7 +168,7 @@ Create a table named **App Settings** with these fields:
 
 ## User Filters Table (DEPRECATED)
 
-**This section is deprecated.** User Filters are now stored in User Prefs and no longer require a dedicated database table.
+**This section is deprecated as of KTL v0.37.0.** User Filters are now stored in User Prefs and no longer require a dedicated database table.
 
 Public Filters are stored in the App Settings table (not User Filters table).
 
@@ -222,7 +222,7 @@ If you have an existing User Filters table, see the [Migration Procedure](#user-
     7.  Add all fields
     8.  Set Value’s Shorten Text to 75 characters
     9.  Source filter: **Item starts with APP**
-5.  *(DEPRECATED - Skip this step)* ~~On fourth row, add a Grid view for User Filters~~ - User Filters are now stored in User Prefs and no longer require a database view. See [Migration Procedure](#user-filters-migration).
+5.  *(DEPRECATED as of KTL v0.37.0 - Skip this step)* ~~On fourth row, add a Grid view for User Filters~~ - User Filters are now stored in User Prefs and no longer require a database view. See [Migration Procedure](#user-filters-migration).
 6.  On fifth row, add a grid view that display Account Logs for the currently logged-in account. @@@
     1.  Once the view is added, remove all fields, then add Date/Time, Log Type, Details, Log ID, Email To and an Custom Email action with these settings, as from the screen capture [**KTL Account Logs Email Settings.jpg**](https://github.com/cortexrd/Knack-Toolkit-Library/blob/master/Docs/KTL%20Account%20Logs%20Email%20Settings.jpg).
     2.  The blank value to Email To in Action \#2 is intended. This field also acts as a flag and resetting it to blank prevents sending the email more than once.
@@ -283,7 +283,7 @@ These will be created:
 
 This view will refresh itself every minute, so you can assess the presence, latest activity and SW Version for each account.
 
-**Note about the Online status flag**:  
+**Note about the Online status flag**:
 This flag is set to Yes programmatically by the KTL, but obviously, the only way to reset it to No would be to use some kind of supervision mechanism that declares the account being offline after a specific amount of time since the last heartbeat has been received.
 
 This being said, you have 3 options:
@@ -414,10 +414,10 @@ Whenever you need to do a SW Update, do the following procedure:
 
 1.  Be sure to close all browsers that you have opened on this app
 2.  Open the SW Update page created previously
-3.  Go back in the Builder’s Javascript pane and increment your App's version number in the global variable:  
+3.  Go back in the Builder’s Javascript pane and increment your App's version number in the global variable:
     **window.APP_VERSION = '1.0.0';**
 4.  Copy/paste your code in the Javascript pane – **but don’t save yet!**
-5.  Update the KTL version in the Loader if needed.  
+5.  Update the KTL version in the Loader if needed.
     **NOTE**: Sometimes you may want to intentionally hold back a KTL update until you also have an App update to push, so you can do both at the same time
 6.  Save the Javascript code. **Important: wait until the spinner is gone**
 7.  Refresh your app to get the latest version
@@ -470,9 +470,11 @@ This particularity can be leveraged by allowing you to log-in to 4 different acc
 
 # User Filters Migration
 
+**Requires KTL v0.37.0 or later**
+
 ## Overview
 
-User Filters are now stored in User Prefs (localStorage + prefs sync). The dedicated User Filters database table is no longer needed.
+User Filters are now stored in User Prefs (localStorage + prefs sync). The dedicated User Filters database table is no longer needed.  **But don't delete it yet!**
 
 **Public Filters** were never stored in the User Filters table - they use the App Settings table, which remains unchanged.
 
