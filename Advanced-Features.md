@@ -60,11 +60,11 @@ Individuals assigned the Public Filters role now have the added capability to no
 
 Before proceeding with the Setup section that follows, it is assumed that the reader is familiar with the principles of KTL Customization found in this page: [https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features\#customizing-features](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features#customizing-features)
 
-Also, it is assumed that your Accounts table still has its default name. If you renamed it, you would need to use the function `ktl.iFrameWnd.setCfg `to set the variable `accountsObjName` accordingly.
-
 ## Naming Conventions
 
-**Important!!!** Throughout the following sections, whenever we mention the name of a table, a field or a view title, it must be written **exactly** as shown, case sensitive, spaces, punctuation, everything. It is recommended to copy/paste such text to avoid any typos.
+**Important!!!** Throughout the following sections...
+1.  whenever we mention the name of a table, a field or a view title, it must be written **exactly** as shown, case sensitive, spaces, punctuation, everything. It is recommended to copy/paste such text to avoid any typos.
+2.  it is assumed that your Accounts table still has its default name. If you renamed it, no problem.  The KTL will adapt automatically.
 
 ## Defaults
 
@@ -232,7 +232,7 @@ If you have an existing User Filters table, see the [Migration Procedure](#user-
 
 ## User Preferences Page
 
-1.  Go to **User Pages** (at the bottom of the Pages view) and edit the **Account Settings** page
+1.  Go to **Utility Pages** (at the bottom of the Pages view) and edit the **Account Settings** page
 2.  Add a menu:
     1.  Title: **My Settings**
     2.  Move it to the top of the page
@@ -401,7 +401,7 @@ Refresh your app to see all changes take effect.
 
 ## User Filters
 
-1.  Open your app on two different devices (or browsers - ex: Chrome and Edge)
+1.  Open your app on two different devices (or browsers - ex: Chrome and Edge, or Private/Incognito modes)
 2.  Log-in with your own account in both
 3.  On both browsers go to the same page, where there's a Grid with filtering enabled
 4.  In a given view, create a couple of filters in the first browser
@@ -470,6 +470,10 @@ This particularity can be leveraged by allowing you to log-in to 4 different acc
 
 # User Filters Migration
 
+> **Note:** This migration procedure only applies if you have both the **User Filters table** and the **iFrameWnd** feature implemented. If you're using User Filters with localStorage only (no database sync), no migration is needed - filters will automatically use User Prefs when configured.
+
+> **Requirement:** User Filters sync now requires the **User Prefs** field and view to be configured. See [User Preferences Page](#user-preferences-page) for setup instructions.
+
 **Requires KTL v0.37.0 or later**
 
 ## Overview
@@ -478,7 +482,7 @@ User Filters are now stored in User Prefs (localStorage + prefs sync). The dedic
 
 **Public Filters** were never stored in the User Filters table - they use the App Settings table, which remains unchanged.
 
-## Pre-Migration Steps
+## Pre-Migration Steps (optional)
 
 1.  **Add an Auto Increment field to User Filters table**
     -   In the Builder, add a new **Auto-Increment** field to the User Filters table
