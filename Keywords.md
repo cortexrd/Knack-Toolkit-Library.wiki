@@ -2312,6 +2312,70 @@ Will set all Knack buttons in the page (those having class kn-button) to have a 
 
 Video tutorial: none
 
+## \_theme
+
+**Apply Dark Theme with Custom Colors**
+
+**Used in**: Views
+
+**Supported options**: Parameter Groups
+
+Enables dark theme support with customizable colors and dual logo support. Users can customize their theme via the Theme Editor button (accessible from My Preferences page or by pressing **Shift+T** when not focused on an input field).
+
+**Parameters:**
+
+All parameters are optional.  If none are provided, the Theme Editor will apply the Default (Knack) mode.
+
+- **headerColor**: The base color for the theme (hex format). This generates all other theme colors automatically.
+- **darkLogo**: URL to the logo image to display on dark backgrounds
+- **lightLogo**: URL to the logo image to display on light backgrounds
+- **Color overrides**: Any theme color key can be overridden (e.g., `tableCellBg`, `inputFieldBg`, etc.)
+
+Dual Logo Support:
+
+When both `darkLogo` and `lightLogo` are specified, KTL automatically swaps the logo based on header luminance:
+- Dark header (luminance < 50%) → displays `darkLogo`
+- Light header (luminance >= 50%) → displays `lightLogo`
+
+Examples:
+
+`_theme=[headerColor, #2d3748]`
+
+Sets up a dark theme with the specified header color.
+
+`_theme=[headerColor, #1a365d], [darkLogo, https://example.com/logo-light.png], [lightLogo, https://example.com/logo-dark.png]`
+
+Will dynamically switch logos if they are configured to show up in the app's header.
+
+Deploying a Theme App-Wide:
+
+1. Open the **Theme Editor** (Shift+T or from My Preferences page)
+2. Customize your theme colors
+3. Click **Share** → **Export as Keyword**
+4. The generated keyword is now copied to the clipboard
+5. Paste it in your app's **My Preference** form description
+
+This deploys the theme to all users. Users can still customize their own theme via the Theme Editor, which takes priority over the app-wide setting.
+
+Sharing a Theme:
+
+1. Open the **Theme Editor** (Shift+T or from My Preferences page)
+2. Customize your theme colors
+3. Click **Share** → **Export to Clipboard**
+4. Enter a theme name or keep default
+5. The theme's settings are now copied to the clipboard
+6. On another device, click **Share** → **Import from Clipboard**
+7. Save to a nameed theme of your choice
+
+Theme Modes:
+
+Users have three theme modes available:
+- **Dark**: User's custom theme (saved in User Prefs)
+- **App Preset**: If the `_theme` keyword is defined with at least the headerColor group
+- **Default**: Original Knack theme (light)
+
+Video tutorial: none
+
 ## \_trk
 
 **Truncate Cell Text**
