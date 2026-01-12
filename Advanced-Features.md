@@ -407,6 +407,7 @@ Refresh your app to see all changes take effect.
 4.  In a given view, create a couple of filters in the first browser
 5.  In the second browser, refresh the page to pull the updated User Prefs
 6.  Your filters will appear after the refresh
+7.  You can also go in the Builder's Data section, open your Accounts table, and view your account's record to verify that the User Prefs field now contains the userFilters key/values
 
 ## Broadcasting the SW Update
 
