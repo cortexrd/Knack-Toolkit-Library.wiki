@@ -43,44 +43,112 @@ This contains generic utility functions, used by most other features internally,
 
 ### Functions
 
--   **setCfg**: This is where you can enable the features you want.
--   **getCfg**: To get the config and read the flags.
--   **knAPI**: Knack API wrapper with retries and error management.
--   **isKiosk**: For support of kiosk mode applications. You decide the trigger conditions for kiosk mode in a callback function. It is possible to switch back and forth between the Normal and Kiosk modes if you have the Developer role and Ctrl+Click on the version info bar.
--   **hideSelector**: To move away elements off the screen to hide them or save real-estate.
--   **waitSelector**: When you need to wait until an element exists or is visible.
+#### Exposed (Public API)
+
+-   **addAppResizeSubscriber**: Registers callback for window resize events.
+-   **addMinutes**: Adds minutes to a Date object.
+-   **addThousandsSeparators**: Adds comma separators to numbers.
+-   **addZero**: Adds leading zeros to 2 or 3-digit numbers.
+-   **applyKioskMode**: Applies kiosk mode based on settings.
+-   **centerElementOnScreen**: Centers element on screen dynamically.
+-   **checkIfViewHasKeyword**: Checks if view has specific keyword.
+-   **checkLocalhostServer**: Checks if localhost server is available.
+-   **computeFutureDateTime**: Calculates future date/time from expiry string (e.g., "90d", "48h").
+-   **computeTargetSelector**: Builds jQuery selector for ktlTarget option.
+-   **convertDateTimeToString**: Converts Date object to formatted string.
+-   **convertDateToIso**: Converts Date object to ISO format string.
+-   **countKeywords**: Counts all keyword instances with summary.
+-   **countOwnPropertiesRecursively**: Counts object properties recursively.
+-   **createPopup**: Creates password input popup (extensible).
+-   **dateInPast**: Checks if one date is before another date.
+-   **enableDragElement**: Provides basic drag and drop functionality to an element.
+-   **enableSortableDrag**: Makes an element draggable using the Sortable library.
+-   **extractIds**: Extracts hexadecimal IDs from HTML.
+-   **extractJQuerySelector**: Extracts actual jQuery selector from ktlTarget format.
+-   **extractNumericValue**: Extracts numeric value from field element text.
+-   **findAllKeywords**: Finds keyword instances by search term.
+-   **findAllReferencesToThisScene**: Finds all views referencing a scene.
+-   **findEmails**: Finds all emails in app with filters (include/exclude).
+-   **findKeyWithValueInObject**: Recursively finds key with specific value in object.
+-   **findLongestWord**: Returns the longest word in a string.
+-   **findParentURL**: Gets parent URL by specified number of levels.
+-   **findViewsByType**: Finds all views of specified type.
+-   **forceDevRole**: Forces developer role for accessing dev tools.
+-   **generateRandomChars**: Generates random alphanumeric string of specified length.
+-   **getAccountsObjectName**: Returns the name of the accounts/users object.
+-   **getCfg**: Returns the current KTL configuration object.
+-   **getCleanId**: Generates a clean element ID from any string.
+-   **getContrastingTextColor**: Returns contrasting text color for background.
+-   **getCurrentDateTime**: Returns formatted current date/time with optional components.
+-   **getDateTime**: Returns formatted date/time with custom format patterns.
+-   **getFieldIdByName**: Gets field ID from field name and object ID.
+-   **getFieldNameById**: Gets field name from field ID.
+-   **getFormattedCurrentDateTime**: Returns current date/time in mm/dd/yyyy HH:MM:SS format.
+-   **getKeywordsByType**: Returns all keyword instances of specified type.
+-   **getLastDayOfMonth**: Returns the last day of a month as a string.
+-   **getMenuInfo**: Retrieves top menu, menu, page and URL information.
+-   **getObjectIdByName**: Returns object ID from object name.
+-   **getSubstringPosition**: Returns the index of Nth occurrence of a substring.
+-   **getTextFromSelector**: Gets text/value from element using Universal Selector format.
+-   **getViewIdByTitle**: Finds view ID by title with optional exact match.
+-   **hasRecordIdFormat**: Tests if string matches record ID format (24 hex chars).
+-   **hasRoleAccess**: Checks if user has required roles (ktlRoles option).
+-   **hideSelector**: Hides or shows an element matching a selector string.
+-   **infoPopup**: Creates a persistent info/progress popup.
+-   **injectCSS**: Injects custom CSS styles into page at run-time.
+-   **insertAfter**: Inserts a DOM node after a reference node as sibling.
+-   **isArraysContainSameElements**: Checks if two arrays contain same elements.
+-   **isHex**: Tests if a string is valid hexadecimal.
+-   **isIPFormat**: Validates IPv4 address format.
+-   **isKiosk**: Checks if kiosk mode is enabled.
+-   **isMoreRecent**: Compares two dates and returns true if first is more recent.
+-   **keywordsToString**: Converts keywords object to formatted string.
+-   **kioskMode**: Toggles or sets kiosk mode (hides header/menu).
+-   **knAPI**: Knack API wrapper with retry logic for GET/PUT/POST/DELETE requests.
+-   **ktlDevToolsAdjustPositionAndSave**: Adjusts dev tools position to stay in viewport.
+-   **loadLib**: Loads external libraries (SecureLS, QRGenerator, JsBarcode, QRScanner).
+-   **logCaller**: Logs caller information for debugging.
+-   **mergeStyles**: Merges CSS style objects.
+-   **modifyRatingStars**: Modifies SVG rating stars fill color.
+-   **objectToString**: Converts object to JSON string representation.
+-   **parseNumericValue**: Parses numeric value from text string.
+-   **removeAppResizeSubscriber**: Unregisters resize event callback.
+-   **removeInfoPopup**: Removes the info popup.
+-   **removeTimedPopup**: Removes the timed popup.
+-   **selectElementContents**: Selects all text in an element for copying.
+-   **selectOption**: Modal dialog for user selection with keyboard shortcuts.
+-   **setCfg**: Sets configuration options and feature flags for KTL.
+-   **setContextMenuPostion**: Positions context menu without overflow.
+-   **setInfoPopupText**: Updates text in the info popup.
+-   **showKnackStyleMessage**: Shows Knack-styled message in view.
+-   **sortMenu**: Sorts menu items alphabetically.
+-   **sortUList**: Sorts a UL list items alphabetically.
+-   **splitAndTrimToArray**: Splits string by separator and trims elements.
+-   **splitUrl**: Parses a URL into path and query parameters object.
+-   **switchKtlCode**: Switches between prod/dev/beta/local KTL versions.
+-   **tablesAndFieldCounts**: Shows tables with field counts (sorted).
+-   **timedPopup**: Shows a message popup that auto-dismisses after duration.
+-   **toggleMode**: Deprecated - use switchKtlCode instead.
+-   **universalSearch**: Searches across all views/descriptions/rules/emails.
 -   **waitAndReload**: Waits for a specific delay, then reloads page.
--   **enableDragElement**: Provides basic drag’n drop functionality to an element.
--   **splitUrl**: Creates an array containing the path and parameters of the URL.
--   **getMenuInfo**: Retrieves the top menu, menu, page and URL information.
--   **isHex**: For hexadecimal format validation.
--   **isIPFormat**: For IP format validation.
--   **getSubstringPosition**: Returns the index of the Nth occurrence of a string within a string.
--   **addZero**: Adds leading zeros to 2 or 3-digit numbers, typically for logs alignment.
--   **getCurrentDateTime**: Generates a local or UTC date/time string.
--   **dateInPast**: Compares the first date to the second one and returns true if it's in the past, ignoring the time component. If a second date is not provided, it uses today.
--   **isMoreRecent**: Compares two dates and returns true is first parameter is more recent than second one. Resolution is one minute.
--   **selectElementContents**: Selects all element's text.
--   **timedPopup**: Generates a brief, auto-delete popup with status text and color.
--   **removeTimedPopup**: To remove the timedPopup.
--   **infoPopup**: Similar to timedPopup, but without an expiration delay. Removal must be done manually. Useful for progress indicators.
--   **setInfoPopupText**: To indicate general information, status, or progress in infoPopup.
--   **removeInfoPopup**: To remove infoPopup.
--   **insertAfter**: To insert a node after an existing one, but as sibling, not as a child.
--   **setContextMenuPostion**: Upon right-click, ensures that a context menu follows the mouse, but without overflowing outside of window.
--   **getObjectIdByName**: Pass the object’s name and returns the object’s ID.
--   **getFieldIdByName**: Pass the field name and object ID and will return the field’s ID.
--   **getViewIdByTitle:** Pass the view title (and Page URL optionally) and returns the first view ID containing specific text in its title, with optional exact match.
--   **sortMenu**: Will sort the sub-menus in alphabetical order.
--   **sortUList**: Will sort any un-ordered list in alphabetical order.
--   **convertDateTimeToString**: Will convert a Date object to a string, ISO or US format, and date only option.
--   **convertDateToIso**: Converts a date string from US to ISO format. US is for various Knack functions like API calls and filtering, whereas ISO is for HTML objects like calendar input types.
--   **getLastDayOfMonth**: Pass a date string and it will return the last day of that month, as a string, is ISO or US format.
--   **injectCSS**: Used internally to add custom styles at run-time based on user’s settings.
--   **toggleMode**: Toggles back and forth between the Prod and Dev modes. Only for Developer role. This is invoked when the version info bar is clicked.
--   **loadLib**: Loads an external Javascript library. Used when additional libraries are required upon activation of a specific feature. Ex: SecureLS for encrypting data in localStorage.
--   **generateRandomChars**: Utility that generates random characters of a specified length. Currently used for AES-256 encryption.
--   **findLongestWord**: Utility that returns the longest word in a phrase.
+-   **waitSelector**: Waits for a selector to become available with timeout.
+
+#### Internal (Private)
+
+-   **alignValues**: Helper for countKeywords formatting.
+-   **checkEmailContent**: Helper for universalSearch email checking.
+-   **checkTextInContent**: Helper for universalSearch text matching.
+-   **closeDragElement**: Cleanup handler for drag operations.
+-   **collectProperties**: Helper for objectToString property collection.
+-   **convertDateTimeToIso**: Helper for knAPI datetime conversion.
+-   **cssTextToObject**: Helper for mergeStyles CSS parsing.
+-   **dragMouseDown**: Mouse down handler for drag functionality.
+-   **elementDrag**: Mouse move handler for drag operations.
+-   **handleResize**: Event handler for window resize.
+-   **organizeProperties**: Helper for objectToString property organization.
+-   **processEmails**: Helper for findEmails processing.
+-   **replaceLinksWithText**: Helper for selectElementContents link handling.
+-   **selIsValid**: Helper for waitSelector validation.
 
 ### A note about knAPI
 
