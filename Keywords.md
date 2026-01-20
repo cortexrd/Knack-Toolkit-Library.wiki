@@ -117,6 +117,11 @@ The following parameters must be supplied:
 These values can be used to trigger special behavior:
 
 -   **ktlMobile**: can be used with **is** and **not** operators. It will enable the keyword based on the device type – being mobile or not. The other parameters are ignored.
+-   **ktlEmpty**: can be used with **is** and **not** operators. Checks if a Grid, List, or Search view has zero records. The view can be specified using any Universal Selector format (view ID, view title, or jQuery selector). If no view is specified, the keyword's own view is used.
+    -   `is, ktlEmpty` – matches when the keyword's view has no records
+    -   `is, ktlEmpty, My Grid Title` – matches when the specified view is empty
+    -   `is, ktlEmpty, view_449` – matches when view_449 is empty
+    -   `not, ktlEmpty, My Grid Title` – matches when the specified view has records
 -   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
 -   **ktlLoggedInAccount**:
 
