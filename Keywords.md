@@ -150,6 +150,14 @@ Will hide a grid’s Category and Price columns if the Add Item form contains te
 
 Will hide the view if the device is mobile.
 
+`_hv=ktlCond, is, ktlEmpty`
+
+Will hide the view if the grid or search view has no records to show.
+
+`_cls=[ktlHidden], [ktlCond, is, ktlEmpty, view_449], [ktlTarget, $('#view_376 .field_368')]`
+
+Will hide the field_368 in view_376, if the view_449 has no records to show.
+
 `_cls=[ktlLinkDisabled], [ktlCond, is, ktlMatch, Survey, Completed Surveys], [ktlTarget, Survey]`
 
 Will add the ktlLinkDisabled class to disable the Survey link, if the Survey (name) has a match in the Completed Surveys grid (a utility grid hidden with \_hv). This is to prevent clicking in the link that would enter an already completed survey.
