@@ -152,7 +152,7 @@ Will hide the view if the device is mobile.
 
 `_hv=ktlCond, is, ktlEmpty`
 
-Will hide the view if the grid or search view has no records to show.
+Will hide the grid, search or list view if it has no records to show.
 
 `_cls=[ktlHidden], [ktlCond, is, ktlEmpty, view_449], [ktlTarget, $('#view_376 .field_368')]`
 
