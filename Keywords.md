@@ -1054,13 +1054,13 @@ Parameters:
 
 Video tutorial: none
 
-## \_dttip=[sourceField, targetField, label?, hideSource?]
+## \_dttip=[sourceField, targetField, label, hideSource]
 
 **Data Tooltip**
 
 **Used in**: Views
 
-**Supported options**: Multiple Instances, ktlRoles
+**Supported options**: Multiple Instances, Parameter Groups, ktlRoles
 
 Displays data from one column as a tooltip on another column in table or search views. This is useful for showing additional information on hover without cluttering the table layout.
 
