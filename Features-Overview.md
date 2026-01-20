@@ -19,6 +19,7 @@ The KTL is organized around these feature categories:
 -   Windows Messaging
 -   System Info
 -   System Colors
+-   Theme Editor
 
 # Features Details and Functions
 
@@ -476,3 +477,50 @@ Retrieves information about Knack's colors and generates a few variations for KT
     -   **tableRowHoverBkgColor**: the grid’s row hover color if you want to override Knack’s default
 -   **getSystemColors**: Get the sysColors object.
 -   **rgbToHsl**, **hslToRgb**, **rgbToHsv**, **hsvToRgb**, **hexToRgb**: Various color conversion utilities.
+
+## Theme Editor
+
+### Usage
+
+The Theme Editor allows users to customize the appearance of their Knack application with different color themes. It provides a visual interface for selecting preset themes, adjusting header colors, and customizing individual element colors.
+
+**Opening the Theme Editor**: Access the Theme Editor from the **My Preferences** page (requires [User Preferences setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-preferences-1)). There is no default keyboard shortcut—users can configure their own hotkey through the Hotkey button in the editor.
+
+### Features
+
+-   **Mode Selection**: Choose between Dark mode, App Preset (if configured), or Default (Knack's original theme)
+-   **Preset Colors**: 12 built-in color presets for quick theme selection
+-   **Header Color**: Custom color picker for the main header color
+-   **Element Color Overrides**: Fine-tune individual UI elements (buttons, tables, menus, etc.)
+-   **Theme Management**: Save, Load, and Share themes
+    -   Save themes with custom names
+    -   Load previously saved themes
+    -   Export/Import themes via clipboard for sharing
+-   **Undo**: Revert recent changes with Ctrl+Z
+
+### Keyboard Shortcuts (within Theme Editor)
+
+-   **S** - Save theme
+-   **L** - Load theme
+-   **H** - Share (export/import)
+-   **K** - Configure hotkey
+-   **C** - Cancel/Close
+-   **D** - Dark mode
+-   **A** - App Preset mode (if available)
+-   **E** - Default mode
+-   **Ctrl+Z** - Undo
+-   **Escape** - Close editor
+
+### Configuring the Hotkey
+
+Since there is no default shortcut, users who want keyboard access to the Theme Editor must configure their own hotkey:
+
+1.  Open the Theme Editor from My Preferences
+2.  Click the **Hotkey** button (or press **K**)
+3.  In the popup, click the capture box and press your desired key combination
+4.  Valid combinations require a modifier key (Ctrl, Alt, Shift) or a function key (F1-F12)
+5.  Click **Save** to apply, or **Disable** to remove any existing hotkey
+
+**Recommended hotkey**: **Alt+T** — intuitive and typically doesn't conflict with OS or browser shortcuts.
+
+The hotkey is stored in localStorage and persists across sessions.
