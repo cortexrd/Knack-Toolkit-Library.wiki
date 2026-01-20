@@ -1054,6 +1054,82 @@ Parameters:
 
 Video tutorial: none
 
+## \_dttip=[sourceField, targetField, label?, hideSource?]
+
+**Data Tooltip**
+
+**Used in**: Views
+
+**Supported options**: Multiple Instances, ktlRoles
+
+Displays data from one column as a tooltip on another column in table or search views. This is useful for showing additional information on hover without cluttering the table layout.
+
+The source column is hidden by default but can be kept visible if needed.
+
+Parameters:
+
+-   **sourceField**: Field containing the tooltip content (can be field ID like `field_123` or field label)
+-   **targetField**: Field that will display the tooltip on hover (can be field ID or field label)
+-   **label** (optional): Prefix text for the tooltip (e.g., "Details: <value>")
+-   **hideSource** (optional): Whether to hide the source column. Default is `true` (hidden). Use `show`, `keep`, `false`, `0`, or `no` to keep it visible.
+
+Multiple tooltips can be stacked on the same target field by using multiple parameter groups. Each tooltip will appear on a new line.
+
+Examples:
+
+**Basic usage - hide source column:**
+
+`_dttip=[Notes, Product Name]`
+
+Shows the Notes field content as a tooltip when hovering over Product Name. The Notes column is hidden.
+
+**With label prefix:**
+
+`_dttip=[Description, Item Code, Details]`
+
+Tooltip displays: `Details: <description text>`
+
+**Keep source column visible:**
+
+`_dttip=[Notes, Product Name, , show]`
+
+Shows tooltip on Product Name but keeps the Notes column visible.
+
+**Multiple tooltips on same target:**
+
+`_dttip=[Notes, Product Name, Notes], [SKU, Product Name, SKU, show]`
+
+Creates a multi-line tooltip on Product Name:
+```
+Notes: <notes text>
+SKU: <sku value>
+```
+The SKU column remains visible.
+
+**Using field IDs:**
+
+`_dttip=[field_123, field_456, Extra Info]`
+
+**Role-based access:**
+
+`_dttip=[Notes, Product Name], [ktlRoles, Admin, Manager]`
+
+Only users with Admin or Manager role see the tooltip.
+
+**Excluding roles:**
+
+`_dttip=[Salary, Employee Name, Compensation], [ktlRoles, !Contractor, !Intern]`
+
+Tooltip visible to all users except those with Contractor or Intern roles.
+
+**Multiple mappings with roles:**
+
+`_dttip=[Internal Notes, Product], [Comments, Product], [ktlRoles, Admin]`
+
+Both Internal Notes and Comments appear as tooltips on the Product field, visible only to Admins.
+
+Video tutorial: none
+
 ## \_dv
 
 **Disable View**
