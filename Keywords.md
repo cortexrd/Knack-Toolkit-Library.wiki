@@ -2381,7 +2381,7 @@ Video tutorial: none
 
 ## \_style
 
-**Apply Style to an element**
+**Apply Style to an Element**
 
 **Used in**: Views
 
@@ -2398,6 +2398,57 @@ Example:
 `_style=[min-width:250px],[ktlTarget, $('.kn-button')]`
 
 Will set all Knack buttons in the page (those having class kn-button) to have a minimum width of 250px.
+
+Video tutorial: none
+
+## \_tags=fieldIdOrLabel
+
+**Add/Remove Tags**
+
+**Used in**: Views (Grid, Search)
+
+**Supported options**: ktlRoles
+
+Enables bulk tag management for records in grid and search views. Two buttons ("Add Tag" and "Remove Tag") appear in the KTL Add-ons area, allowing users to add or remove tags from selected records.
+
+Tags are stored as comma-separated values in a Paragraph Text field. The feature works with bulk checkboxes to select records. If bulk operations are not enabled for the view, the buttons will apply to all visible records (with a confirmation prompt).
+
+**Parameters:**
+
+The parameter specifies which field contains the tags. Can be:
+
+-   Field ID (e.g., `field_123`)
+-   Field label (e.g., `My Tags`)
+-   No parameter defaults to a column labeled "Tags"
+
+**Tag Normalization:**
+
+-   Spaces are replaced with underscores (e.g., "my tag" becomes "my_tag")
+-   Original case is preserved, but comparisons are case-insensitive
+-   Duplicate tags are prevented (case-insensitive check)
+
+**UI Behavior:**
+
+-   **Add Tag**: Shows a dialog with a text input and dropdown of all existing tags from the grid. The selected tag is added to all selected records (skipping records that already have it).
+-   **Remove Tag**: Shows a dialog with a text input and dropdown containing only tags from the selected records. The selected tag is removed from all selected records.
+
+Examples:
+
+`_tags`
+
+Uses the column labeled "Tags" as the tag field.
+
+`_tags=Categories`
+
+Uses the column labeled "Categories" as the tag field.
+
+`_tags=field_456`
+
+Uses the field with ID field_456 as the tag field.
+
+`_tags=ktlRoles, Admin, Manager`
+
+Enables tag management only for users with the Admin or Manager role.
 
 Video tutorial: none
 
