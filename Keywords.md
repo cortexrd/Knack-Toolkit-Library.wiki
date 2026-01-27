@@ -689,6 +689,30 @@ The first group between square brackets will set the background in red and text 
 
 [Video tutorial](https://www.youtube.com/watch?v=OoYoPEMKF-c)
 
+## \_cgc
+
+**Choose Grid Columns**
+
+**Used in**: Views (Grid, Search)
+
+**Supported options**: ktlRoles
+
+Adds a "Choose Columns" button that allows users to show or hide columns in grid and search views. Column visibility preferences are saved to localStorage and persist across page reloads.
+
+When clicked, the button opens a dialog with checkboxes for each column. Users can select which columns to display. The dialog also provides "Select All" and "Clear All" buttons for convenience.
+
+Examples:
+
+`_cgc`
+
+Adds the Choose Columns button to the view.
+
+`_cgc=ktlRoles, Admin, Manager`
+
+Adds the Choose Columns button, visible only to users with the Admin or Manager role.
+
+Video tutorial: none
+
 ## \_click=actionLinkText, auto, buttonLabel
 
 **Automated Clicks on Action Links**
