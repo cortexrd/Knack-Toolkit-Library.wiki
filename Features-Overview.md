@@ -12,7 +12,7 @@ The KTL is organized around these feature categories:
 -   [User Filters](#user-filters)
 -   [Form Persistence](#form-persistence)
 -   [Account](#account)
--   [User Preferences](#user-preferences)
+-   [User Preferences](#user-preferences) ([Quick Setup](#user-preferences-quick-setup))
 -   [iFrame Window](#iframe-window)
 -   [Debug Window](#debug-window)
 -   [Account Logging](#account-logging)
@@ -442,7 +442,7 @@ Provides features for the currently logged-in account.
 
 ### Usage
 
-Provides various settings for the currently logged-in account. Some are built-in, and more can be added by your app. You can control which settings can be modified by the user and they can access them in the Account Settings page. See the [User Preferences setup procedure](#user-preferences-1).
+Provides various settings for the currently logged-in account. Some are built-in, and more can be added by your app. You can control which settings can be modified by the user and they can access them in the Account Settings page. See the [User Preferences Quick Setup](#user-preferences-quick-setup) for basic features, or the [Advanced Features Setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-preferences-1) for iFrameWnd integration.
 
 ### Functions
 
@@ -552,7 +552,7 @@ Retrieves information about Knack's colors and generates a few variations for KT
 
 The Theme Editor allows users to customize the appearance of their Knack application with different color themes. It provides a visual interface for selecting preset themes, adjusting header colors, and customizing individual element colors.
 
-**Opening the Theme Editor**: Access the Theme Editor from the **My Preferences** page (requires [User Preferences setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features#user-preferences-1)). There is no default keyboard shortcut—users can configure their own hotkey through the Hotkey button in the editor.
+**Opening the Theme Editor**: Access the Theme Editor from the **My Preferences** page (requires [User Preferences Quick Setup](#user-preferences-quick-setup)). There is no default keyboard shortcut—users can configure their own hotkey through the Hotkey button in the editor.
 
 ### Features
 
@@ -592,3 +592,59 @@ Since there is no default shortcut, users who want keyboard access to the Theme 
 **Recommended hotkey**: **Alt+T** — intuitive and typically doesn't conflict with OS or browser shortcuts.
 
 The hotkey is stored in localStorage and persists across sessions.
+
+# Setup Procedures
+
+## User Preferences Quick Setup
+
+### Why Two Setup Versions?
+
+**Quick Setup (this section)**: A 5-minute setup for basic features that only need user preferences storage:
+- Theme Editor
+- Bookmarks
+- User Filters sync across devices
+- Other preference-based features
+
+**[Advanced Features Setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Advanced-Features)**: A more comprehensive setup that includes the iFrameWnd and enables:
+- Heartbeat Monitoring
+- Remote SW Updates
+- Account Logging
+- Online/Offline status tracking
+
+If you only need basic features like themes and filters, this Quick Setup is all you need.
+
+### Step 1: Add the User Prefs Field
+
+1. Go to your **Accounts** table in the Builder
+2. Add a new field:
+   - **Name**: `User Prefs`
+   - **Type**: Paragraph Text
+3. Leave all other settings at default
+
+### Step 2: Create the My Preferences Page
+
+1. Go to **Utility Pages** (at the bottom of the Pages view in the Builder)
+2. Edit the **Account Settings** page
+3. Add a menu:
+   - **Title**: `My Settings`
+   - Move it to the top of the page
+4. Add a link to a new page:
+   - **Title**: `My Preferences`
+5. Enter the new page and add a **Form** view:
+   - Updates the currently logged-in account
+   - **Title**: `My Preferences`
+   - **Field**: User Prefs
+   - Submit rule: auto-reload
+
+### Step 3: Add the _theme Keyword
+
+To enable the Theme Editor button in My Preferences:
+
+1. In the **My Preferences** view you just created
+2. Edit the view title to: `My Preferences _theme`
+
+The `_theme` keyword tells KTL to display the Theme Editor button for this view.
+
+### That's It!
+
+Users can now access My Preferences from Account Settings to configure their theme and other preferences. The Theme Editor will appear as a button in the view.

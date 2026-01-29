@@ -40,9 +40,7 @@ Have you ever wished for the ability to prompt all users to refresh their pages 
 
 The User Filters feature allows you to create named buttons stored in localStorage. Your filters are automatically included in User Prefs sync, providing backup and cross-device/browser transfer when you sync preferences.
 
-**Prerequisite**: To enable cross-device/browser sync, you must have the [User Preferences](#user-preferences-page) setup completed, including:
--   The **User Prefs** field in your Accounts table
--   The **My Preferences** view under Account Settings
+**Prerequisite**: To enable cross-device/browser sync, you must have the [User Preferences Quick Setup](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Features-Overview#user-preferences-quick-setup) completed.
 
 Without this setup, filters will still work locally in localStorage but won't sync across devices.
 
