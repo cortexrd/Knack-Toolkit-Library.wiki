@@ -320,7 +320,7 @@ Then, create a **Public Filters** role and assign it to the privileged users of 
 
 ### Usage
 
-There are four types of bulk operations: Bulk Edit, Copy, Delete, and Action. These operations allow you to perform batch modifications, duplications, deletions, or action link clicks on multiple records simultaneously.
+There are five types of bulk operations: Bulk Edit, Copy, Delete, Action, and Tags. These operations allow you to perform batch modifications, duplications, deletions, or action link clicks on multiple records simultaneously.
 
 Bulk operations can be used in both grid and search views.
 
