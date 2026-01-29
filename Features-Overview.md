@@ -427,7 +427,7 @@ This allows automated clicking on any given action link, for all the selected ro
 
 If you realize you’ve made an error, the process can be interrupted (but not undone) at any time by pressing F5 to reload the page.
 
-### Add/Remove Tags
+### Bulk Add/Remove Tags
 
 This allows bulk adding/removing tags to/from multiple records. Unlike other bulk operations, Tags is enabled via the `_tags` keyword in the view rather than a global flag or role.  When enabled, two buttons appear in the view: **Add Tag** and **Remove Tag**.
 
