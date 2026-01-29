@@ -429,13 +429,9 @@ If you realize you’ve made an error, the process can be interrupted (but not u
 
 ### Add/Remove Tags
 
-This allows bulk adding or removing tags from multiple records. Unlike other bulk operations, Tags is enabled via the `_tags` keyword in the view title rather than a global flag or role. To use this feature:
+This allows bulk adding/removing tags to/from multiple records. Unlike other bulk operations, Tags is enabled via the `_tags` keyword in the view rather than a global flag or role.  When enabled, two buttons appear in the view: **Add Tag** and **Remove Tag**.
 
-1.  Add the `_tags` keyword to your grid or search view title (e.g., `My View _tags`)
-2.  Optionally specify a field: `_tags=Categories` or `_tags=field_123` (defaults to a column labeled "Tags")
-3.  Optionally restrict by role: `_tags=ktlRoles, Admin, Manager`
-
-Two buttons appear in the view: **Add Tag** and **Remove Tag**.
+See documentation for details: [_tags](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#_tagsfieldidorlabel)
 
 **Adding Tags**
 
