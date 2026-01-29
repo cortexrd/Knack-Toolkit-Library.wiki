@@ -123,7 +123,7 @@ These values can be used to trigger special behavior:
     -   `is, ktlEmpty, view_449` – matches when view_449 is empty
     -   `not, ktlEmpty, My Grid Title` – matches when the specified view has records
 -   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
--   **ktlLoggedInAccount**:
+-   **ktlLoggedInAccount**: can be used with ktlCond preceeded by the Name's field ID in the Accounts table.
 
 ## ktlMsg
 
@@ -164,7 +164,11 @@ Will add the ktlLinkDisabled class to disable the Survey link, if the Survey (na
 
 `_cls=[success-bkgd], [ktlCond, has, Craig, field_6960, ktlLoggedInAccount], [ktlTarget,  $('#${viewId} th.field_3304, #${viewId} td.field_3304')]`
 
-The success-bkgd class will be added to the grid column (header and cells) with field_3304 in the current view, but only if the logged-in account's name contains Craig.
+The success-bkgd class will be added to the grid column (header and cells) with field_3304 in the current view, but only if the logged-in account's name (field_6960) contains Craig.
+
+`_cls=[ktlHidden], [ktlCond, is, John Doe, field_6, ktlLoggedInAccount]`
+
+Will hide the current view if the logged-in account's name (field_6) is John Doe.
 
 ### Keyword Options Examples
 
