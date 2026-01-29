@@ -320,11 +320,11 @@ Then, create a **Public Filters** role and assign it to the privileged users of 
 
 ### Usage
 
-There are five types of bulk operations: Bulk Edit, Copy, Delete, Action, and Tags. These operations allow you to perform batch modifications, duplications, deletions, or action link clicks on multiple records simultaneously.
+There are five types of bulk operations: Bulk Edit, Copy, Delete, Action, and Tags. These operations allow you to perform batch modifications, duplications, deletions, action link clicks or adding/removing tags on multiple records simultaneously.
 
 Bulk operations can be used in both grid and search views.
 
-Each operation can be enabled individually using a global flag.
+Each operation can be enabled individually using a global flag - except for tags, which is triggered by the keyword _tags.
 
 **Tip**: You can Ctrl+Click on checkboxes when selecting rows and headers to toggle them all On or Off at once.
 
@@ -426,6 +426,42 @@ This allows automated clicking on any given action link, for all the selected ro
 6.  All others will also be clicked one by one until all are done. The checkboxes will uncheck themselves along the way.
 
 If you realize you’ve made an error, the process can be interrupted (but not undone) at any time by pressing F5 to reload the page.
+
+### Add/Remove Tags
+
+This allows bulk adding or removing tags from multiple records. Unlike other bulk operations, Tags is enabled via the `_tags` keyword in the view title rather than a global flag or role. To use this feature:
+
+1.  Add the `_tags` keyword to your grid or search view title (e.g., `My View _tags`)
+2.  Optionally specify a field: `_tags=Categories` or `_tags=field_123` (defaults to a column labeled "Tags")
+3.  Optionally restrict by role: `_tags=ktlRoles, Admin, Manager`
+
+Two buttons appear in the view: **Add Tag** and **Remove Tag**.
+
+**Adding Tags**
+
+1.  Select records using the bulk checkboxes (if bulk operations are enabled)
+2.  Click "Add Tag"
+3.  Enter a new tag or select from the dropdown of existing tags
+4.  The tag is added to all selected records (duplicates are skipped)
+
+**Removing Tags**
+
+1.  Select records using the bulk checkboxes
+2.  Click "Remove Tag"
+3.  Select a tag from the dropdown (shows only tags present in selected records)
+4.  The tag is removed from all selected records
+
+**Without Bulk Checkboxes**
+
+If bulk operations checkboxes are not enabled for the view, the buttons apply to all visible records (with a confirmation prompt).
+
+**Tag Format**
+
+-   Tags are stored as comma-separated values in a Paragraph Text field
+-   Spaces in tags are replaced with underscores (e.g., "my tag" becomes "my_tag")
+-   Comparisons are case-insensitive, but original case is preserved
+
+For keyword details, see [_tags documentation](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#_tagsfieldidorlabel).
 
 ## Account
 
