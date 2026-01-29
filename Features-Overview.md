@@ -431,8 +431,6 @@ If you realize you’ve made an error, the process can be interrupted (but not u
 
 This allows bulk adding/removing tags to/from multiple records. Unlike other bulk operations, Tags is enabled via the `_tags` keyword in the view rather than a global flag or role.  When enabled, two buttons appear in the view: **Add Tag** and **Remove Tag**.
 
-See documentation for details: [_tags](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Keywords#_tagsfieldidorlabel)
-
 **Adding Tags**
 
 1.  Select records using the bulk checkboxes (if bulk operations are enabled)
