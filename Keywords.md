@@ -341,11 +341,7 @@ Parameters:
 
 The parameters must be separated into up to 5 groups. All are optional and their order is not strict.
 
-Group 1:
-
 **context**: This field is a freeform text field that sets the context of the record being created or updated. Its main goal is to facilitate the eventual search and filtering process when it’s time to browse through the records history. It can be seen as a placeholder for commonly used “tags”. It’s up to you to decide what it should contain and how you want to use it.
-
-Group 2:
 
 **include**: When this list is used, only those fields will trigger the process if changed. Others will always be ignored.
 
