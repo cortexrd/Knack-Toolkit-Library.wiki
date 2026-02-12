@@ -319,7 +319,7 @@ Video tutorials:
 
 <https://www.youtube.com/watch?v=DSFx-HXMWRs>
 
-## \_arh=[context, string], [include, fields], [exclude, fields], [expiry, delay]
+## \_arh=[context, string], [include, fields], [exclude, fields], [expiry, delay], [identifier, field, view]
 
 **Add Record History**
 
@@ -339,7 +339,7 @@ Only the changes will be logged, with both the before and after values being sho
 
 Parameters:
 
-The parameters must be separated into up to 4 groups. All are optional and their order is not strict.
+The parameters must be separated into up to 5 groups. All are optional and their order is not strict.
 
 Group 1:
 
@@ -352,6 +352,8 @@ Group 2:
 **exclude**: When this list is used, those fields will be ignored and not trigger the process, even if changed.
 
 **expiry**: A delay that will be added to the current date/time used to set the Expiry field. This can be used to pre-emptively clean-up the history records and avoid overflowing your subscription plan. Currently, the cleanup must be done manually. The format is a numeric value immediately followed by the letter d, h or m (days, hours or minutes). A Task can be set to run daily and check if the Expiry date is today, then set the Status to Expired. Then, an administration-level page can be created with a grid that filters on those expired records only and allows deleting them with the Bulk Delete feature.
+
+**identifier**: Manually specify the field (and optionally the view) to use as the record identifier, instead of relying on the object's default display field. This is useful when the identifier field is read-only and cannot be added to the form, but is available in another view on the same page (e.g. a details view). Uses Universal Selectors: you can provide field IDs, field labels, view IDs, view titles, or any combination. If only the field is specified, the current view is assumed.
 
 Notes:
 
@@ -368,6 +370,10 @@ Will create a record history entry without context and expiry, when any field is
 `_arh=[context, Specs Change Approval Signature], [include, Signature, Reason, SKU], [expiry, 90d]`
 
 Will create a record history entry with the stated context, when the Signature, Reason and/or SKU is changed. The expiry date/time will be set to 90 days from now.
+
+`_arh=[identifier, field_576, view_4072]`
+
+Will use the value of field_576 from the details view view_4072 as the record identifier. This is useful when the identifier field is a read-only formula that cannot be added to the form.
 
 Setup Instructions:
 
@@ -2841,7 +2847,7 @@ Setup Instructions:
 
 See the Advanced Keywords Setup page: [\_vrh - View Record History](#_vrh---view-record-history).
 
-Video tutorial: see [\_arh](#_arhcontext-string-include-fields-exclude-fields-expiry-delay)
+Video tutorial: see [\_arh](#_arhcontext-string-include-fields-exclude-fields-expiry-delay-identifier-field-view)
 
 ## \_yourOwnKeywords
 
