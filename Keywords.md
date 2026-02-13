@@ -1029,7 +1029,7 @@ The first parameter is the Drag’n Drop operation type:
 
 Currently, **sort** is the only supported method.
 
-It enables the manual reordering of grid rows by moving them up and down. Upon a drop event all records will be automatically re-numbered from 1 to n.
+It enables the manual reordering of grid rows by moving them up and down. By default, upon a drop event all records will be automatically re-numbered from 1 to n. When the **apply** group parameter is used, the reorder only occurs when the user clicks the confirmation button.
 
 When the grid has groupings, the records can only be moved within their current group.
 
@@ -1045,13 +1045,27 @@ Setup Instructions:
 
 Optional parameters:
 
-If you need to limit the upper numbering, use the **lte, numericValue** option in a separate group (**lte** stands for less than or equal).
+If you need to limit the upper numbering, use the **lte, numericValue** a separate group parameter (**lte** stands for less than or equal).
+
+To require user confirmation before applying the reorder, use the **apply** group parameter. This adds a button that the user must click to commit the changes, instead of reordering immediately on drop. You can optionally provide a custom button label (defaults to "Apply Reorder").
 
 Examples:
 
 `_dnd=[sort, Order], [lte, 99]`
 
 Will sort on the Order column and stop the renumbering process at 98 inclusively.
+
+`_dnd=[sort, Order], [apply]`
+
+Will sort on the Order column and show an "Apply Reorder" button to confirm changes.
+
+`_dnd=[sort, Order], [apply, Confirm Changes]`
+
+Same as above but with a custom button label.
+
+`_dnd=[sort, Order], [lte, 99], [apply, Update Order]`
+
+All options can be combined.
 
 **src**
 
