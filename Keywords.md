@@ -455,7 +455,7 @@ It can be used with Details, List, Rich Text and Form views. When used in a Form
 
 The first group of parameters must exist, and the following are optional.
 
-Group 1
+**Group 1:**
 
 **size (optional)**: The first parameter is optional and is the QR Code size. It’s a single numeric value that defines both the width and eight dimensions in pixels. If omitted, 200 is used by default. Minimum is 30 pixels.
 
@@ -463,7 +463,7 @@ Group 1
 
 **h**: adding the "h" letter (hide) will remove the text. If the text is visible, the QR/barcode will be placed above if in a Details or List view, and below if in a Form view.
 
-Group 2 (optional)
+**Group 2:** (optional)
 
 **format (optional)**: The first parameter is optional and is the barcode format. If empty, QR Code will be used by default. The following are supported: QR, CODE128, EAN/UPC, CODE39, ITF-14, MSI, Pharmacode and Codabar.
 
@@ -471,11 +471,11 @@ If omitted, the width and height values will be 100 by default.
 
 **width, height**: This defined the width and height in pixels of the 1D barcode. Ignored for QRs.
 
-Group 3 (optional)
+**Group 3:** (optional)
 
 **style (optional)**: This is a style string that allows aligning, centering, positioning the codes. The parameter’s style syntax is exactly as typically viewed in style tab of the console’s view, when looking at the HTML element.
 
-Group 4 (optional)
+**Group 4:** (optional)
 
 **text**: This allows using static text instead of text extracted from a field in the view.
 
@@ -517,7 +517,7 @@ Applicable to both Add and Edit Form views.
 
 The parameters Group 1 is mandatory, while the others are optional. Note that in this keyword, the group order is not strict. The first parameter of a group defines its functionality.
 
-Group 1
+**Group 1:**
 
 **field**: Specifies the field to extract from the barcode and populate in the form. It can be identified by field label or field ID. Supported field types are all text fields and connected fields.
 
@@ -525,13 +525,13 @@ Group 1
 
 **numDecimals (optional)**: The number of decimal places to insert a period among digits. This can only be used with numeric values. The sum of numChars and numDecimals must equal the actual length of that barcode segment, excluding the period.
 
-Group 2 (optional)
+**Group 2:** (optional)
 
 **prefix (optional)**: The initial characters expected at the start of all barcodes. This indicates the use of a barcode device and serves as a format validation. Typically, a non-alphanumeric symbol or an unlikely character combination is used.
 
 **prefixChars**: The actual prefix characters.
 
-Group 3 (optional)
+**Group 3:** (optional)
 
 **auto (optional)**: Defines if automation is processed once the form is populated.
 
@@ -539,7 +539,7 @@ Group 3 (optional)
 
 **delay**: defines how long to wait before executing the command, in milliseconds. Default: zero for an instantaneous execution.
 
-Group 4 (optional)
+**Group 4:** (optional)
 
 **match (optional)**: Used only for dropdown field types. Defines the behavior of the search match mode when searching the list. Note that all dropdown searches are **not** case sensitive.
 
@@ -818,21 +818,23 @@ Adds a copy button to Grids, Search and Details views. When clicked, will copy t
 
 Video tutorial: none
 
-## \_cpyfrom=[srcView, auto, buttonLabel, mode], [fieldsToCopy], [optional parameters]
+## \_cpyfrom=[srcView, auto, buttonLabel, mode, refresh], [fieldsToCopy], [optional parameters]
 
 **Copy Records from View**
 
 **Used in**: Views
 
-**Supported options**: Parameter Groups , ktlRoles, ktlMsg
+**Supported options**: Parameter Groups, ktlRoles, ktlMsg, Multiple Instances
 
 **Note**: this feature **uses API calls**. Keep an eye on your daily usage.
 
 Allows copying all visible records from a source grid to this grid - called the destination grid, where the keyword is used. Will work even when both views have different data sources, but compatible field types with matching header text.
 
+**Multiple Instances**: You can use multiple \_cpyfrom keywords in the same view, each targeting a different source grid. They will be processed sequentially in order.
+
 There are two modes of operation: **Add** and **Edit**.
 
-**Add** is used to insert all records from the source grid in the destination grid. The destination grid must be empty and the operation will not occur if it has any record.
+**Add** is used to insert all records from the source grid in the destination grid. When no button is used, the destination grid must be empty and the operation will not occur if it has any record. When a **buttonLabel** is specified, the user will be prompted with a confirmation dialog if the destination already contains data, allowing them to proceed anyway.
 
 **Edit** is used to update any records in the destination grid with information found in the source grid. This also works with duplicate records, which means that if the source grid has one record and the destination has 5 instances of that same record, all 5 instances will be updated. The Edit mode can be used to copy connected records where such connections would not be possible otherwise.
 
@@ -840,15 +842,15 @@ The destination grid must have **Inline Edit enabled** as well as for each field
 
 Note that for this keyword, all parameters **must be used in groups**, which means they must be enclosed in square brackets. The order is important.
 
-**API** is used to fetch data from a remote view that is not necessarily on the same page as the keyword’s view. Once the data is fetched, it can be used to update any other record/field on the page.
+**API** is used to fetch data from a remote view that is not necessarily on the same page as the keyword's view. Once the data is fetched, it can be used to update any other record/field on the page.
 
 This has been used to fill-in the gaps between unrelated tables, where connections or text data had to be copied.
 
-This feature is still under development, but we’re interested in hearing about any potential use cases on your behalf.
+This feature is still under development, but we're interested in hearing about any potential use cases on your behalf.
 
 Parameters:
 
-Group 1\*\*:\*\*
+**Group 1:**
 
 **srcView:** Mandatory, specifies the view ID or title of the source grid.
 
@@ -858,20 +860,22 @@ Group 1\*\*:\*\*
 
 **mode** (optional): Can be Add, Edit or API. When added, will define how the copy operation will be performed, by creating new records or updating existing ones. See details above. If omitted, Add will be used by default.
 
-Group 2\*\*:\*\*
+**refresh** (optional): When added as the 5th parameter, forces the destination view to refresh after the copy operation completes, regardless of whether changes were detected.
 
-This group is optional and is an enumeration of the fields to be copied for each record. They must be in text format, **never the field ID** since this label is used to find the matching headers in both grids. This also means that, to do the mapping properly, the headers must not only match, but also have the **same field type**.
+**Group 2:** (optional)
 
-To copy all fields, leave empty like this: **[]** or omit group. Note that if you omit this second group, you can’t use any additional groups.
+This group is optional, but if omitted, Group 3+ cannot be used. It is an enumeration of the fields to be copied for each record. They must be in text format, **never the field ID** since this label is used to find the matching headers in both grids. This also means that, to do the mapping properly, the headers must not only match, but also have the **same field type**.
 
-Group 3+\*\*:\*\*
+To copy all fields, leave empty like this: **[]**.
+
+**Group 3+:** (optional)
 
 The following groups are optional and can be used to perform special mapping. Again, the `destGridViewHeader` parameter must be the textual header of the destination grid, not the field ID.
 
 They can be used to…
 
 -   map a header to a fixed value from an external **Details field/view** in same page. Format is: `[destGridViewHeader, srcDetailsViewField, srcDetailsView]` . The two last parameters can be by IDs or label/title.
--   map a header to special value. Currently, we support the **ktlLoggedInAccount** option to use the currently logged-in account’s record ID. Format is: `[destGridViewHeader, ktlLoggedInAccount]`. Of course the field must be a connection field to the **Accounts** table.
+-   map a header to special value. Currently, we support the **ktlLoggedInAccount** option to use the currently logged-in account's record ID. Format is: `[destGridViewHeader, ktlLoggedInAccount]`. Of course the field must be a connection field to the **Accounts** table.
 
 Example:
 
@@ -879,11 +883,22 @@ Example:
 
 Will copy all survey fields from the Survey Questions grid to this grid and create a connection to the logged-in user in the Account field. Will also assign the value from the Survey field in Survey Details view to the Survey field in this view.
 
-The ktlMsg option can be used in another group to define the text to be displayed during the copy operation. See the [Keywords Options](#keyword-options) section for more details on ktlMsg.
+The ktlMsg option can be used in another group to define the text to be displayed during the copy operation. It supports two display modes:
 
-Example:
+-   **static**: Shows a fixed message throughout the operation.
+-   **count**: Shows a progress counter that updates as each record is processed (e.g. "Copying records... 3 of 10").
+
+If a custom message is provided, it will be displayed along with the counter. If omitted, a default message will be generated based on the number of records.
+
+Examples:
 
 `_cpyfrom=[Survey Questions, auto], [ktlMsg, static, Copying records, please wait…]`
+
+`_cpyfrom=[Survey Questions, auto], [ktlMsg, count, Processing survey data...]`
+
+Example with refresh flag:
+
+`_cpyfrom=[Survey Questions, auto, , edit, refresh], []`
 
 Video tutorial: none
 
@@ -1343,21 +1358,21 @@ Parameters:
 
 The parameters must be separated into up to 4 groups. All are optional.
 
-Group 1:
+**Group 1:**
 
 **dr**: Duration and Rate. The duration is in milliseconds and defines how long the highlight will remain visible. Range is 100 to 3600000 (1 hour). Rate is a number in milliseconds that defines how fast the flashing will occur, when a flashing class is specified in the cls parameters (ignored otherwise). See cls below. Lower values will flash faster. Range is zero to 50000. Zero disables flashing, giving a steady color.
 
-Group 2:
+**Group 2:**
 
 **clr**: The color of the Outline, if the ktlOutline class is used. See cls below. Can be any named value like red or a hex value like \#FF0 (for yellow).
 
-Group 3:
+**Group 3:**
 
 **cls**: Will add the specified classes that are the following parameters, separated by commas. Can be KTL’s built-in classes or any other that you create.
 
 If flashing is desired, these classes are available, built-in the KTL: **ktlFlashingOnOff** and **ktlFlashingFadeInOut**. In such cases, the rate parameter will also be applied.
 
-Group 4:
+**Group 4:**
 
 **style:** Will apply the desired style, like colors, font size, weight, etc.
 
@@ -1385,12 +1400,12 @@ The view's header will be converted to a tab with an arrow. The tab can be click
 
 Parameters are organized in groups:
 
-**Group 1** (optional): `[openCloseDelay, defaultOpened]`
+**Group 1:** (optional): `[openCloseDelay, defaultOpened]`
 
 - **openCloseDelay**: Defines the time in milliseconds taken by the view to open and close itself. Smaller values will give a higher scroll speed. Default is 500 ms.
 - **defaultOpened**: Defines the initial opened or closed view state. `true`=opened, `false`=collapsed. If omitted, the view is collapsed by default.
 
-**Group 2** (optional): `[save, false]`
+**Group 2:** (optional): `[save, false]`
 
 - By default, the view's open/closed state is remembered and persists across page navigations. Adding `[save, false]` disables this behavior, so the view always resets to its default state when the page loads.
 
@@ -1558,11 +1573,11 @@ Parameters:
 
 This keyword’s parameters must always come in **pairs of groups**.
 
-Group 1:
+**Group 1:**
 
 **Label:** The text to be used for the field’s label of header.
 
-Group 2:
+**Group 2:**
 
 **View Types:** Contains any combination of the following parameters that will define in which view types it will take effect:
 
@@ -2586,11 +2601,11 @@ Adds a timestamp to the view header that indicates its last render.
 
 The parameters for this keyword are optional, and there is no specific order required.
 
-Group 1:
+**Group 1:**
 
 **Prefix:** Add a group containing the “prefix” parameter. The text that follows this parameter will be prepended to the timestamp. This serves as passive text to describe the purpose of the timestamp to the user.
 
-Group 2:
+**Group 2:**
 
 **Format:** Add a group that contains “format” parameter. The text that follows specifies the desired format of the date and time.
 
@@ -2670,11 +2685,11 @@ This keyword’s parameters must always come in pairs of groups and will depend 
 
 **Used in a Field:**
 
-Group 1:
+**Group 1:**
 
 **Tooltip Text:** The helpful hint that will show upon hover.
 
-Group 2:
+**Group 2:**
 
 **View Types:** Contains any combination of the following letters that define in which view types it will take effect:
 
@@ -2699,11 +2714,11 @@ Will show the tooltip in grid, details, forms, and list views.
 
 **Used in a View:**
 
-Group 1:
+**Group 1:**
 
 **Tooltip Text:** The helpful hint that will show upon hover.
 
-Group 2:
+**Group 2:**
 
 **Label/Header:** Defines which label or header it will apply to.
 
@@ -2833,17 +2848,17 @@ Parameters:
 
 All groups are optional, and their order is not strict.
 
-Group 1:
+**Group 1:**
 
 **Header Label** (optional): Specifies the header label that is added by the KTL as the last column. Default: History.
 
 **fa-icon** (optional): Specifies the font-awesome icon to use. Format must be fa-iconname. Default is fa-history.
 
-Group 2:
+**Group 2:**
 
 **filters** (optional): Specifies which account roles can see the filtering controls (Add filters button). Default: all.
 
-Group 3:
+**Group 3:**
 
 **align** (optional): To modify the alignment of both the header and the icon in the added column. Accepted values are left, center and right. Default: left.
 
@@ -2991,25 +3006,25 @@ This keyword requires multiple parameter groups, like this:
 
 Description of each group:
 
-Group 1:
+**Group 1:**
 
 1.  **URL**: The landing page, where the Add Record Form is located. Must end with a forward slash “**/**”.
 2.  **Add Form**: Add Record Form view in the landing page, by title or ID.
 3.  **QR Code Size**: in pixels. Default is 200.
 
-Group 2: (optional)
+**Group 2:** (optional)
 
 1.  **qr**: means “Use the QR Code’s embedded data to auto-populate the following fields: …”
 2.  **field 1, field2, …** : A list of all fields to be populated, by label or ID. See Supported field types above.
 
-Group 3: (optional)
+**Group 3:** (optional)
 
 1.  **auto**: to enable process automation.
 2.  **submit**: optional, will submit without user intervention.
 3.  **close**: optional, will close the page without user intervention.
 4.  **close delay** (in seconds): optional, defines how many seconds to wait before auto-closing. If no delay is provided, will close instantly. If Submit is included it will close after the operation has succeeded.
 
-Group 4: (optional)
+**Group 4:** (optional)
 
 1.  **disable**: will disable all fields specified. This is useful to display information to the user but as read-only.
 2.  **field 1, field 2, …** : the list of fields to be disabled and grayed-out.
