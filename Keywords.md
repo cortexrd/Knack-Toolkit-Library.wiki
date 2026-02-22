@@ -1305,7 +1305,7 @@ Video tutorial: <https://www.youtube.com/watch?v=QsA1sQIDksY&pp=0gcJCfwJAYcqIYzv
 
 **Supported options**: Multiple instances, Parameter Groups, ktlRoles, ktlCond
 
-To hide fields in forms, details or list views, based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
+To hide fields in all view types (grids, forms, details, and list views), based on their exact labels in the view. The field IDs are also supported. These are typically used as "utility" fields that are required but not needed to be visible.
 
 When used in a field, parameters are ignored.
 
@@ -1615,6 +1615,56 @@ Example with markup:
 This renders as "Product" on one line, followed by "**Details**" in bold on the next line.
 
 Video Tutorial: none
+
+## \_legend, \_legend=all, \_legend=[columnHeader], [text1], [text2]
+
+**Display Rules Legend**
+
+**Used in**: Views
+
+**Supported options**: None
+
+Automatically generates a legend for columns that have Knack Builder Display Rules configured. When added to a view, it scans each column's display rules and shows a tooltip icon on column headers that have rules. Hovering over the icon reveals what each icon, background color, or text color means.
+
+The legend reads the rules from `Knack.views[viewId].model.view.columns[n].rules[]` at runtime and resolves field names automatically.
+
+**Modes:**
+
+**Basic** - Add `_legend` to a view's title or description. Only that view will show legend icons.
+
+**Global** - Add `_legend=all` to any view on a page. All table and search views on every page will show legend icons where display rules exist.
+
+**Text Overrides** - Replace the auto-generated criteria text with custom human-friendly descriptions:
+
+`_legend=[Status], [Pending Approval], [Approved and Ready], [Overdue]`
+
+The first parameter in brackets is the column header to target. The remaining parameters replace the auto-generated text for each rule in order.
+
+**Visual indicators:**
+
+-   **Icon rules**: The actual Font Awesome icon is shown as a white glyph on a colored chip (using the rule's color as background).
+-   **Background color rules**: A small colored swatch is shown.
+-   **Text color rules**: A small colored swatch is shown.
+-   Non-visual rules (Hide Value, Text Style) are filtered out automatically.
+
+**Tooltip behavior:**
+
+-   Desktop: Shows on mouse hover, stays visible until the mouse leaves both the icon and the tooltip.
+-   Touch devices: Tap to toggle, tap outside to dismiss.
+
+**Interaction with \_ttip:**
+
+If a column header already has a `_ttip` tooltip, the legend content is merged into the same tooltip icon. The manual tooltip text appears first, followed by the auto-generated legend entries. No duplicate icons are created.
+
+**Boolean criteria:**
+
+When a rule's criteria value is `true` or `Yes`, only the field name is shown (e.g., "Done" instead of "Done is true").
+
+**Date-relative criteria:**
+
+Rules with date-relative conditions (e.g., "is before the previous 13 days") are formatted using the `range` and `type` properties instead of showing raw object data.
+
+Video tutorial: none
 
 ## \_lf=view1, view2…
 
