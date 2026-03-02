@@ -122,8 +122,13 @@ These values can be used to trigger special behavior:
     -   `is, ktlEmpty, My Grid Title` – matches when the specified view is empty
     -   `is, ktlEmpty, view_449` – matches when view_449 is empty
     -   `not, ktlEmpty, My Grid Title` – matches when the specified view has records
+-   **ktlLoggedInAccount**: provides access to the logged-in user's account data. Can be used in two ways depending on its position in the ktlCond parameters:
+    -   **As 2nd param**: resolves to the logged-in user's display name, which is then compared against a field in a details or form view. If no user is logged in, the condition is not applied.
+        -   `is, ktlLoggedInAccount, Assigned To, Employee Details` – matches when the logged-in user's name equals the "Assigned To" field in the "Employee Details" view
+    -   **As 4th param**: Used to directly compare the logged-in user's name to a specific hard coded value.  The field ID must be the Name field from the Accounts table, and it must be specified by ID (field\_xxx), not by label.  That field ID is read from memory, and doesn't need to be present in any view in the page.
+        -   `is, John Doe, field_6, ktlLoggedInAccount` – matches when the current logged-in account is "John Doe"
+        -   `has, Dashboard, field_6960, ktlLoggedInAccount` – matches when the current logged-in account contains "Dashboard"
 -   **ktlMatch**: can be used with **is** and **not** operators. This value is used when two grids are on the same page, and you need to apply the keyword action for each row of this view (with the keyword) only if the specified field value exists in the other grid, for that same field.
--   **ktlLoggedInAccount**: can be used with ktlCond preceeded by the Name's field ID in the Accounts table.
 
 ## ktlMsg
 
@@ -158,17 +163,22 @@ Will hide the grid, search or list view if it has no records to show.
 
 Will hide the field_368 in view_376, if the view_449 has no records to show.
 
+`_dv=[ktlCond, is, ktlLoggedInAccount, Assigned To, Employee Details]`
+
+Will disable the view when the logged-in user's name matches the "Assigned To" field in the "Employee Details" view.
+
 `_cls=[ktlLinkDisabled], [ktlCond, is, ktlMatch, Survey, Completed Surveys], [ktlTarget, Survey]`
 
 Will add the ktlLinkDisabled class to disable the Survey link, if the Survey (name) has a match in the Completed Surveys grid (a utility grid hidden with \_hv). This is to prevent clicking in the link that would enter an already completed survey.
 
 `_cls=[success-bkgd], [ktlCond, has, Craig, field_6960, ktlLoggedInAccount], [ktlTarget,  $('#${viewId} th.field_3304, #${viewId} td.field_3304')]`
 
-The success-bkgd class will be added to the grid column (header and cells) with field_3304 in the current view, but only if the logged-in account's name (field_6960) contains Craig.
+The success-bkgd class will be added to the grid column (header and cells) with field_3304 in the current view, but only if the logged-in account's name contains Craig.  About field_6960: it is the field ID that represents the Name field in the Accounts table.
 
 `_cls=[ktlHidden], [ktlCond, is, John Doe, field_6, ktlLoggedInAccount]`
 
 Will hide the current view if the logged-in account's name (field_6) is John Doe.
+Note that in this case, it would be simpler to use the _hv keyword.  It is just an example that shows another way to achieve the same result.
 
 ### Keyword Options Examples
 
@@ -1203,13 +1213,21 @@ Video tutorial: none
 
 **Used in**: Views
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, ktlCond
 
 Used to disable all clickable items from a view, including links, action links and inline edits.
 
-The following types are supported: Grid, Search, List, Menu and Forms.
+The following types are supported: Grid, Search, Details, List and Forms.
 
 Also, when used in a Form, will disable all input fields.
+
+When used with `ktlCond`, the view is conditionally disabled based on a field value from a details or form view. The special value `ktlLoggedInAccount` can be used to compare against the logged-in user's name.
+
+Example:
+
+`_dv=[ktlCond, is, ktlLoggedInAccount, Assigned To, Employee Details]`
+
+This would disable the view when the logged-in user's name matches the "Assigned To" field in the "Employee Details" view.
 
 Video tutorial: none
 
