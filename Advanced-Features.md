@@ -36,6 +36,8 @@ This is done via the **ktl.log.setCfg** function for the more *general* flags. Y
 
 Have you ever wished for the ability to prompt all users to refresh their pages to view the latest code or updates from the Builder? Now, that capability is within reach. Whenever there's a need to initiate a remote refresh across all users, this feature provides the perfect solution. It ensures that everyone has access to the most recent changes and updates in real-time, enhancing the overall user experience.
 
+To see everything related to this, search for "BROADCAST NOW" in this page.
+
 ## User Filters
 
 The User Filters feature allows you to create named buttons stored in localStorage. Your filters are automatically included in User Prefs sync, providing backup and cross-device/browser transfer when you sync preferences.
