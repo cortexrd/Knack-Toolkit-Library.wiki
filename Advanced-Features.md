@@ -409,23 +409,37 @@ Refresh your app to see all changes take effect.
 
 ## Broadcasting the SW Update
 
+### How It Works
+
+**BROADCAST NOW** pushes the developer’s current App and KTL version numbers to all connected users.
+
+- **App version change** — always triggers a forced reload on all end users
+- **KTL version change alone** — does **not** force a remote reload; users pick up the new KTL naturally on their next manual refresh or app start
+- **KTL version in the loader blank** — users always get the latest KTL version automatically
+- **KTL version in the loader pinned** (e.g. `0.42.1`) — users get that specific version
+- To **force a remote refresh when only KTL changed**, bump the App version (even a dummy bump), then click BROADCAST NOW
+- Users running in dev, beta, local, or pinned-version mode (selected via the developer popup) are not affected by broadcasts
+
+### Procedure
+
 Whenever you need to do a SW Update, do the following procedure:
 
 1.  Be sure to close all browsers that you have opened on this app
 2.  Open the SW Update page created previously
-3.  Go back in the Builder’s Javascript pane and increment your App's version number in the global variable:
+3.  Be sure you are in Prod mode
+4.  Go back in the Builder’s Javascript pane and increment your App’s version number in the global variable:
     **window.APP_VERSION = '1.0.0';**
-4.  Copy/paste your code in the Javascript pane – **but don’t save yet!**
-5.  Update the KTL version in the Loader if needed.
+5.  Copy/paste your code in the Javascript pane – **but don’t save yet!**
+6.  Update the KTL version in the Loader if needed.
     **NOTE**: Sometimes you may want to intentionally hold back a KTL update until you also have an App update to push, so you can do both at the same time
-6.  Save the Javascript code. **Important: wait until the spinner is gone**
-7.  Refresh your app to get the latest version
-8.  Do a quick visual check to validate the numbers in the **Version Info Bar** at top right
-9.  Click the **BROADCAST NOW** action link
-10. Validate that the version in the Grid matches that of the Version Info Bar
-11. Open the Status Monitoring page to see all users’ version slowly being updated and the process completes abroad for those who are online.
+7.  Save the Javascript code. **Important: wait until the spinner is gone**
+8.  Refresh your app to get the latest version
+9.  Do a quick visual check to validate the numbers in the **Version Info Bar** at top right
+10. Click the **BROADCAST NOW** action link
+11. Validate that the version in the Grid matches that of the Version Info Bar
+12. Open the Status Monitoring page to see all users’ version slowly being updated and the process completes abroad for those who are online.
 
-**IMPORTANT!!!** The **steps** **6 to 9** must be done **without interruption**, **otherwise all users will see their app page(s) reloading over and over again**.
+**IMPORTANT!!!** The **steps** **7 to 10** must be done **without interruption**, **otherwise all users will see their app page(s) reloading over and over again**.
 
 If this happens, click BROADCAST NOW once again and check if the value in the Grid matches the one in the Version Info Bar – as it should.
 
