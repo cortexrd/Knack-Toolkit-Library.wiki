@@ -705,6 +705,44 @@ The first group between square brackets will set the background in red and text 
 
 [Video tutorial](https://www.youtube.com/watch?v=OoYoPEMKF-c)
 
+## \_cg
+
+**Collapsible Groups**
+
+**Used in**: Views (Grid, Search)
+
+**Supported options**: ktlRoles
+
+Enables collapsible group rows in grid and search views. When a view uses grouping, each group header row gets a toggle button (+/−) that allows users to collapse or expand the group's records.
+
+The collapsed state of each group is saved to userPrefs and uploaded to the database, so it persists across sessions and devices. User preferences always take precedence over the keyword's default state.
+
+Parameters:
+
+**collapsed** (optional): if included, all groups will start collapsed by default. Without this parameter, groups start expanded as usual.
+
+**all** (optional): if included, the collapsible groups feature will be enabled for all grid and search views in the application. This only needs to be placed in one view of any page, typically the Home page.
+
+Examples:
+
+`_cg`
+
+Enables collapsible groups on this view. Groups start expanded.
+
+`_cg=collapsed`
+
+Enables collapsible groups on this view. Groups start collapsed.
+
+`_cg=all`
+
+Enables collapsible groups on all grid and search views in the app. Groups start expanded.
+
+`_cg=[collapsed, all], [ktlRoles, !Customer]`
+
+Enables collapsible groups globally, starting collapsed, but not for users with the Customer role.
+
+Video tutorial: none
+
 ## \_cgc
 
 **Choose Grid Columns**
@@ -1999,9 +2037,9 @@ Video tutorial: none
 
 **Used in**: Views and Fields
 
-**Supported options**: ktlRoles
+**Supported options**: ktlRoles, Parameter Groups
 
-Quick Toggle of boolean fields in a grid or search view. Will queue all clicks on cells with a Yes/No type of fields and will invert their state in a background processing loop.
+Quick Toggle of boolean fields in a grid or search view. Will queue all clicks on cells with a Yes/No (boolean) type of fields and will invert their state in a background processing loop.
 
 The view must have Inline Editing enabled to handle the clicks. If not enabled, the \_qt specified colors will still be applied, but the clicks will be ignored.
 
@@ -2010,6 +2048,30 @@ Parameters:
 Optional true/false/pending colors can be specified, compatible with all web formats like \#rrggbbaa, \#rgba and named colors (ex: darkolivegreen).
 
 The colors are applied in order of precedence, per field, per view or app-wide, respectively and as desired.
+
+**confirm** — Adds a confirmation dialog before toggling. The user must confirm to proceed.
+
+`_qt=[green, red], [confirm]` — Uses the default message "Are you sure?"
+
+`_qt=[green, red], [confirm, Do you really want to change this?]` — Uses a custom message.
+
+Can be set at the view level (applies to all boolean fields) or at the field level (overrides the view setting for that field).
+
+**mode** — Restricts toggling to one direction only. Once the target state is reached, the cell becomes non-clickable (faded color).
+
+Two values are possible:  f2t and t2f
+
+`_qt=[green, red], [mode, f2t]` — Only allows toggling from **false to true**.
+
+`_qt=[green, red], [mode, t2f]` — Only allows toggling from **true to false**.
+
+Can be set at the view level or field level. Field-level mode overrides the view-level mode.
+
+**Combined example:**
+
+`_qt=[green, red], [confirm, Please confirm], [mode, f2t]`
+
+### App-wide Settings
 
 It is possible to make the operation more silent with these app-wide flags in the quickToggleParams object:
 
