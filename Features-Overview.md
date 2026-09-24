@@ -677,4 +677,4 @@ The `_theme` keyword tells KTL to display the Theme Editor button for this view.
 
 ### That's It!
 
-Users can now access My Preferences from Account Settings to configure their theme and other preferences. The Theme Editor will appear as a button in the view.
+Users can now access My Preferences from Account Settings to configure their theme and other preferences. The Theme Editor will appear as a button in the view, along with a Hotkeys button. The raw User Prefs text field itself is hidden: KTL manages its content. Accounts with the **Developer** role also see the developer checkboxes (Show View ID, Show DebugWnd, etc.) on this page. To open some of those to other roles, override the `allowShowPrefs()` callback in your app's code, see [Customizing Features](https://github.com/cortexrd/Knack-Toolkit-Library/wiki/Customizing-Features).
