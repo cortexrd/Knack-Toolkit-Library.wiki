@@ -723,6 +723,8 @@ Parameters:
 
 **all** (optional): if included, the collapsible groups feature will be enabled for all grid and search views in the application. This only needs to be placed in one view of any page, typically the Home page.
 
+**count** (optional): if included, each group header shows its number of records in parentheses, e.g. `SHPCHK_1003 (14)`, so users can see what a collapsed group holds without expanding it. The count does not affect how the collapsed state is saved.
+
 Examples:
 
 `_cg`
@@ -733,13 +735,17 @@ Enables collapsible groups on this view. Groups start expanded.
 
 Enables collapsible groups on this view. Groups start collapsed.
 
+`_cg=collapsed, count`
+
+Enables collapsible groups on this view. Groups start collapsed, and each header shows its record count.
+
 `_cg=all`
 
 Enables collapsible groups on all grid and search views in the app. Groups start expanded.
 
-`_cg=[collapsed, all], [ktlRoles, !Customer]`
+`_cg=[collapsed, all, count], [ktlRoles, !Customer]`
 
-Enables collapsible groups globally, starting collapsed, but not for users with the Customer role.
+Enables collapsible groups globally, starting collapsed with record counts, but not for users with the Customer role.
 
 Video tutorial: none
 
