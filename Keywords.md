@@ -1772,6 +1772,8 @@ Video Tutorial: <https://www.youtube.com/watch?v=QuILfxpmNbs>
 
 Both must be used together. \_lud is a date/time field and \_lub is a connection to an account. When this pair of fields are included in a table that has Inline Editing enabled, each time the user modifies **any** cell, an API call will automatically update these two values with the current date/time and the logged-in account.
 
+**Setup requirement**: the grid must have **Inline Editing** enabled, and both the _lud and _lub columns must be present in the grid and remain **inline-editable** in the Builder. The KTL itself prevents users from editing these two cells, so there is no need to lock them. Locking them would make the API update fail.
+
 [Video tutorial](https://www.youtube.com/watch?v=sLsXNszD15M)
 
 ## \_loh
@@ -2606,7 +2608,7 @@ Video tutorial: none
 
 Enables bulk tag management for records in grid and search views. Two buttons ("Add Tag" and "Remove Tag") appear in the KTL Add-ons area, allowing users to add or remove tags from selected records.
 
-Tags are stored as comma-separated values in a Paragraph Text field. The feature works with bulk checkboxes to select records. If bulk operations are not enabled for the view, the buttons will apply to all visible records (with a confirmation prompt).
+Tags are stored as comma-separated values in a Paragraph Text field. The grid must have **Inline Editing** enabled, and the tag field must be an **inline-editable** column of that grid, since the tags are written through the view with API calls. The feature works with bulk checkboxes to select records. If bulk operations are not enabled for the view, the buttons will apply to all visible records (with a confirmation prompt).
 
 **Parameters:**
 

@@ -70,6 +70,15 @@ Before proceeding with the Setup section that follows, it is assumed that the re
 
 **IMPORTANT**: For any setup parameter that is omitted from the documentation for a field or a view, it means that you shall use the default.
 
+## Inline Editing and the Knack API
+
+Many KTL features write data with **view-based API calls**, i.e. through a grid, using the logged-in user's access. Since Knack's release of October 7, 2026, the API follows the editing settings of the view:
+
+-   To **update** a record through a grid, the grid must have **Inline Editing** enabled, and every column being written must be **inline-editable** in the Builder. Otherwise the call is refused (error 400) and the feature silently does nothing. This applies to all the grids described below (App Settings, Account Logs, Status Monitoring, SW Update) and to keywords such as _recid, _dnd, _lud/_lub, _tags and _cpyfrom.
+-   To **create** a record through a grid (Bulk Copy, _cpyfrom in add mode, Account Logs, App Settings, App Tasks), the app's **Settings > Security > Restrict POST for View-based API** toggle must be **off**. It is off by default for apps created before October 2026, and **on** by default for newer apps. For accounts created after that date, the restriction is always on and these features cannot be used.
+
+Whenever this documentation says "Inline editing: On" for a grid, it also means that the columns listed for that grid must stay editable, unless stated otherwise.
+
 # Creating an Invisible Menu
 
 An initially hidden menu might appear unconventional, yet it's poised to demonstrate considerable utility. This design facilitates the inclusion of various utility pages, which, while not necessary for regular user visibility, remain accessible to developers through direct URLs. Additionally, it supports the iFrameWnd in executing numerous background operations effectively.
@@ -219,7 +228,7 @@ If you have an existing User Filters table, see the [Migration Procedure](#user-
     4.  Inline editing: On
     5.  10 records at a time
     6.  No filtering
-    7.  Add all fields
+    7.  Add all fields, and leave them all inline-editable (the KTL writes Item, Value and Date/Time through this grid)
     8.  Set Value’s Shorten Text to 75 characters
     9.  Source filter: **Item starts with APP**
 5.  *(DEPRECATED as of KTL v0.37.0 - Skip this step)* ~~On fourth row, add a Grid view for User Filters~~ - User Filters are now stored in User Prefs and no longer require a database view. See [Migration Procedure](#user-filters-migration).
@@ -267,7 +276,7 @@ These will be created:
 2.  Title: **Status Monitoring \_ar=60 \_ts**
 3.  Icon: **eye**
 4.  Add a Grid view that displays all Accounts
-5.  Enable Inline Editing
+5.  Enable Inline Editing, and keep the **Online** column inline-editable (the KTL updates it through this grid)
 6.  Add the narrow margins and high-density classes in the description: `_cls=[ktlNarrowMarginsPage], [ktlTarget,scene] _cls=[ktlDenseGrid],[ktlTarget, $('.kn-table')]`
 7.  Source filter: **User Status is active**
 8.  Fields:
@@ -307,7 +316,7 @@ There are various reasons why you might want to broadcast a manual software upda
 5.  Title: **SW Update**
 6.  Settings:
     1.  No search
-    2.  Inline Edit: On
+    2.  Inline Edit: On, with the **Value** and **Date/Time** columns inline-editable (the BROADCAST NOW action writes them through this grid)
     3.  10 records
     4.  No filtering
     5.  Source filter: **Item is APP_KTL_VERSIONS**
