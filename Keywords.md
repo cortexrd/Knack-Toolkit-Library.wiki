@@ -1555,6 +1555,39 @@ Video tutorial: none
 
 [Video tutorial](https://www.youtube.com/watch?v=_RtQoUOZqbg&t=256s)
 
+## \_json=field1, field2…
+
+**Live JSON Check on a Form Text Area**
+
+**Used in**: Fields, Views (Form)
+
+**Supported options**: none
+
+Checks a text area as JSON on each keystroke. While the text is not valid JSON, the text area gets a red border, the parser's message shows under it and the form's Submit button is disabled (requires the `formPreValidation` feature). A **Format** button under the text area reindents the JSON (shortcut **Alt+A**).
+
+Two ways to apply it:
+
+-   In a **field's description**: every form showing that field checks it.
+-   On a **form view**, with the inputs named as parameters: for a field that holds JSON only on that form, e.g. the Value field of a key/value App Settings table.
+
+**Parameters:** (form view only) the inputs to check, by label or field key.
+
+Examples:
+
+`_json`
+
+In the description of a Paragraph Text field: checked on every form.
+
+`_json=[Value]`
+
+On a form view: only its Value input is checked.
+
+`_json=[Value], [field_123]`
+
+Two inputs on the same form.
+
+Video tutorial: none
+
 ## \_kbs=style
 
 **Kiosk Buttons Style**
@@ -2036,6 +2069,68 @@ After a successful Submit, it will navigate up the current URL through parent pa
 In a menu, adding this keyword will create a button that will jump up directly as specified by nLevelsUp. The button text will be buttonLabel, and will be appended as the last button if other exist in the menu. If no buttonLabel is provided, then the default is **Go Back**.
 
 Using a menu with \_parent can be useful when you need to hide the crumb trails, and you’re navigating deeper and deeper in a succession of Grid+Details+Details+Form+(…) then you want to jump right back at the top page, for example.
+
+Video tutorial: none
+
+## \_pdf=TemplateName
+
+**Create PDF from the Checked Rows**
+
+**Used in**: Views (Grid, Search)
+
+**Supported options**: ktlRoles
+
+Adds a **Create PDF** button to the view, for the PDF Creator service (a Cortex R&D service that turns Knack records into one merged PDF). Row checkboxes appear on the grid, without any Bulk role (as with `_tags`). Tick rows, click the button: the service renders each record with the named template, merges them into one PDF and saves it in the app's **Uploads** table (Category = Generated PDF, Uploaded By = the user who clicked). A popup shows the elapsed time, then the result with an **Open PDF** link. Clicking again with the same rows asks "Replace it?" and updates the existing PDF.
+
+The service only prints records that the user's own session can read from this view, so the checkbox grants nothing: nobody prints what Knack would not show them. The view must be listed in the app's PDF Creator Setup record, and a template upload with that name must exist (Category = PDF Template, Description = the template name).
+
+Needs the two app-wide keywords below, typed once in the app (`_pdf_url`, `_pdf_setup`).
+
+**Parameters:** the template name, exactly as the template upload's Description.
+
+Examples:
+
+`_pdf=Opportunities`
+
+A Create PDF button using the "Opportunities" template.
+
+`_pdf=[Opportunities], [ktlRoles, Manager, Sales]`
+
+Only Managers and Sales see the button.
+
+Video tutorial: none
+
+## \_pdf\_setup=viewId
+
+**PDF Creator Setup Record (app-wide)**
+
+**Used in**: Views (any one view, typically on the Home page)
+
+**Supported options**: none
+
+Names the **table view** that shows the app's PDF Creator Setup record: one App Settings record (Item = `PDF_CREATOR_SETUP`) whose Value holds the JSON settings the PDF service reads (output view, templates view, allowed source views, record limit, allowed origin). The keyword acts for the whole app wherever it is typed; the service finds it in the app's metadata, so only a builder admin can move the setup.
+
+That table view gets a **Test PDF setup** button: the service checks the saved record (service account, allowed origin, each source view's template and output form) and lists what passes and what does not, without rendering anything.
+
+Example:
+
+`_pdf_setup=[view_99]`
+
+Video tutorial: none
+
+## \_pdf\_url=url
+
+**PDF Creator Service Address (app-wide)**
+
+**Used in**: Views (any one view, typically on the Home page)
+
+**Supported options**: none
+
+The address the Create PDF and Test PDF setup buttons post to (the service's function URL). Not a secret: it is only an address, and the service checks every request against the app's setup record and the user's own Knack session. Acts for the whole app wherever it is typed.
+
+Example:
+
+`_pdf_url=[https://xxxxxxxx.lambda-url.ca-central-1.on.aws/]`
 
 Video tutorial: none
 
