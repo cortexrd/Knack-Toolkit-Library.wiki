@@ -2084,11 +2084,17 @@ Adds a **Create PDF** button to the view, for the PDF Creator service (a Cortex 
 
 The service only prints records that the user's own session can read from this view, so the checkbox grants nothing: nobody prints what Knack would not show them. The view must be listed in the app's PDF Creator Setup record, and a template upload with that name must exist (Category = PDF Template, Description = the template name).
 
+**No template:** a bare `_pdf` prints each checked record the way its own page in the app shows it (the page the rows link to: its details views and connected tables, forms and menus left out), or the checked rows as the grid shows them when the rows link to no record page. Nothing to upload.
+
 Needs the two app-wide keywords below, typed once in the app (`_pdf_url`, `_pdf_setup`).
 
-**Parameters:** the template name, exactly as the template upload's Description.
+**Parameters:** the template name, exactly as the template upload's Description. No parameter: no template.
 
 Examples:
+
+`_pdf`
+
+A Create PDF button with no template: each record printed as its page shows it.
 
 `_pdf=Opportunities`
 
