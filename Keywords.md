@@ -1118,11 +1118,17 @@ If you need to limit the upper numbering, use the **lte, numericValue** a separa
 
 To require user confirmation before applying the reorder, use the **apply** group parameter. This adds a button that the user must click to commit the changes, instead of reordering immediately on drop. You can optionally provide a custom button label (defaults to "Apply Reorder").
 
+To renumber by increments other than 1, use the **step, numericValue** group parameter (KTL 0.42.25+). Rows are renumbered step, 2 x step, 3 x step... instead of 1, 2, 3... This keeps room between two rows to insert a value by hand, for example with an integer field that follows a x100 convention (100, 200, 300). Default is 1.
+
 Examples:
 
 `_dnd=[sort, Order], [lte, 99]`
 
 Will sort on the Order column and stop the renumbering process at 98 inclusively.
+
+`_dnd=[sort, Order], [lte, 9800], [step, 100]`
+
+Will renumber the rows 100, 200, 300... and leave rows above 9800 untouched (ex: 9900 = Done).
 
 `_dnd=[sort, Order], [apply]`
 
