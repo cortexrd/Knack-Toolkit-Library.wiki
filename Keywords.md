@@ -2078,7 +2078,7 @@ Using a menu with \_parent can be useful when you need to hide the crumb trails,
 
 Video tutorial: none
 
-## \_pdf=TemplateName
+## \_pdf=[TemplateName], [ask, Filename, Description]
 
 **Create PDF from the Checked Rows**
 
@@ -2086,15 +2086,17 @@ Video tutorial: none
 
 **Supported options**: ktlRoles
 
-Adds a **Create PDF** button to the view, for the PDF Creator service (a Cortex R&D service that turns Knack records into one merged PDF). Row checkboxes appear on the grid, without any Bulk role (as with `_tags`). Tick rows, click the button: the service renders each record with the named template, merges them into one PDF and saves it in the app's **Uploads** table (Category = Generated PDF, Uploaded By = the user who clicked). A popup shows the elapsed time, then the result with an **Open PDF** link. Clicking again with the same rows asks "Replace it?" and updates the existing PDF.
+Adds a **Create PDF** button to the view, for the PDF Creator service (a Cortex R&D service that turns Knack records into one merged PDF). Row checkboxes appear on the grid, without any Bulk role (as with `_tags`). Tick rows, click the button: the service renders each record with the named template, merges them into one PDF and saves it in the app's **Uploads** table (Category = Generated PDF, Uploaded By = the user who clicked). A popup follows the service's progress (the browser, each record, the pages, the save: a bar and the steps left), then the result with an **Open PDF** link. Clicking again with the same rows asks "Replace it?" and updates the existing PDF.
 
 The service only prints records that the user's own session can read from this view, so the checkbox grants nothing: nobody prints what Knack would not show them. The view must be listed in the app's PDF Creator Setup record, and a template upload with that name must exist (Category = PDF Template, Description = the template name).
 
 **No template:** a bare `_pdf` prints each checked record the way its own page in the app shows it (the page the rows link to: its details views and connected tables, forms and menus left out), or the checked rows as the grid shows them when the rows link to no record page. Nothing to upload.
 
+**Ask group:** a group whose first word is `ask` opens a dialog before the PDF is made, prefilled with the names the service would use, that the user can change: `Filename` (the PDF's file name), `Description` (the upload's Description), or both with a bare `[ask]`. The dialog also says when a PDF of these records already exists and will be replaced, so "Replace it?" is not asked again. Knack keeps only lowercase letters, digits, `_` and `.` in a file name: the stored name shows under the field while typing (dashes and spaces become `_`, accents plain letters, the rest dropped) and a (?) explains the rule. Because of this group, `ask` cannot be a template name.
+
 Needs the two app-wide keywords below, typed once in the app (`_pdf_url`, `_pdf_setup`).
 
-**Parameters:** the template name, exactly as the template upload's Description. No parameter: no template.
+**Parameters:** the template name, exactly as the template upload's Description (no parameter: no template), and the optional `[ask, ...]` group, in either order.
 
 Examples:
 
@@ -2105,6 +2107,14 @@ A Create PDF button with no template: each record printed as its page shows it.
 `_pdf=Opportunities`
 
 A Create PDF button using the "Opportunities" template.
+
+`_pdf=[ask, Filename, Description]`
+
+No template; the user is asked for the file name and the description, with the defaults filled in.
+
+`_pdf=[Opportunities], [ask, Filename]`
+
+The "Opportunities" template; the user can change the file name only.
 
 `_pdf=[Opportunities], [ktlRoles, Manager, Sales]`
 
